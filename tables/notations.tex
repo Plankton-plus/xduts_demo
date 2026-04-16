@@ -1,23 +1,43 @@
 \begin{table}[htbp]
-	\centering
-	\caption{方案主要符号及其含义}
-	\label{tab:notations}
-	\begin{tabular}{@{} l l l @{}}
-		\toprule
-		符号 & 含义说明 \\
-		\midrule
-		$\lambda$ & 系统安全参数 \\
-		$mk$ & 对称主密钥 (Master Key) \\
-		$sk, pk$ & 累加器私钥与公钥 \\
-		$O_i$ & 第 $i$ 个原始数据对象 \\
-		$IO_i$ & 密文索引对象 (Indexed Object) \\
-		$acc(X)$ & 集合 $X$ 的累加器摘要值 \\
-		$Token$ & 加密令牌 (Token) \\
-		$ID_{kw}, ID_{pf}$ & 注册表编号 \\
-		$P_X(z)$ & 特征多项式 \\
-		$T_Q$ & 查询陷门 (Trapdoor) \\
-		$\pi_{opt}$ & 集合运算证明 (Proof) \\
-		$e(\cdot, \cdot)$ & 双线性配对运算 \\
-		\bottomrule
-	\end{tabular}
+\centering
+\caption{方案主要符号及其含义}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+符号 & 含义 \\
+\midrule
+$\lambda, q, \omega, f$ 
+& 安全参数、累加器参数、滑动窗口大小和树结构扇出 \\
+
+$o_i=\langle t_i,W_i,v_i\rangle$ 
+& 第 $i$ 个数据对象，$t_i$ 为时间属性，$W_i$ 为关键字集合，$v_i$ 为数值属性 \\
+
+$Q=\langle [t_s,t_e],\Phi_W,\Phi_V\rangle$ 
+& 查询请求，$[t_s,t_e]$ 为时间区间，$\Phi_W$ 为关键字布尔谓词，$\Phi_V$ 为数值范围谓词 \\
+
+$mk, sk, pk$ 
+& 对称密钥、累加器私钥、累加器公钥 \\
+
+$msk, pp$ 
+& 主密钥与系统公开参数，$msk=(mk,sk)$，$pp=(pk,H,F,q)$ \\
+
+$H(\cdot), F(\cdot), \mathbb{TR}(\cdot)$ 
+& 哈希函数、伪随机函数、前缀转换函数 \\
+
+$\mathcal{M}_W, \mathcal{M}_P, I$ 
+& 关键字词表、前缀词表、密文索引 \\
+
+$B_h,\; root_h^{obj}, root_h^{att}, root_h^{rng}$ 
+& 高度为 $h$ 的区块，该区块对应的对象注册索引根摘要、关键字认证索引根摘要和范围认证索引根摘要 \\
+
+$T_Q,\; R_Q,\; VO_Q,\; D_Q$ 
+& 查询陷门、查询结果集、验证对象、解密后的明文结果集 \\
+
+$id_o,\;id_w,\;id_p$
+& 分别表示数据对象在注册索引中的标识符、关键字在词表中的标识符以及前缀在词表中的标识符。\\
+
+$\pi_{obj}, \pi_{att}, \pi_{rng}, \Pi_{op}$ 
+& 对象注册索引证明、关键字认证索引证明、范围认证索引证明、集合运算证明 \\
+
+\bottomrule
+\end{tabularx}
 \end{table}

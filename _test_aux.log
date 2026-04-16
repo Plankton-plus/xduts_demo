@@ -1,0 +1,542 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.21)  16 APR 2026 20:07
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**_test_aux.tex
+(./_test_aux.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count271
+\c@section=\count272
+\c@subsection=\count273
+\c@subsubsection=\count274
+\c@paragraph=\count275
+\c@subparagraph=\count276
+\c@figure=\count277
+\c@table=\count278
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref
+.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/graphics/keyval.s
+ty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetke
+ys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kv
+definekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfes
+cape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds
+.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdft
+excmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/infwarerr/infwa
+rerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+))
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.s
+ty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.
+sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/refcount/refcount
+.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/gettitlestring/
+gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptio
+ns.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count279
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox
+.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count280
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/stringenc/strin
+genc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen149
+\Hy@linkcounter=\count281
+\Hy@pagecounter=\count282
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.d
+ef
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc
+.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count283
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.de
+f
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count284
+ (d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen150
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/bitset/bitset.s
+ty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigi
+ntcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count285
+\Field@Width=\dimen151
+\Fld@charsize=\dimen152
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring OFF on input line 6104.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count286
+\c@Item=\count287
+\c@Hfootnote=\count288
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/hyperref/hxetex.d
+ef
+File: hxetex.def 2026-01-29 v7.01p Hyperref driver for XeTeX
+\pdfm@box=\box53
+\c@Hy@AnnotLevel=\count289
+\HyField@AnnotCount=\count290
+\Fld@listcount=\count291
+\c@bookmark@seq@number=\count292
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/re
+runfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/generic/uniquecounter/u
+niquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip51
+)
+(d:/LenovoSoftstore/Install/texlive/2026/texmf-dist/tex/latex/l3backend/l3backe
+nd-xetex.def
+File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count293
+\g__pdfannot_backend_int=\count294
+\g__pdfannot_backend_link_int=\count295
+)
+No file _test_aux.aux.
+\openout1 = `_test_aux.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 3.
+LaTeX Font Info:    ... okay on input line 3.
+Package hyperref Info: Link coloring OFF on input line 3.
+\@outlinefile=\write3
+\openout3 = `_test_aux.out'.
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(./chapters/scheme.aux
+
+./chapters/scheme.aux:10: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.10 \newlabel
+              {fig:prefix-tree}{{4.1}{14}{前缀树示意图}{figure.caption.7}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 前 (U+524D) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 缀 (U+7F00) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 树 (U+6811) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 示 (U+793A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 意 (U+610F) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 图 (U+56FE) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:12: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.12 \newlabel
+              {fig:blockchain}{{4.2}{14}{扩展区块结构}{figure.caption.8}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 扩 (U+6269) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 展 (U+5C55) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 区 (U+533A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 块 (U+5757) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 结 (U+7ED3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 构 (U+6784) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:14: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.14 \newlabel
+              {alg:setup}{{4.1}{15}{系统初始化}{algorithm.4.1}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 系 (U+7CFB) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 统 (U+7EDF) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 初 (U+521D) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 始 (U+59CB) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 化 (U+5316) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:16: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.16 \newlabel
+              {alg:build-empty-tree}{{4.2}{16}{空树构造过程}{algorithm.4.2}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 空 (U+7A7A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 树 (U+6811) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 构 (U+6784) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 造 (U+9020) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 过 (U+8FC7) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 程 (U+7A0B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:20: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.20 \newlabel
+              {fig:objreg}{{4.3}{18}{ObjReg索引示例}{figure.caption.9}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 索 (U+7D22) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 引 (U+5F15) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 示 (U+793A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 例 (U+4F8B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:23: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.23 \newlabel
+              {fig:att-digest}{{4.4}{19}{AttDigest示例}{figure.caption.10}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 示 (U+793A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 例 (U+4F8B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:26: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.26 \newlabel
+              {fig:rng-digest}{{4.5}{19}{RngDigest示例}{figure.caption.11}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 示 (U+793A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 例 (U+4F8B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:28: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.28 \newlabel
+              {alg:index-update}{{4.3}{20}{索引更新}{algorithm.4.3}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 索 (U+7D22) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 引 (U+5F15) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 更 (U+66F4) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 新 (U+65B0) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:30: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.30 \newlabel
+              {alg:update-digest}{{4.4}{21}{认证索引节点更新}{algorithm.4.4}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 认 (U+8BA4) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 证 (U+8BC1) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 索 (U+7D22) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 引 (U+5F15) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 节 (U+8282) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 点 (U+70B9) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 更 (U+66F4) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 新 (U+65B0) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:33: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.33 \newlabel
+              {alg:trapdoor}{{4.5}{22}{查询陷门生成}{algorithm.4.5}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 查 (U+67E5) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 询 (U+8BE2) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 陷 (U+9677) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 门 (U+95E8) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 生 (U+751F) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 成 (U+6210) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:39: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.39 \newlabel
+              {alg:range-query}{{4.6}{24}{范围查询}{algorithm.4.6}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 范 (U+8303) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 围 (U+56F4) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 查 (U+67E5) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 询 (U+8BE2) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+./chapters/scheme.aux:41: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.41 \newlabel
+              {alg:range-verify}{{4.7}{25}{范围结果验证}{algorithm.4.7}{}}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 范 (U+8303) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 围 (U+56F4) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 结 (U+7ED3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 果 (U+679C) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 验 (U+9A8C) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no 证 (U+8BC1) in font [lmroman10-regular]:mapping=t
+ex-text;!
+)
+Overfull \hbox (13.28pt too wide) in paragraph at lines 10--7
+[]\TU/lmr/m/n/10 rfig:prefix-tree4.114前缀树示意图figure.caption.7  rfig:blockchain4.
+214扩展区块结构figure.caption.8
+ []
+
+
+Overfull \hbox (174.73001pt too wide) in paragraph at lines 10--7
+\TU/lmr/m/n/10 ralg:setup4.115系统初始化algorithm.4.1  ralg:build-empty-tree4.216空树构
+造过程algorithm.4.2    rfig:objreg4.318ObjReg索引示例figure.caption.9
+ []
+
+
+Overfull \hbox (70.92001pt too wide) in paragraph at lines 10--7
+\TU/lmr/m/n/10 rfig:att-digest4.419AttDigest示例figure.caption.10   rfig:rng-dige
+st4.519RngDigest示例figure.caption.11
+ []
+
+
+Overfull \hbox (9.67001pt too wide) in paragraph at lines 10--7
+\TU/lmr/m/n/10 ralg:index-update4.320索引更新algorithm.4.3  ralg:update-digest4.421
+认证索引节点更新algorithm.4.4
+ []
+
+[1
+
+] (./_test_aux.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+Package rerunfilecheck Warning: File `_test_aux.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `_test_aux.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
+ ) 
+Here is how much of TeX's memory you used:
+ 7545 strings out of 470139
+ 118780 string characters out of 5475197
+ 517669 words of memory out of 5000000
+ 36123 multiletter control sequences out of 15000+600000
+ 628089 words of font info for 42 fonts, out of 8000000 for 9000
+ 36 hyphenation exceptions out of 8191
+ 72i,5n,79p,251b,328s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on _test_aux.pdf (1 page).

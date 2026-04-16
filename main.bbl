@@ -19,6 +19,322 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
+    \entry{smith2020biological}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=440408ac5fb70ad6f9eae5ef0ee839fb}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Emily},
+           giveni={E\bibinitperiod}}}%
+      }
+      \name{namea}{2}{}{%
+        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=440408ac5fb70ad6f9eae5ef0ee839fb}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Emily},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{publisher}{1}{%
+        {Historical Engineering Society}%
+      }
+      \strng{namehash}{2d05b2cf738af6ea5fe08887b681d257}
+      \strng{fullhash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{fullhashraw}{39c4f1573265ba378056e4cac1f34625}
+      \strng{bibnamehash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{authorbibnamehash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{authornamehash}{2d05b2cf738af6ea5fe08887b681d257}
+      \strng{authorfullhash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{authorfullhashraw}{39c4f1573265ba378056e4cac1f34625}
+      \strng{nameabibnamehash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{nameanamehash}{2d05b2cf738af6ea5fe08887b681d257}
+      \strng{nameafullhash}{39c4f1573265ba378056e4cac1f34625}
+      \strng{nameafullhashraw}{39c4f1573265ba378056e4cac1f34625}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Historical Engineering}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{2}
+      \field{title}{Biological Mechanisms in Ancient Construction: The Role of Cattle and Horses}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{35}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{123\bibrangedash 134}
+      \range{pages}{12}
+      \keyw{smith2020biological}
+    \endentry
+    \entry{chen2019mechanics}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{publisher}{1}{%
+        {Civil Engineering Press}%
+      }
+      \strng{namehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{fullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{fullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{bibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{authorbibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{authornamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{authorfullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{authorfullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{nameabibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{nameanamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{nameafullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \strng{nameafullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Mechanics of Animal Power in Civil Engineering}
+      \field{usera}{M}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \true{nocite}
+      \keyw{chen2019mechanics}
+    \endentry
+    \entry{song2000practical}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=13f93515c5184d08bed11373075ca839}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Dawn\bibnamedelima Xiaodong},
+           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=45a593fbd4e5b2f4d60199ccfdb4fe59}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7008e0fc312a01ec512c7479e63bf472}{%
+           family={Perrig},
+           familyi={P\bibinitperiod},
+           given={Adrian},
+           giveni={A\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=13f93515c5184d08bed11373075ca839}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Dawn\bibnamedelima Xiaodong},
+           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=45a593fbd4e5b2f4d60199ccfdb4fe59}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7008e0fc312a01ec512c7479e63bf472}{%
+           family={Perrig},
+           familyi={P\bibinitperiod},
+           given={Adrian},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Berkeley, CA, USA}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{1a3f471093e7b06f579044a814fff0da}
+      \strng{fullhash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{fullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{bibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{authorbibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{authornamehash}{1a3f471093e7b06f579044a814fff0da}
+      \strng{authorfullhash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{authorfullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{nameabibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{nameanamehash}{1a3f471093e7b06f579044a814fff0da}
+      \strng{nameafullhash}{23ba9ecfd68faf13f1dbb63e79866235}
+      \strng{nameafullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 2000 IEEE Symposium on Security and Privacy (S\&P)}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{month}{5}
+      \field{note}{Also known as S\&P 2000}
+      \field{title}{Practical techniques for searches on encrypted data}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2000}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{44\bibrangedash 55}
+      \range{pages}{12}
+      \keyw{song2000practical}
+    \endentry
+    \entry{xu2019vchain}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=9e3f5382bd82f58980e0e9c0368f63fc}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=08835018e7f90fcf262517bf88eb4d72}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5d099836f6a91712f1b8f9de548a019f}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=9e3f5382bd82f58980e0e9c0368f63fc}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=08835018e7f90fcf262517bf88eb4d72}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5d099836f6a91712f1b8f9de548a019f}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Amsterdam, The Netherlands}%
+      }
+      \strng{namehash}{ccc5662d253a3405c597903dc310f4a8}
+      \strng{fullhash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{fullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{bibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{authorbibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{authornamehash}{ccc5662d253a3405c597903dc310f4a8}
+      \strng{authorfullhash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{authorfullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{nameabibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{nameanamehash}{ccc5662d253a3405c597903dc310f4a8}
+      \strng{nameafullhash}{c04cd11d434bccc3daefff23ec26f1ae}
+      \strng{nameafullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{The 2019 International Conference on Management of Data}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{vChain: Enabling verifiable boolean range queries over blockchain databases}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{141\bibrangedash 158}
+      \range{pages}{18}
+      \keyw{xu2019vchain}
+    \endentry
+    \entry{williams2018ethics}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=ab8e9cdec237082a76dc691175185bf6}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=ab8e9cdec237082a76dc691175185bf6}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{publisher}{1}{%
+        {Ethical Engineering Association}%
+      }
+      \strng{namehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{fullhash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{fullhashraw}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{bibnamehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{authorbibnamehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{authornamehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{authorfullhash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{authorfullhashraw}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{nameabibnamehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{nameanamehash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{nameafullhash}{ab8e9cdec237082a76dc691175185bf6}
+      \strng{nameafullhashraw}{ab8e9cdec237082a76dc691175185bf6}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Ethics in Engineering}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{3}
+      \field{title}{Engineering Ethics in the Use of Animal Labor}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{42}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{210\bibrangedash 220}
+      \range{pages}{11}
+      \keyw{williams2018ethics}
+    \endentry
     \entry{kim2021sustainability}{article}{}{}
       \name{author}{2}{}{%
         {{hash=e29a9ad800ebc95d571b21028d15b0d4}{%
@@ -62,8 +378,8 @@
       \strng{nameanamehash}{7cfc71985e7cedb9cb61558cee92e7d6}
       \strng{nameafullhash}{e9c5cfedd532f28bd31c67d019e32d2f}
       \strng{nameafullhashraw}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Sustainable Construction}
@@ -78,72 +394,10 @@
       \field{volume}{12}
       \field{year}{2021}
       \field{dateera}{ce}
+      \true{nocite}
       \field{pages}{1\bibrangedash 12}
       \range{pages}{12}
       \keyw{kim2021sustainability}
-    \endentry
-    \entry{chen2023experiments}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
-      }
-      \name{namea}{2}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{publisher}{1}{%
-        {Mechanical Engineering Society}%
-      }
-      \strng{namehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{fullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{fullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{bibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authorbibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authornamehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{authorfullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authorfullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameabibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameanamehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{nameafullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameafullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Structural Mechanics}
-      \field{langid}{english}
-      \field{languageid}{english}
-      \field{lansortorder}{4}
-      \field{number}{2}
-      \field{title}{Experimental Analysis of Animal Power in Structural Stability}
-      \field{usera}{J}
-      \field{userd}{english}
-      \field{userf}{english}
-      \field{volume}{45}
-      \field{year}{2023}
-      \field{dateera}{ce}
-      \field{pages}{88\bibrangedash 97}
-      \range{pages}{10}
-      \keyw{chen2023experiments}
     \endentry
     \entry{brown2022casestudies}{article}{}{}
       \name{author}{2}{}{%
@@ -188,8 +442,8 @@
       \strng{nameanamehash}{f961e9ff7d5cea4e0e8075d870f2feab}
       \strng{nameafullhash}{26e752553315e4131a747860ba0074bd}
       \strng{nameafullhashraw}{26e752553315e4131a747860ba0074bd}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Civil Engineering Case Studies}
@@ -204,9 +458,74 @@
       \field{volume}{8}
       \field{year}{2022}
       \field{dateera}{ce}
+      \true{nocite}
       \field{pages}{345\bibrangedash 356}
       \range{pages}{12}
       \keyw{brown2022casestudies}
+    \endentry
+    \entry{chen2023experiments}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+      }
+      \name{namea}{2}{}{%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{publisher}{1}{%
+        {Mechanical Engineering Society}%
+      }
+      \strng{namehash}{d0145314fb6db74c3c705bc6b2c8f435}
+      \strng{fullhash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{fullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{bibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{authorbibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{authornamehash}{d0145314fb6db74c3c705bc6b2c8f435}
+      \strng{authorfullhash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{authorfullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{nameabibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{nameanamehash}{d0145314fb6db74c3c705bc6b2c8f435}
+      \strng{nameafullhash}{47cd1796761a480a2957ffd3ccf39cc5}
+      \strng{nameafullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Structural Mechanics}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{2}
+      \field{title}{Experimental Analysis of Animal Power in Structural Stability}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{45}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{88\bibrangedash 97}
+      \range{pages}{10}
+      \keyw{chen2023experiments}
     \endentry
   \enddatalist
 \endrefsection

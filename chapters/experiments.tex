@@ -1,0 +1,90 @@
+\chapter{实验分析}
+
+\section{测试环境}
+实验平台配置如下：
+
+CPU：AMD Ryzen 7 1700 Eight‑Core Processor 3.00 GHz
+
+内存：32.0 GB
+
+硬盘：2 TB
+
+操作系统：Windows 10 专业版 19042.928（20H2）
+
+开发语言与工具：RustRover
+
+数据处理相关库：secrets、hashlib、math
+
+核心实现与性能测试使用 Rust
+\section{数据集与测试方案}
+
+\subsection{数据集}
+实验采用系统自构造测试数据集，共包含2000个区块，每个区块最多包含4个数据对象。对象统一表示为
+$Object_i=\langle T_i,V_i,W_i\rangle$，
+其中$T_i$表示时间戳属性，在实验中等同于区块高度；$V_i$表示对象的数值属性；$W_i$表示对象的关键字集合。实验中，关键字词表大小设置为6，前缀词表大小设置为31，数值属性前缀编码位长设置为4 bit，树结构扇出设置为4，累加器参数设置为$q=256$。
+
+为考察滑动窗口大小对索引构建开销的影响，本文分别取时间窗口大小为2、4、8、16和32个区块。为考察不同查询任务下的系统性能，进一步设置了五类典型查询，即单关键字查询（single）、布尔合取查询（and）、布尔析取查询（or）、一维范围查询（range）以及二维范围查询（range\_2d）。其中，VSRQ主要面向二维范围检索场景，因此仅在二维范围查询中参与对比。
+
+\subsection{测试指标}
+为了全面评估所提方案的构建效率、查询效率以及验证代价，本文选取以下测试指标：
+
+（1）\textbf{ADS生成时间}：表示系统在给定时间窗口下，为每个新区块构建认证数据结构（Authenticated Data Structure, ADS）所需的平均时间，用于衡量索引构建阶段的时间开销。
+
+（2）\textbf{ADS块均大小}：表示每个区块对应ADS的平均存储开销，用于衡量索引结构的空间代价。
+
+（3）\textbf{陷门生成时间}：表示用户针对不同查询类型生成查询令牌或陷门所需的时间，用于反映用户侧查询预处理开销。
+
+（4）\textbf{查询时间}：表示服务端在接收到查询请求后，完成索引检索、结果组织以及验证对象生成所需的时间，用于衡量查询执行效率。
+
+（5）\textbf{验证时间}：表示用户对返回结果及其验证对象进行完整性验证所需的时间，用于衡量查询结果验证代价。
+
+（6）\textbf{VO大小}：表示不同查询类型下验证对象（Verification Object, VO）的大小，用于衡量查询返回证明的通信开销。
+
+需要说明的是，由于不同方案和不同查询类型下的性能差异跨度较大，图中纵坐标均采用对数坐标进行展示，以便更清晰地反映各方案之间的数量级差异。
+
+\subsection{测试结果}
+
+\subsubsection{ADS构建开销分析}
+综合图~\ref{fig:ads_construction}可以看出，VSCC在构建时间和存储开销上落后于vChain+，主要是因为VSCC同时维护关键字和前缀两套倒排树，其内部节点存储了活跃集合的累加器，导致每次插入或删除都需要沿路径更新所有祖先节点的累加器，这将涉及到多处群指数运算，且序列化时这些集合会显著增加存储体积；而vchain仅将累加器保存在叶子节点，内部节点只存储哈希，更新时仅需重算单条路径的哈希，因此构建更快、存储更紧凑。
+
+总而言之，在索引构建阶段，vChain+在时间和空间两个维度上均表现出更低的基础开销，而VSCC则以更高的构建代价换取了更强的查询表达能力与更紧凑的后续验证对象。
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_ads_construction.png}
+\caption{不同时间下ADS构建开销对比}
+\label{fig:ads_construction}
+\end{figure}
+
+
+\subsubsection{查询与验证开销分析}
+如图~\ref{fig:query_breakdown}(a)所示，在陷门生成阶段，VSCC耗时最短，vChain+次之，VSRQ最长。VSCC 仅需将查询条件哈希映射到词表编号，计算量极小；vChain+ 需要为数值区间生成边界令牌，略增开销；VSRQ 需将二维矩形分解为多个空间前缀，涉及循环与字符串操作，因此耗时最高。
+
+如图~\ref{fig:query_breakdown}(b)所示，在查询时间方面，不同方案在不同查询类型下各有特点：single查询中 VSCC 通过哈希表直接定位倒排列表，优于需遍历 Trie 的 vChain+；and查询中 vChain+ 的 Trie 结构可先取最小结果集再求交，效率高于 VSCC 获取完整列表再做集合运算；or查询中 VSCC 的集合运算证明机制更为高效，而 vChain+ 的 or 因需处理多个路径证明导致开销更大；一维range查询中 vChain+ 的 B+ 树支持对数级范围扫描，VSCC 则需将区间拆分为多个前缀再合并并集，开销随区间宽度线性增长；二维range\_2d查询中 VSRQ 的四叉树递归剪枝并利用前缀累加器快速判定不相交节点，优于 VSCC 和 vChain+ 通过两个一维范围取交集的低效方式。
+
+如图~\ref{fig:query_breakdown}(c)所示，在验证时间方面，在验证性能上，不同方案同样表现出显著差异：single / and / or 查询中 VSCC 更优，因为 VSCC 的证明结构紧凑，其内部节点预存了活跃集合的累加器，使得布尔运算只需常数个群元素即可完成证明验证，即常数次配对运算，而 vChain+ 需对每个原子查询验证整条 Merkle 路径，且布尔运算需逐一验证多个中间集合的累加器证明，导致验证开销更大；
+一维 range 查询中 vChain+ 更优，其 B+ 树范围证明只需验证覆盖叶子节点的单条路径，而 VSCC 需对区间拆分出的每个前缀分别验证 Merkle 路径，再验证并集累加器证明，步骤更多；二维 range\_2d 查询中 VSRQ 最优，其 VO 条目少，不相交节点仅需常数次配对验证，相交节点只需检查哈希一致性，而 VSCC 和 vChain+ 需分别验证两个一维范围再取交集，验证步骤显著更多。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig2_query_time_breakdown.png}
+\caption{不同查询类型下查询处理开销对比}
+\label{fig:query_breakdown}
+\end{figure}
+
+\subsubsection{VO大小分析}
+如图~\ref{fig:vo_size}所示，随着查询类型从single逐步扩展到and、or、range以及range\_2d，三种方案的VO大小总体上呈增长趋势。这说明随着查询语义复杂度提升，系统需要返回更多中间证明信息与认证路径，从而导致验证对象规模增加。
+
+此外，在 single、and、or 和 range 查询中，VSCC 的 VO 始终小于 vChain+，原因在于 VSCC 采用完全平衡的 f 叉树，实验中高度仅为2，Merkle 路径短；而 vChain+ 的 Trie 树高度等于关键字字符串长度，路径哈希多，且布尔证明需返回多个完整路径，导致 VO 更大。对于二维范围查询，VSRQ 的 VO 最大，因其需返回多个空间前缀的不相交证明及四叉树路径节点；vChain+ 次之，VSCC 最小。这表明 VSRQ 以更大的证明体积换取了查询与验证效率，而 VSCC 在证明紧凑性上综合最优。
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/fig3_vo_size.png}
+\caption{不同查询类型下验证对象VO大小对比}
+\label{fig:vo_size}
+\end{figure}
+
+
+
+综合图~\ref{fig:query_breakdown}与图~\ref{fig:vo_size}可以看出，不同方案在“查询时间—验证时间—证明大小”之间表现出不同的权衡关系：VSCC在布尔查询和VO压缩方面表现突出，vChain+在部分范围类查询中具有更低的执行或验证开销，而VSRQ则在二维范围查询效率上最具优势，但通信开销相对更大。
+
+\section{本章小结}
+本章基于自构造区块链数据集，对VSCC、vChain+和VSRQ三种方案在索引构建、查询处理和结果验证三个阶段的性能进行了实验分析。实验结果表明：在ADS构建阶段，vChain+具有更低的时间与空间开销，而VSCC构建代价相对更高；在查询阶段，VSCC在单关键字和部分布尔查询中表现较好，vChain+在部分一维范围查询中更具优势，VSRQ则在二维范围查询场景下表现最优；在验证阶段，VSCC在布尔类查询上的验证效率较高，同时其VO规模整体小于vChain+，说明其在通信开销控制方面具有一定优势。总体而言，VSCC在保证多类型查询支持能力的同时，在布尔查询效率和证明紧凑性方面表现出较好的综合性能。

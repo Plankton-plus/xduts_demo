@@ -1,5 +1,7 @@
 \chapter{密文查询与验证}
 \section{单关键字查询}
+由于系统采用滑动窗口模型，每个区块仅承诺以该块为右端点的当前窗口状态，因此针对时间区间$[t_s,t_e]$的查询，需要被划分为一组与时间窗口状态对齐的子查询，每个子查询都对应某个窗口末端区块上的索引根，从而保证查询、验证与链上状态严格对应。
+
 查询阶段，设用户在某个窗口状态$h$下查询关键字$w$。用户首先在本地执行与初始化阶段相同的关键字规范化和带密钥映射，得到$tok(w)=PRF_{kw}(w)$,然后在共享词表中查得其关键字编号$kw_{id}=\mathcal{R}(tok(w))$。
 
 若词表中不存在该关键字编号，则说明该关键字不再系统词汇表中，查询结果直接为空。若存在对应编号$k$,则SP在AttDigest中按照$k$的唯一路径定位到对应叶节点，并返回当前窗口下该关键字对应的结果对象标识符集合$R_k$以及该叶节点到AttDigest根的Merkle认证路径$\pi_k$。于是，查询结果可表示为$\langle R_k,\pi_k\rangle$。
@@ -15,5 +17,66 @@
 这种设计下，SP的恶意行为可能出现在两个层面。第一，SP可能会在某个原子关键字查询结果中遗漏对象、添加无关对象或返回错误路径，但这类攻击会在原子结果的单关键字验证阶段被发现。第二，SP可能会在集合运算过程中作恶，例如再并集结果中遗漏应出现的元素、加入不属于任一集合的元素、或在交集结果中省略真实公共元素、加入仅属于某一侧属于集合的元素。由于每一步中间结果都必须通过相应的累加器运算证明验证，因此上述伪造行为均会导致证明不成立，用户据此拒绝该查询结果。
 
 因此，布尔查询的验证结果可以概括为:先认证每个原子关键字对应的结果集合，再逐步认证每一步集合运算，最终得到与表达式$\Phi_w$语义一致的可验证结果集合$R_w$。
+\begin{algorithm}[H]
+\caption{Boolean Query (Client \& Server)}
+\label{alg:boolean-query-gen}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Window state $h$, boolean expression $\Phi_w(w_1,\ldots,w_m)$, shared dictionary $\mathcal{R}$
+\Ensure Query response $\langle \{(R_{k_j},\pi_j)\}_{j=1}^{m},\ \Pi_{op},\ R_w \rangle$
+\State // Client: map keywords to ids
+\ForAll{$w_j$ in $\Phi_w$}
+    \State $tok_j \leftarrow PRF_{kw}(w_j)$
+    \State $k_j \leftarrow \mathcal{R}(tok_j)$
+    \If{$k_j$ not found}
+        \State \Return $\langle \emptyset,\emptyset,\emptyset \rangle$
+    \EndIf
+\EndFor
+\State // Server: fetch atomic results with proofs
+\ForAll{$k_j$}
+    \State Locate leaf of $k_j$ in AttDigest
+    \State Obtain $\langle R_{k_j},\pi_j \rangle$
+\EndFor
+\State // Server: evaluate boolean expression with accumulator proofs
+\State Compute $R_w \leftarrow \Phi_w(\{R_{k_j}\})$
+\State Generate accumulator proofs $\Pi_{op}$ for each set operation
+\State \Return $\langle \{(R_{k_j},\pi_j)\}_{j=1}^{m},\ \Pi_{op},\ R_w \rangle$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Boolean Query Verification (Client)}
+\label{alg:boolean-query-verify}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Response $\langle \{(R_{k_j},\pi_j)\}_{j=1}^{m},\ \Pi_{op},\ R_w \rangle$, public root $root_h^{att}$
+\Ensure Verified result $R_w$ or $\perp$
+\State // Verify atomic keyword results
+\ForAll{$\langle R_{k_j},\pi_j \rangle$}
+    \State $cnt_j \leftarrow |R_{k_j}|$
+    \State $acc_j \leftarrow Acc(R_{k_j})$
+    \State $h_j \leftarrow H(k_j \parallel acc_j \parallel cnt_j)$
+    \State $root'_j \leftarrow$ recompute root via $\pi_j$
+    \If{$root'_j \neq root_h^{att}$}
+        \State \Return $\perp$
+    \EndIf
+\EndFor
+\State // Verify accumulator proofs for set operations
+\ForAll{$\pi \in \Pi_{op}$}
+    \If{VerifyAccumulatorProof($\pi$) = false}
+        \State \Return $\perp$
+    \EndIf
+\EndFor
+\Return $R_w$
+\end{algorithmic}
+\end{algorithm}
+
+
 \section{范围查询}
-\section{聚合验证}
+单维范围查询的查询处理算法也类似于处理布尔关键字的算法。设用户在某个窗口状态$h$下发起数值区间查询$[a,b]$，用户先将其转换为最小覆盖前缀集合$\mathbb{R}([a,b])=\{p_1,p_2,\ldots,p_s\}$。其中，每个前缀$p_i$都对应唯一一个Range\allowbreak Digest中的前缀节点。在得到$\langle R_{pi},\pi_{pi}\rangle$基础上进一步根据累加器算法得到最终结果集合和集合运算证明$\langle R_V,\pi_{range}\rangle$。最终,单维范围查询结果可表示为
+\begin{equation}
+    Result_v=\langle \{(R_{pi},\pi_{pi})\}_{i=1}^{s},\pi_{range},R_V\rangle
+\end{equation}
+用户验证与上文类似，在此不再赘述。
+
+将算法扩展至多维查询是直接的。多于多维数据，可以为每个维度构建\linebreak Range\allowbreak Digest索引。SP在查询过程中在每一个Range\allowbreak Digest树上进行搜索，以获得满足该维度查询条件的查询结果。然后，SP可以调用可验证集合交集来计算最终结果。

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{三种方案主要计算开销对比}
+\label{tab:complexity_compare}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{ccccc}
+\toprule
+阶段 & VSCC & Vchain+ & VSRQ \\
+\midrule
+系统建立   & $q^{2}E$     & $q^{2}E$     & $qE$ \\
+索引构建   & $2nE$        & $nE$         & $nE$ \\
+陷门生成   & --     & --     & $sE$ \\
+关键字查询 & $kE$       & $kE$       & -- \\
+范围查询   & $2sE$      & $sE$       & $vE$ \\
+结果验证   & $(k+s)E+P$   & $(k+s)E+P$   & $vE+P$ \\
+\bottomrule
+\end{tabular}
+\end{table}

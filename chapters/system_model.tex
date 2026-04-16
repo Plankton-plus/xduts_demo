@@ -1,101 +1,123 @@
 \chapter{方案模型}
-本章将系统性介绍本文提出的可验证区块链查询方案的整体架构、数据与查询建模、核心算法流程及安全性目标。通过形式化建模与安全分析，为后续方案实现与性能评估奠定理论基础。
+本章将系统性介绍本文提出的可验证区块链查询方案的系统、数据与查询建模、并通过形式化定义与安全分析，为后续方案实现奠定基础。
 
 \section{系统模型}
-本文提出了一种新的vscc框架，研究了在密态区块链数据库上的可验证查询处理。如图\ref{fig:system-model}展示了本文的系统模型。
+本文提出了一种新的VSCC框架，研究了在密态区块链数据库上的可验证查询处理。如图~\ref{fig:system-model}展示了本文的系统模型。
 DO 负责系统初始化、数据加密、索引构建与更新，并将密文索引上传至区块链，而真实数据以加密形式存储在链下数据库中。DU 作为轻量级节点，在本地利用授权密钥材料生成查询陷门，
-并向 SP 发起查询请求。SP 基于链上索引执行检索，生成结果集及验证对象后广播给其他全节点进行共识投票。投票结果同时记录在区块链上，以支持结果审计和抗抵赖。
-最终，SP 将带有共识签名的查询结果返回给 DU，DU 在本地完成验证与解密。
+并向 SP 发起查询请求。SP 基于链上索引执行检索，生成结果集及验证对象后返回给 DU，DU 在本地完成验证与解密。
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/System-Model-of-vscc.png}
-    \caption{vChain系统模型}
+    \includegraphics[width=0.65\textwidth]{figures/system_model.png}
+    \caption{VSCC系统模型}
     \label{fig:system-model}
 \end{figure}
 
-为了实现对存储在区块链或分布式数据库中复杂数据的统一处理，我们对数据对象及用户查询请求进行形式化建模。
+为了实现对分布式数据库中复杂数据的统一处理，我们对数据对象及用户查询请求进行形式化建模。
 
-我们将系统中的数据对象建模为一系列序列化对象$o_1, o_2, \dots, o_n$，每个数据对象 $o_i$ 都可以表示为三元组:
+我们将系统中的数据对象建模为一系列序列化对象 $o_1, o_2, \dots, o_n$，每个数据对象 $o_i$ 可以表示为三元组：
 \begin{equation}
-    o_i = \langle T_i,V_i,W_i \rangle
+    o_i = \langle t_i, W_i, v_i \rangle
 \end{equation}
-
-其中，$T_i$ 表示对象的时间属性，在本文场景下可等同理解为对象写入时对应的区块高度；$V_i$ 表示对象的数值属性向量，为了便于说明，下文主要以一维数值属性为例；$W_i$ 表示对象的关键字集合。例如，考虑一条供应链金融中的资产凭证记录 $o_i = \langle 2024 \text{-} 03 \text{-} 22 ; 10:00:00,; 5000,; {\text{“Alice”},\text{“Bob”}} \rangle$。该对象包括一个交易时间戳 $T_i = 2024 \text{-} 03 \text{-} 22 ; 10:00:00$，属性值集合 $V_i$ 记录了该笔资产的金额 $5000$ 元，而 $W_i$ 则包含了该资产的发行方“Alice”、接收方“Bob”。
+其中，$t_i$ 表示对象的时间属性，在本文场景下可等同理解为对象写入时对应的区块高度；$W_i$ 表示对象的关键字集合；$v_i$ 表示对象的数值属性向量，为了便于说明，下文主要以一维数值属性为例。例如，考虑一条供应链金融中的资产凭证记录：
+\begin{equation}
+    o_i = \langle \text{2024-03-22 10:00:00}, \{\text{Alice}, \text{Bob}\}, 5000 \rangle
+\end{equation}
+该对象包括一个交易时间戳 $t_i = \text{2024-03-22 10:00:00}$，关键字集合 $W_i$ 则包含了该资产的发行方“Alice”和接收方“Bob”，而数值属性 $v_i$ 记录了该笔资产的金额 $5000$ 元。
 
 基于上述建模，用户发起的复杂检索请求可以表示为一个三元组查询：
 \begin{equation}
-    Q = \langle [t_s,t_e],\Phi_{W},\Phi_{V}\rangle
+    Q = \langle [t_s, t_e], \Phi_W, \Phi_V \rangle
 \end{equation}
+其中，$[t_s, t_e]$ 是查询时间区间，$\Phi_W$ 为定义在关键字上的布尔表达式（仅支持合取与析取），$\Phi_V$ 为定义在数值属性上的范围查询。当查询不包含某类条件时，可将对应谓词设为空。例如，一个典型的审计查询可以表示为：
+\begin{equation}
+    Q = \langle [2024\text{-}01, 2024\text{-}03], (\text{Buyer} = \text{Alice} \wedge \text{Status} = \text{Approved}), [1000, 5000] \rangle
+\end{equation}
+该查询将搜索所有时间戳在 2024 年第一季度内、金额位于 $[1000, 5000]$ 范围内，且关键字同时满足买方为 Alice 和状态为已审核的交易记录。
 
-其中，$[t_s, t_e]$ 是查询时间区间，$\Phi_{W}$ 为定义在关键字上的布尔表达式，仅支持合取与析取，$\Phi_{V}$ 为定义在数值属性上的范围查询。当查询不包含某类条件时，可将对应谓词记为空。
-例如，一个典型的审计查询可以表示为：$Q = \langle [2024\text{-}01, 2024\text{-}03],; [1000, 5000],; (\text{Buyer: Alice} \wedge \text{Status: Approved}) \rangle$。该查询将搜索所有时间戳在 2024 年第一季度内、金额位于 $[1000, 5000]$ 范围内，且属性同时满足买方为 Alice 和状态为“已审核”的交易记录。
-
-由于系统采用滑动窗口模型，每个区块仅承诺以该块为右端点的当前窗口状态，因此针对时间区间$[t_s,t_e]$的查询，需要被划分为一组与时间窗口状态对齐的子查询，每个子查询都对应某个窗口末端区块上的索引根，从而保证查询、验证与链上状态严格对应。
 
 \section{系统形式化定义}
-本文提出的可验证查询方案由以下六个多项式时间算法组成：
+本文提出的可验证查询方案包括六个关键阶段：系统初始化、索引构建、陷门生成、查询执行、结果验证和结果解密。相应地，方案由以下六个多项式时间算法组成：
 
-（1）\quad $\textsf{Setup}(1^\lambda) \to (msk, params)$：由数据拥有者（DO）执行。输入安全参数 $\lambda$，输出系统主密钥 $msk$（包含对称密钥 $mk$ 和累加器私钥 $sk$）及公开参数 $params$（包含累加器公钥 $pk$ 和全局注册表配置）。
+\begin{enumerate}[label=(\arabic*)]
+    \item $\mathbf{Setup}(1^\lambda,q)\rightarrow(msk,pp)$：由 DO 执行。输入安全参数 $\lambda$ 和累加器参数 $q$，输出主密钥 $msk=(mk,sk)$，其中 $mk$ 为令牌生成与数据加密所需的对称密钥，$sk$ 为累加器私钥；输出公开参数 $pp=(pk,H,F,q)$，其中 $pk$ 为累加器公钥，$H$ 为哈希函数，$F$ 为伪随机函数。
 
-（2）\quad $\textsf{GenIndex}(D, msk) \to (I, acc)$：由 DO 执行。输入原始数据集 $D$，利用 $msk$ 对数据进行预处理、规范化及加密映射，生成密文索引 $I$（即 \texttt{IndexedObject}）和对应的累加器摘要 $acc$。
+    \item $\mathbf{GenIndex}(D,msk,\omega,f)\rightarrow(\mathcal{M}_W,\mathcal{M}_P,I)$：由 DO 执行。输入原始数据集 $D=\{o_i=\langle t_i,W_i,v_i\rangle\}$、主密钥 $msk$、滑动窗口大小 $\omega$ 和树结构扇出 $f$，首先生成关键字词表 $\mathcal{M}_W$ 与前缀词表 $\mathcal{M}_P$，随后对数据进行密文映射并构建密文索引 $I$。对于每个区块 $B_h$，系统在链上维护对象注册索引、关键字认证索引和范围认证索引的根摘要 $\langle root_h^{obj}, root_h^{att}, root_h^{rng}\rangle$，作为对应窗口状态的认证承诺。
 
-（3）\quad $\textsf{Trapdoor}(Q, msk) \to T_Q$：由数据用户（DU）执行。输入查询请求 $Q = \langle [t_s, t_e], [a, b], \phi \rangle$，利用授权密钥材料生成包含密文令牌（Tokens）的查询陷门 $T_Q$ 。
+    \item $\mathbf{Trapdoor}(Q,mk,\mathcal{M}_W,\mathcal{M}_P)\rightarrow T_Q$：由 DU 执行。输入查询请求 $Q$、令牌生成密钥 $mk$、关键字词表 $\mathcal{M}_W$ 和前缀词表 $\mathcal{M}_P$，生成对应的查询陷门 $T_Q$。
 
-（4）\quad $\textsf{Query}(I, T_Q, params) \to (R, \pi)$：由服务提供商（SP）执行。SP 在密文索引 $I$ 上检索满足陷门 $T_Q$ 条件的结果集 $R$，并根据集合运算逻辑生成对应的密码学证明 $\pi$。
+    \item $\mathbf{Query}(I,T_Q,pp)\rightarrow(R_Q,VO_Q)$：由 SP 执行。在密文索引 $I$ 上检索满足陷门 $T_Q$ 的结果集 $R_Q$，并生成对应的验证对象 $VO_Q=\{\pi_{obj},\pi_{att},\pi_{rng},\Pi_{op}\}$。
 
-（5）\quad $\textsf{Verify}(R, \pi, params, acc) \to \{0, 1\}$：由 DU 或全节点执行。利用公开参数和累加器摘要验证结果集 $R$ 的可靠性与完整性。若验证通过则输出 $1$，否则输出 $0$。
+    \item $\mathbf{Verify}(R_Q,VO_Q,pp)\rightarrow\{0,1\}$：由 DU 执行。利用公开参数 $pp$ 和验证对象 $VO_Q$ 对结果集 $R_Q$ 的正确性与完备性进行验证。若验证通过则输出 $1$，否则输出 $0$。
 
-（6）\quad $\textsf{Decrypt}(R, msk) \to D_R$ ：由 DU 执行。对通过验证的结果集进行解密，恢复出原始明文数据。
+    \item $\mathbf{Decrypt}(R_Q,mk)\rightarrow D_Q$：由 DU 执行。对通过验证的结果集 $R_Q$ 进行解密，恢复对应的明文结果集 $D_Q$。
+\end{enumerate}
+
 \input{tables/notations.tex}
 \section{威胁模型与安全目标}
 
-\subsection{安全模型}
-本方案的安全性通过攻击者 $\mathcal{A}$ 与挑战者 $\mathcal{B}$ 之间的形式化博弈进行定义。
-\subsubsection{关键字猜测攻击安全博弈}
-由于本方案中的关键字令牌 $Token_{kw}$ 存储在公开的注册表中，必须证明即使敌手获知部分令牌和对应的索引 ID，也无法在离线状态下通过枚举关键字来识别未知的陷门。
+% \subsection{安全模型}
 
-初始化 (Setup)：挑战者 $\mathcal{B}$ 运行密钥生成算法，生成主密钥 $mk$ 和累加器参数 $(pk, sk)$。$\mathcal{B}$ 将安全参数 $\lambda$ 和公钥 $pk$ 发送给敌手 $\mathcal{A}$。
+% 为统一记号，称算法为概率多项式时间算法（PPT），记可忽略函数为 $\mathrm{negl}(\lambda)$。本文安全性从查询隐私与证明不可伪造性两方面刻画。
 
-陷门询问 (Trapdoor Query)：$\mathcal{A}$ 适应性地选择关键词集合 $W$ 提交给 $\mathcal{B}$。$\mathcal{B}$ 返回由 $mk$ 加密生成的令牌集合 $T_W = \{F(mk, kw) \mid kw \in W\}$。
+% \subsubsection{关键字猜测攻击安全博弈}
 
-挑战 (Challenge)：$\mathcal{A}$ 选择两个从未被询问过且等长的目标关键词集 $W_0^*$ 和 $W_1^*$ 提交。$\mathcal{B}$ 随机选择 $b \in \{0,1\}$，计算挑战索引 $I_b^*$ 并发送给 $\mathcal{A}$。
+% \textbf{实验 $\mathrm{Exp}^{\mathrm{KGA}}_{\mathcal{A}}(\lambda)$}：
 
-猜测 (Guess)：$\mathcal{A}$ 输出猜测值 $b' \in \{0, 1\}$。如果 $b' = b$，则称 $\mathcal{A}$ 赢得博弈。
+% \textbf{Setup}：挑战者 $\mathcal{B}$ 运行系统初始化，生成主密钥 $msk=(mk,sk)$ 与公开参数 $pp=(pk,H,F,q)$，发送 $pp$ 给攻击者 $\mathcal{A}$。
 
-安全定义：若对于任何多项式时间敌手 $\mathcal{A}$，其赢得游戏的优势 $\mathrm{Adv}_{\mathcal{A}}^{\mathrm{KGA}}(\lambda) = |\mathrm{Pr}[b'=b] - 1/2|$ 是可忽略的，则称方案满足抗关键词猜测攻击安全性。
-\subsubsection{密文不可区分性}
-为了证明非对称累加器部分的安全性，我们参考经典的 IND-CKA (Chosen-Keyword Attack) 模型。该模型确保了累加器摘要 $AccValue$ 不会泄露其包含的特定特征 ID 的任何代数信息
+% \textbf{Oracle Query}：$\mathcal{A}$ 可自适应查询若干关键字集合 $W={w_1,\dots,w_m}$。$\mathcal{B}$ 返回
+% \begin{equation}
+% T_W={F(mk,w)\mid w\in W}.
+% \end{equation}
 
-Setup：$\mathcal{B}$ 生成累加器公私钥对 $(pk, sk)$ 并将 $pk$ 发送给 $\mathcal{A}$。
+% \textbf{Challenge}：$\mathcal{A}$ 选择两个未出现过、且长度相同的关键字集合 $W_0^*,W_1^*$。$\mathcal{B}$ 选取随机比特 $b\in{0,1}$，返回
+% \begin{equation}
+% T_b^*={F(mk,w)\mid w\in W_b^*}.
+% \end{equation}
 
-Interrogation：$\mathcal{A}$ 提交多个集合 $S_i$，$\mathcal{B}$ 返回对应的累加器摘要 $acc(S_i) = g^{P_{S_i}(s)}$。
+% \textbf{Guess}：$\mathcal{A}$ 输出 $b'$。若 $b'=b$ 则成功。
 
-Challenge：$\mathcal{A}$ 选取两个不同但基数相同的集合 $S_0^*, S_1^*$。$\mathcal{B}$ 随机选取 $b \in \{0, 1\}$ 并返回挑战摘要 $acc(S_b^*)$。
+% \textbf{安全定义}：攻击者优势定义为
+% \begin{equation}
+% \mathrm{Adv}^{\mathrm{KGA}}{\mathcal{A}}(\lambda)=\left|\Pr[b'=b]-\frac{1}{2}\right|.
+% \end{equation}
+% 若对任意 PPT 攻击者 $\mathcal{A}$，有 $\mathrm{Adv}^{\mathrm{KGA}}{\mathcal{A}}(\lambda)\le \mathrm{negl}(\lambda)$，则称方案满足关键字猜测攻击安全性。
 
-Guess：$\mathcal{A}$ 输出猜测 $b'$。
+% \subsubsection{累加器证明不可伪造性安全博弈}
 
-安全定义：该安全性归约至双线性群上的 $q$-强 Diffie-Hellman ($q$-SDH) 困难性假设。在 $q$-SDH 假设成立的前提下，$\mathcal{A}$ 无法以不可忽略的优势区分两个不同集合的累加结果。
+% \textbf{实验 $\mathrm{Exp}^{\mathrm{UF}}_{\mathcal{A}}(\lambda)$}：
 
+% \textbf{Setup}：$\mathcal{B}$ 生成累加器密钥对 $(pk,sk)$，发送 $pk$ 给 $\mathcal{A}$。
 
-\subsection{安全目标}
-在本方案中中的分布式架构中，信任边界仅存在于数据拥有者（DO）与本地存储之间，外部实体均被视为潜在的对手。
-SP 负责托管密文索引并执行检索计算。由于程序故障、恶意攻击或商业利益驱动（如减少算力开销），SP 被认为是非诚实的。它可能
-修改存储的对象内容或伪造不存在的对象，也可能在复杂的集合运算（交、并、差）中遗漏部分符合条件的子集。
-在分布式交易或审计场景中，DU 可能会发起抵赖攻击（Repudiation Attack）。
-当 DU 接收到正确的查询结果后，为了逃避服务付费或恶意诬陷 SP，DU 可能会否认收到过正确的结果，
-声称 SP 提供的证明 $\pi_{opt}$ 无效或数据不完整。针对上述复杂的威胁环境，本方案旨在实现以下详尽的安全目标：
+% \textbf{Oracle Query}：$\mathcal{A}$ 可自适应提交集合 $S$。$\mathcal{B}$ 返回 $acc(S)$ 及协议允许公开的辅助认证信息。
 
-（1）\quad \textbf{完整性（Integrity）：} 确保 SP 无法篡改存储的对象内容或伪造不存在的对象。任何对存储对象的修改都必须被 DU 发现。
+% \textbf{Forgery}：$\mathcal{A}$ 输出
+% \begin{equation}
+% (S_1^*,S_2^*,R^*,op,\pi^*).
+% \end{equation}
+% 其中 $op\in{\cap,\cup,\setminus}$，且 $S_1^*,S_2^*$ 必须为此前查询过的集合。若验证算法接受
+% \begin{equation}
+% \mathbf{VerifyOp}(pk,acc(S_1^*),acc(S_2^*),op,R^*,\pi^*)=1
+% \end{equation}
+% 但 $R^* \neq op(S_1^*,S_2^*)$，则称伪造成功。
 
-（2）\quad \textbf{正确性（Correctness）：} 确保 SP 在执行集合运算（交、并、差）时，返回的结果集必须完全包含所有满足查询条件的对象，且不包含任何不满足条件的对象。
+% \textbf{安全定义}：若对任意 PPT 攻击者 $\mathcal{A}$，
+% \begin{equation}
+% \Pr[\mathrm{Exp}^{\mathrm{UF}}_{\mathcal{A}}(\lambda)=1]\le \mathrm{negl}(\lambda),
+% \end{equation}
+% 则称累加器证明具有不可伪造性。
 
-（3）\quad \textbf{抗抵赖性（Non-repudiation）：} 确保 DU 无法否认收到过正确的查询结果。任何 DU 的抵赖行为都应被系统记录并可供审计。
+% \subsection{安全目标}
+在本方案中中的分布式架构中，信任边界仅存在于数据拥有者与本地存储之间，外部实体均被视为潜在的对手。
+SP 负责托管密文索引并执行检索计算。由于程序故障、恶意攻击或商业利益驱动，SP 被认为是非诚实的。它可能
+修改存储的对象内容或伪造不存在的对象，也可能在复杂的集合运算（交、并、差）中遗漏部分符合条件的子集。针对上述复杂的威胁环境，本方案旨在实现以下详尽的安全目标：
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{隐私性}：攻击者即使观察到系统公开参数、部分查询令牌、词表编号以及认证索引结构，也无法以不可忽略的优势恢复真实查询内容或原始数据内容。
 
+    \item \textbf{正确性}：对于任意查询请求，服务端返回的结果集中不应包含任何不满足查询条件的对象。若服务端返回伪造对象或错误的集合运算结果，则用户应能够在验证阶段检测到该错误。
 
+    \item \textbf{完备性}：对于任意查询请求，所有满足查询条件的对象都应被完整返回。若服务端故意遗漏部分合法结果，或通过伪造空结果、折叠子树等方式隐藏匹配对象，则用户应能够通过认证路径和集合证明发现该行为。
+\end{enumerate}
 \subsection{本章小结}
-\\这里AI率很高
-本章围绕可验证区块链查询方案，系统阐述了系统模型、数据与查询建模、核心算法流程及安全性目标。
-通过形式化定义与安全博弈分析，明确了各参与方的职责与潜在威胁，并提出了完整性、正确性和抗抵赖等关键安全目标。
-这些内容为后续方案实现、优化与性能评估提供了理论基础和设计依据。
-
+本章围绕可验证区块链查询方案，系统阐述了系统模型、数据与查询建模、形式化定义和安全目标，为后续方案实现提供了理论基础和设计依据。

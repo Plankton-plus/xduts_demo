@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+    \centering
+    \caption{区块构建效率}
+    \label{tab:ads_cost_comparison}
+    \begin{tabular}{cccccc}
+        \toprule
+        \multirow{2}{*}{window\_size} & \multicolumn{2}{c}{构建时间 (s/block)} & \multicolumn{2}{c}{ADS 大小 (KB/block)} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        & 本文方案 & vChain+ & 本文方案 & vChain+ \\
+        \midrule
+        2   & 0.016270 & 0.002227 & 31.311 & 8.306 \\
+        4   & 0.018361 & 0.002389 & 31.958 & 9.164 \\
+        8   & 0.019856 & 0.002401 & 33.147 & 9.416 \\
+        16  & 0.022137 & 0.002418 & 35.485 & 9.657 \\
+        32  & 0.021615 & 0.002643 & 40.130 & 10.323 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

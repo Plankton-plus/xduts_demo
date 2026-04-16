@@ -13,11 +13,16 @@ ObjReg 是一棵扇出为 $f$ 的完全平衡 Merkle 树，其根哈希写入区
 ID_i = \sum_{j=0}^{h-1} d_j \cdot f^j \quad \text{其中 } d_j \in [0, f-1]
 \end{equation}
 每位 $d_j$ 对应第 $j$ 层的子节点选择，Merkle 树子节点从 $1$ 编号时，路径取 $d_j+1$。如图 \ref{fig:objreg} 所示，设扇出 $f=3$，对象 $o_6$ 的 ID 为 $6$，其三进制表示为 $020$，对应树路径为 $(1, 3, 1)$。
-
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
-\includegraphics[width=0.5\textwidth]{figures/objreg.png}
-\caption{ObjReg 树结构}
+\includegraphics[width=0.5\textwidth]{figures/ExtendBlockStructure.png}
+\caption{区块扩展结构}
+\label{fig:extendblock}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/ObjRegTree.png}
+\caption{ObjReg索引结构}
 \label{fig:objreg}
 \end{figure}
 
@@ -51,9 +56,92 @@ ID_i = \sum_{j=0}^{h-1} d_j \cdot f^j \quad \text{其中 } d_j \in [0, f-1]
 
 对于内部节点n，实际上其所覆盖的关键字编号区间$K_n$是由树结构隐式决定的，但我们仍存储其累加器摘要$acc_n$是为了批量查询优化与空子树快速判断，它并不是单关键字查询正确性的必要条件。单关键字查询的正确性已经可以由$kw_{id}$唯一路径定位的叶子认证路径保证；该字段的存在只是为了在将来支持多关键字联合调度、批零空子树等工程优化时，提供附加的认证辅助。
 
-如算法表示：在窗口末端 $b_h$ 处，系统首先枚举该窗口内的所有对象标识符。对于每个对象，获取其对应的关键字编号集合，并将该对象的标识符分别添加到每个关键字所对应的倒排集合中。全部对象处理完毕后，即可得到当前窗口下完整的倒排集合族。随后，对每个关键字的倒排集合计算累加器摘要，形成树的叶节点，再自底向上递归计算内部节点的累加器摘要与哈希值，最终得到当前窗口的 attdigest 根哈希。该根哈希被写入区块头，作为窗口 $b_h$ 对关键字索引状态的唯一承诺。
+如算法表示：在窗口末端 $b_h$ 处，系统首先枚举该窗口内的所有对象标识符。对于每个对象，获取其对应的关键字编号集合，并将该对象的标识符分别添加到每个关键字所对应的倒排集合中。全部对象处理完毕后，即可得到当前窗口下完整的倒排集合族。随后，对每个关键字的倒排集合计算累加器摘要，形成树的叶节点，再自底向上递归计算内部节点的累加器摘要与哈希值，最终得到当前窗口的AttDigest根哈希$root_h^{att}$。该根哈希被写入区块头，作为窗口 $b_h$ 对关键字索引状态的唯一承诺。
 
-举例：
+\begin{algorithm}[t]
+\caption{BuildAttDigest for Window $b_h$}
+\label{alg:build-attdigest}
+\begin{algorithmic}[1]
+\Require Window end $b_h$, object set $\mathcal{O}_h$
+\Ensure AttDigest root hash $root_h^{att}$
+\State Initialize empty inverted family $\{\mathcal{S}_{kw}\}$
+\ForAll{object $o \in \mathcal{O}_h$}
+    \State Obtain keyword id set $K(o)$
+    \ForAll{$kw \in K(o)$}
+        \State $\mathcal{S}_{kw} \leftarrow \mathcal{S}_{kw} \cup \{o\}$
+    \EndFor
+\EndFor
+\ForAll{non-empty inverted set $\mathcal{S}_{kw}$}
+    \State $acc_{kw} \leftarrow acc(\mathcal{S}_{kw})$
+    \State $cnt_{kw} \leftarrow |\mathcal{S}_{kw}|$
+    \State $h_{kw} \leftarrow H(kw \parallel acc_{kw} \parallel cnt_{kw})$
+    \State Create leaf node for $kw$
+\EndFor
+\State Build tree bottom-up
+\While{there exists a non-leaf node $n$ to compute}
+    \State $K_n \leftarrow$ non-empty keyword id set in subtree of $n$
+    \State $acc_n \leftarrow acc(K_n)$
+    \State $h_n \leftarrow H(acc_n \parallel h_{c_1} \parallel \cdots \parallel h_{c_F})$
+\EndWhile
+\State $root_h^{att} \leftarrow$ hash at the root
+\State Write $root_h^{att}$ into the block header of $b_h$
+\Return $root_h^{att}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{范围索引RangeDigest}
+RangeDigest支持数值范围查询。如前文所言，该结构将采用前缀转换思想：将数值编码为固定长度二进制串，对范围条件计算最小覆盖前缀集合，并维护“前缀到对象标识符集合”的认证映射。由于其节点键由前缀结构预先确定，滑动窗口更新时只会影响有限条前缀路径，因此仍然适合作为可删除的密文范围索引。下面给出每个索引节点定义：
+\begin{definition}
+(RangeIndex Leaf Node) 设叶节点 \(n\) 对应范围区间 \(I=[l,u]\)，其字段定义如下：
+\begin{itemize}
+    \item \(rg_{id}\) = 当前叶对应的范围区间编号
+    \item \(I_n = [l,u]\)
+    \item \(S_n\) = 落入区间 \(I\) 的对象 ID 集合
+    \item \(acc_n = acc(S_n)\)
+    \item \(cnt_n = |S_n|\)
+    \item \(h_n = H(rg_{id} \parallel I_n \parallel acc_n \parallel cnt_n)\)
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+(RangeIndex Non-Leaf Node) 定义非叶节点的子节点为 \(c_1, c_2, \dots, c_F\)，其字段定义如下：
+\begin{itemize}
+    \item \(R_n\) = 当前子树下非空范围区间编号集合
+    \item \(acc_n = acc(R_n)\)
+    \item \(I_n = [\min I_{c_i}.l,\ \max I_{c_i}.u]\)（由子节点区间包络得到）
+    \item \(h_n = H(acc_n \parallel h_{c_1} \parallel h_{c_2} \parallel \dots \parallel h_{c_F})\)（如果 \(n\) 不是根节点）
+    \item \(h_n = H(acc_n \parallel h_{c_1} \parallel h_{c_2} \parallel \dots \parallel h_{c_F} \parallel height)\)（如果 \(n\) 是根节点）
+\end{itemize}
+\end{definition}
+
+
+当新数据块到来时，我们对包含数据的属性值$V_i$,先将其写为固定长度二进制串，再由前缀转换函数得到其路径前缀集合$\mathbb{TR}(V_i)=\{p_1,p_2,\ldots,p_r\}$。对任意前缀p，计算当前窗口下该前缀集合覆盖的对象标识符集合为$S_p$,的对齐计算标识符累加器摘要$acc_p = Acc(S_p)$。同时，节点维护前缀标识的认证摘要，以支持路径级剪枝与相交性判断。
+由于RangeDigest的节点键完全由二叉前缀树结构决定，因此对当前窗口中的全部对象执行按照前缀插入对象标识符的操作后，再自底向上计算节点哈希，即可得到当前窗口下的数值索引根$root_h^{range}$。
+
+\begin{algorithm}[t]
+\caption{BuildRangeDigest for Window $b_h$}
+\label{alg:build-rangedigest}
+\begin{algorithmic}[1]
+\Require Window end $b_h$, object set $\mathcal{O}_h$
+\Ensure RangeDigest root hash $root_h^{range}$
+\State Initialize empty prefix tree $\mathcal{T}$
+\ForAll{object $o \in \mathcal{O}_h$ with value $V_i$}
+    \State Encode $V_i$ into fixed-length binary string
+    \State $\mathbb{TR}(V_i)=\{p_1,p_2,\ldots,p_r\}$
+    \ForAll{$p \in \mathbb{TR}(V_i)$}
+        \State Insert $o$ into prefix node $p$ (update $S_p$)
+    \EndFor
+\EndFor
+\ForAll{prefix node $p$}
+    \State $acc_p \leftarrow Acc(S_p)$
+    \State $h_p \leftarrow H(p \parallel acc_p)$
+\EndFor
+\State Compute internal node hashes bottom-up
+\State $root_h^{range} \leftarrow$ hash at the root
+\State Write $root_h^{range}$ into the block header of $b_h$
+\Return $root_h^{range}$
+\end{algorithmic}
+\end{algorithm}
 
 \section{密文索引更新}
 
@@ -69,6 +157,56 @@ ID_i = \sum_{j=0}^{h-1} d_j \cdot f^j \quad \text{其中 } d_j \in [0, f-1]
 
 对于每个过期对象，系统首先获取其关联的关键字编号集合。随后，对集合中的每个关键字，从对应的倒排集合中移除该对象的标识符，并重新计算受影响叶节点的累加器摘要与计数信息，再沿关键字路径自底向上更新祖先节点的摘要与哈希值。对于新区块中的新对象，则执行相反流程：读取其关键字编号集合，将对象标识符依次插入相应倒排集合，并沿路径完成更新。
 
-因此，AttDigest的更新代价不取决于整棵树的大小，而只取决于过期与新增对象的关键字数量以及树高。由于节点键由$kw_id$唯一确定，更新过程中不会发生树结构重排或者节点语义重写，从而保证该索引在滑动窗口模型下是可删除且可增量维护的。
+因此，AttDigest的更新代价不取决于整棵树的大小，而只取决于过期与新增对象的关键字数量以及树高。由于节点键由$kw_{id}$唯一确定，更新过程中不会发生树结构重排或者节点语义重写，从而保证该索引在滑动窗口模型下是可删除且可增量维护的。
 
-举例：
+\subsection{RangeDigest更新}
+对每个过期对象，根据其数值属性计算对应前缀集合$Prefix(V_i)$,并从每个前缀节点的对象标识符集合中删除其对象标识符；对每个新增对象，执行相同前缀路径上的插入操作。最后，仅对受影响前缀节点及其祖先节点自底向上重算累加器摘要与节点哈希，得到新的数值索引根$root_{h+1}^{range}$。由于前缀树的节点键预先固定，删除和插入都只影响有限条路径，因此RangeDigest也具备天然的可删除性。
+
+\begin{algorithm}[t]
+\caption{Sliding-Window Index Update for $b_{h+1}$}
+\label{alg:window-update}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Current window $[h-w+1,h]$, new block $b_{h+1}$
+\Ensure Updated roots: $root^{obj}_{h+1}$, $root^{att}_{h+1}$, $root^{range}_{h+1}$
+\State $\mathcal{O}_{new} \leftarrow$ objects in $b_{h+1}$
+\State $\mathcal{O}_{exp} \leftarrow$ objects in $b_{h-w+1}$ if window is full, else $\emptyset$
+\COMMENT{ObjReg update}
+\ForAll{$o \in \mathcal{O}_{exp}$}
+    \State Clear leaf at old $id_o$ and recompute hashes to root
+\EndFor
+\ForAll{$o \in \mathcal{O}_{new}$}
+    \State Assign fresh or recycled $id_o$, fill leaf and recompute to root
+\EndFor
+\COMMENT{AttDigest update (with reverse map $id_o \mapsto K(o)$)}
+\ForAll{$o \in \mathcal{O}_{exp}$}
+    \State $K(o) \leftarrow$ keyword id set of $o$
+    \ForAll{$kw \in K(o)$}
+        \State Remove $id_o$ from inverted set of $kw$
+        \State Recompute affected leaf $(acc,cnt,h)$ and update ancestors
+    \EndFor
+\EndFor
+\ForAll{$o \in \mathcal{O}_{new}$}
+    \State $K(o) \leftarrow$ keyword id set of $o$
+    \ForAll{$kw \in K(o)$}
+        \State Insert $id_o$ into inverted set of $kw$
+        \State Recompute affected leaf $(acc,cnt,h)$ and update ancestors
+    \EndFor
+\EndFor
+\COMMENT{RangeDigest update}
+\ForAll{$o \in \mathcal{O}_{exp}$}
+    \State Compute $Prefix(V_i)$
+    \ForAll{$p \in Prefix(V_i)$}
+        \State Remove $id_o$ from prefix node $p$
+    \EndFor
+\EndFor
+\ForAll{$o \in \mathcal{O}_{new}$}
+    \State Compute $Prefix(V_i)$
+    \ForAll{$p \in Prefix(V_i)$}
+        \State Insert $id_o$ into prefix node $p$
+    \EndFor
+\EndFor
+\State Recompute $acc$ and $h$ for affected prefix nodes bottom-up
+\State Output updated roots $root^{obj}_{h+1}$, $root^{att}_{h+1}$, $root^{range}_{h+1}$
+\end{algorithmic}
+\end{algorithm}

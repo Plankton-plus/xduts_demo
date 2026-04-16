@@ -4,102 +4,103 @@
 \subsection{抗碰撞哈希函数}
 抗碰撞哈希函数几乎是所有信息安全应用的必需组件，通常运用在密码存储和数据完整性检测等方面，
 因而也是本文构建可验证数据结构的基础。它能将任意长度的输入转换为具有固定长度的压缩数值，令
-$H:\{0,1\}^* \rightarrow \{0,1\}^l$ 为一个哈希函数，它具备以下特性：
-\begin{enumerate}
-    \item \textbf{单向性：} 对于任何概率多项式时间的对手 $\mathcal{A}$，给定哈希值 $z$，找到输入 $x$ 使得 $H(x)=z$ 的概率是可忽略的。该性质防止了攻击者从哈希值逆向恢复原始消息。
-    \item \textbf{抗碰撞性：} 对于任何概率多项式时间的对手 $\mathcal{A}$，找到两个不同的输入 $x$ 和 $y$，使得 $H(x)=H(y)$ 的概率是可忽略的。
+$H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以下特性：
+\begin{enumerate}[label=(\arabic*)]
+    \item 单向性：对于任何概率多项式时间的对手 $\mathcal{A}$，给定哈希值 $z$，找到输入 $x$ 使得 $H(x)=z$ 的概率是可忽略的。该性质防止了攻击者从哈希值逆向恢复原始消息。
+    \item 抗碰撞性：对于任何概率多项式时间的对手 $\mathcal{A}$，找到两个不同的输入 $x$ 和 $y$，使得 $H(x)=H(y)$ 的概率是可忽略的。
 \end{enumerate}
 
-在本文中，我们采用 BLAKE2b 算法。为实现复杂对象的哈希映射，我们定义可摘要特征，以确保系统内任何
+在本文中，我们采用 BLAKE2b 算法实例化哈希函数。为实现复杂对象的哈希映射，我们定义可摘要特征，以确保系统内任何
 对象都能被确定性地序列化并映射为 32 字节的摘要，从而支持 Merkle 型结构的完整性验证。
 
 \subsection{伪随机函数}
-伪随机函数用于在不泄露原始信息的情况下生成确定性的标识符。令 $F: \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ 为一个伪随机函数族，其满足伪随机性：对于任何概率多项式时间的对手，在不知道密钥 $k$ 的情况下，$F(k,\cdot)$ 的输出与从 $\mathcal{Y}$ 中均匀随机选取的函数在计算上不可区分。
+伪随机函数用于在不泄露原始信息的情况下生成确定性的标识符。令 $F: \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ 为一个伪随机函数族，其满足伪随机性：对于任何概率多项式时间的对手$\mathcal{A}$，在不知道密钥 $k$ 的情况下，$F(k,\cdot)$ 的输出与从 $\mathcal{X}$到$\mathcal{Y}$的真随机函数的输出分布在计算上不可区分。
 
-在本文中，伪随机函数用于生成搜索令牌。具体地，我们采用带密钥的哈希构造，将主密钥 $mk$ 与标准化后的关键字进行拼接，再经哈希函数 $H$ 压缩得到令牌：
-$Token = H(mk \,\|\, kw)$。该方式既保证了相同关键字产生相同令牌，又避免了直接暴露关键字明文。
+在本文中，伪随机函数用于生成搜索令牌。具体地，我们采用密钥哈希函数构造，将主密钥与标准化后的关键字进行拼接，再经抗哈希函数压缩得到令牌。该方式既保证了相同关键字产生相同令牌，又避免了直接暴露关键字明文。
 \section{密码学累加器}
-密码学累加器是本文实现可验证集合（交、并、差）的代数核心。
 \subsection{双线性映射基础}
-本文采用的累加器方案基于双线性群构造。令 $\mathbb{G}_1, \mathbb{G}_2$ 为阶为大素数 $p$ 的循环加法群，$\mathbb{G}_T$ 为同阶的循环乘法群。
-若映射$e: \mathbb{G}_1 \times \mathbb{G}_2 \to \mathbb{G}_T$满足以下属性，则称$e$为一个双线性映射：
 
-\quad \textbf{双线性：} 对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2, a, b \in \mathbb{Z}_p$，有 $e(aP, bQ) = e(P, Q)^{ab}$。
+本文采用的累加器方案基于双线性群构造。令 $\mathbb{G}_1, \mathbb{G}_2, \mathbb{G}_T$ 为阶为大素数 $p$ 的循环群，其中 $\mathbb{G}_1, \mathbb{G}_2$ 通常表示为加法群，$\mathbb{G}_T$ 表示为乘法群。若映射 $e: \mathbb{G}_1 \times \mathbb{G}_2 \to \mathbb{G}_T$ 满足以下属性，则称 $e$ 为双线性映射：
 
-\quad \textbf{非退化性：} 存在 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，使得 $e(P, Q) \neq 1$。
+\begin{enumerate}[label=(\arabic*)]
+\item 双线性：对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2, a, b \in \mathbb{Z}_p$，有$e(a^P, b^Q) = e(P, Q)^{ab}$。
+\item 非退化性：存在 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，使得 $e(P, Q) \neq 1$。
+\item 可计算性：对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，$e(P, Q)$ 可在多项式时间内有效计算。
+\end{enumerate}
 
-\quad \textbf{可计算性：} 对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，$e(P, Q)$ 可在多项式时间内有效计算。
-
-在本实验中，我们使用了 BN254 椭圆曲线，该曲线在保证 128 位安全强度的同时，提供了高效的配对运算性能。
+在本实验中，采用 BN254 椭圆曲线，在保证约 128 位安全强度的同时，提供高效的配对运算性能。
 \subsection{累加器算法}
-// 这里AI率很高
-本文实现了一种支持多种可验证集合操作（如交 $\cap$、并 $\cup$、差 $\setminus$）的高效累加器。
-其核心思想是将集合元素映射为多项式的根，并在群指数上进行运算。对于集合 $X = \{x_1, x_2, \dots, x_n\}$，我们定义其特征多项式为：
+
+本文实现的是一种求和型多项式双线性累加器，核心思想是将集合元素编码为多项式指数项求和。对集合 $X={x_1,x_2,\dots,x_n}$，定义
 \begin{equation}
-    P_X(z) = \prod_{x_i \in X} (z + x_i)
+A_X(S)=\sum_{x\in X}S^x
 \end{equation}
-该累加器由以下五个算法组成：
+同时使用交叉多项式
+\begin{equation}
+B_X(R,S)=\sum_{x\in X}R^x S^{q-x}
+\end{equation}
+用于配对验证。
 
-$KeyGen(1^\lambda, U) \rightarrow pk$：输入安全参数 $\lambda$ 和全集 $U$ 的容量。随机选取秘密值 $s \in \mathbb{Z}_p^*$。
-输出公钥 $pk = (g, g^s, g^{s^2}, \dots, g^{s^U}, h, h^s)$，。
+$\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk,sk)$：
+随机选取 $s,r,\beta,\gamma,\delta\in\mathbb{Z}_p^*$ 作为私钥。公钥包含 $\mathbb{G}_1,\mathbb{G}_2$ 的生成元 $g,h$，以及一系列预计算的典型元素，例如
+$g^{s^i}, g^{r^i}, h^{r^i s^{q-i}}, h^{s^i r^{q-i}}, g^{r^i s^j}, g^{\delta r^i s^j}$，并包含 $h^{s^q},h^{r^q}$ 等。
+关键在于，公钥中不包含 $g^{s^q}, g^{r^q}$，且不包含任何含 $s^q$ 或 $r^q$ 的交叉项，如 $g^{r^i s^q}$、$g^{r^q s^j}$。
 
-$SetUp(X, pk) \rightarrow acc(X)$：输入集合 $X$ 和公钥 $pk$。计算集合的累加值 $acc(X) = g^{P_X(s)} = g^{\prod_{x_i \in X} (s + x_i)}$，
-该值是一个常数大小的群元素，在BN254下为32字节，代表了整个集合的状态。
+$\mathbf{Setup}(X,pk)\rightarrow acc(X)$：
+累加器值由多组群元素组成，其中主要包括
+\begin{equation}
+acc_s(X)=g^{A_X(s)}=\prod_{x\in X}g^{s^x},\quad acc_r(X)=g^{A_X(r)}=\prod_{x\in X}g^{r^x}
+\end{equation}
+实现中还同时计算 $acc_{sr}(X)=h^{B_X(s,r)}$ 与 $acc_{rs}(X)=h^{B_X(r,s)}$，用于后续配对验证。
 
-$Update(acc(X), acc(\Delta), pk) \rightarrow acc(X \pm \Delta)$：累加器支持增量更新。
-输入原累加值、增量集合 $\Delta$ 的累加值及公钥。插入为$acc(X \cup \Delta) = acc(X)^{P_\Delta(s)}$，
-删除为$acc(X \setminus \Delta) = acc(X)^{1/P_\Delta(s)}$。更新后的累加器基于新集合 $X \pm \Delta$ 计算，且无需访问原集合的原始元素。
+$\mathbf{Update}(acc(X),\Delta,pk)\rightarrow acc(X\pm\Delta)$：
+由于指数是求和形式，群元素满足同态性。插入（$\Delta\cap X=\varnothing$）时：
+\begin{equation}
+acc_s(X\cup\Delta)=acc_s(X)\cdot g^{A_\Delta(s)}
+\end{equation}
+删除（$\Delta\subseteq X$）时：
+\begin{equation}
+acc_s(X\setminus\Delta)=acc_s(X)\cdot\left(g^{A_\Delta(s)}\right)^{-1}
+\end{equation}
+其它分量可同理更新。
 
-$Prove(X_1, X_2, opt, pk) \rightarrow (R, \pi_{opt})$：输入两个集合 $X_1, X_2$ 和操作符 $opt \in \{\cap, \cup, \setminus\}$。算法首先计算结果集 $R = opt(X_1, X_2)$。
-随后，基于多项式恒等式生成证明 $\pi_{opt}$。
-例如，证明交集时，需计算满足 $P_{X_1} \cdot Q_1 + P_{X_2} \cdot Q_2 = P_R$ 的多项式 $Q_1, Q_2$，并将它们的群映射作为证明 $\pi_{opt}$ 的组成部分。
+$\mathbf{Prove}(X_1,X_2,opt,pk)\rightarrow(R,\pi_{opt})$：
+以交集为例，令 $R=X_1\cap X_2$。构造
+\begin{equation}
+A_{X_1}(S)=\sum_{i\in X_1}S^i,\qquad B_{X_2}(R,S)=\sum_{j\in X_2}R^j S^{q-j}
+\end{equation}
+二者相乘会产生 $S^q$ 项，且仅当 $i=j$ 时出现。将交集对应的项剥离后得到剩余多项式 $Q(R,S)$。证明由 $A_R(r)$、$A_R(s)$ 以及 $Q(r,s)$ 在群中的编码组成，并附带与公钥一致性的必要元素，例如与 $\beta,\delta$ 相关的一致性检查。
 
-$Verify(acc(X_1), acc(X_2), opt, \pi_{opt}, acc(R), pk) \rightarrow \{0, 1\}$：
-验证者利用双线性配对检查运算结果 $R$ 是否正确。验证等式利用配对的乘法特性来验证指数上的多项式关系。如果 $R = opt(X_1, X_2)$，则返回 1，否则返回 0。
+$\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
+验证者利用配对关系检查交集多项式关系。关键等式为
+\begin{equation}
+e(acc_s(X_1),acc_{rs}(X_2))=e(acc_r(R),h^{s^q})\cdot e(Q_{r,s},h)
+\end{equation}
+若成立且证明内部与公钥一致性检查通过，则接受。
 
 \subsection{安全性假设}
-本方案的安全性建立在以下两个经典的困难性假设之上：
- 
-$q$-Strong-Diffie-Hellman ($q$-SDH) :假设令 $pub = (p, \mathbb{G}_1, \mathbb{G}_2, e, g, h)$ 为双线性映射参数。
- 对于所有的多项式 $q$ 和所有 PPT 的对手 $\mathcal{A}$，
- 下述实验成功的概率可忽略不计：
- \begin{equation}
-    \Pr\left[ s \leftarrow \mathbb{Z}_p^*; \sigma = \{pub, g, g^s, \dots, g^{s^q}, h, h^s\}; (c, w) \leftarrow \mathcal{A}(\sigma) : w = g^{\frac{1}{c+s}} \right] \approx 0
- \end{equation}
- 该假设保证了对手无法在不知道 $s$ 的情况下，为一个不在集合中的元素 $c$ 伪造有效的成员证明。
- 
- $q$-Diffie-Hellman 指数 ($q$-DHE) ：假设令 $pub = (p, \mathbb{G}_1, g)$ 为上述描述的双线性映射参数。
- 它强调对于所有的多项式 $q$ 和所有 PPT 的对手 $\mathcal{A}$，下述实验成功的概率可忽略不计：
- \begin{equation}
-    \Pr\left[ s \leftarrow \mathbb{Z}_p^*; \sigma = \{pub, g, g^s, \dots, g^{s^{q-1}}, g^{s^{q+1}}, \dots, g^{s^{2q-2}}\}; y \leftarrow \mathcal{A}(\sigma) : y = g^{s^q} \right] \approx 0
- \end{equation}
- 
- 该假设确保了即使公开了 $s$ 的多项式幂次，特定的高次幂项依然在计算上不可获得。
 
-\section{Merkle树}
-默克尔树是一种基于哈希函数构建的分层校验数据结构，旨在实现大规模数据集完整性的高效验证。
-其构造过程采用自底向上的哈希级联方式：首先将原始数据块 $L_i$ 映射为叶子节点的哈希值；随后，每两个相邻子节点通过字符串连接并再次执行哈希运算，生成其父节点 $N_{parent} = H(N_{left} \parallel N_{right})$，直至汇聚为唯一的顶层节点——默克尔根（Merkle Root）。
-默克尔根是对所有底层数据的密码学承诺，由于哈希函数的雪崩效应，数据集中任何微小的变动都会导致根哈希发生剧烈变化。
-基于此构造，默克尔树能够生成轻量级的成员身份证明（Membership Proof）。为了证实特定数据 $L_1$ 存在于集合中，证明者无需传输完整数据集，仅需提供一条由该节点至根节点路径上所有必要的“兄弟节点”哈希值组成的默克尔路径。
-验证者（如区块链中的轻节点）利用目标数据与路径中的哈希值逐层向上还原计算，若最终结果与预存的根哈希一致，则证明该数据块的合法性。这种机制将验证复杂度从线性 $O(n)$ 降低至对数级 $O(\log n)$，极大地优化了分布式系统中的通信开销与验证效率。
+本方案安全性基于 $q$-DHE 类假设。即使公开了大量幂次，例如 ${g^{s^i}}_{i\neq q}$，仍然无法在多项式时间内计算出缺失的关键项 $g^{s^q}$。同理对 $r$ 也成立。形式化地，对任意概率多项式时间敌手 $\mathcal{A}$，
+\begin{equation}
+\Pr\left[s\leftarrow\mathbb{Z}p^*;\ \sigma={g^{s^i}}{i=1,i\neq q}^{2q-1};\ y\leftarrow\mathcal{A}(\sigma):y=g^{s^q}\right]\approx 0
+\end{equation}
+该假设保证攻击者难以伪造累加器相关证明。
 
-以下图\ref{fig:merkle-tree}为例，若验证者（如区块链轻节点）需验证数据块 64 (9Dog) 的存在性及其完整性，
-需持有已知的 Merkle 根哈希 (6c0a)，并从全节点获取目标数据块 64 及其对应的 Merkle 路径。在该示例中，路径由图中蓝色标记的兄弟节点哈希集合组成，即 $\{1FXq, ec20, 8f74\}$。
+\section{默克尔树}
+默克尔树（Merkle Tree，又称默克尔哈希树）是一种基于哈希函数构建的分层校验数据结构，旨在实现大规模数据集完整性的高效验证。
+其构造采用自底向上的哈希级联方式：首先将原始数据块映射为叶子节点的哈希值；随后，每两个相邻子节点通过字节串拼接并再次执行哈希运算，生成其父节点哈希值，直至汇聚为唯一的顶层节点——默克尔根。
+默克尔根是对所有底层数据的密码学承诺。由于哈希函数的雪崩效应，数据集中任何微小的变动都会导致根哈希发生显著变化。
+
+基于此构造，默克尔树能够生成轻量级的成员存在证明。为证实特定数据存在于集合中，证明者无需传输完整数据集，仅需提供一条由该节点至根节点路径上所有兄弟节点哈希值组成的默克尔路径。
+验证者利用目标数据与路径中的哈希值逐层向上重新计算，若最终结果与预存的根哈希一致，则证明该数据块的存在性。这种机制将验证复杂度从线性 $O(n)$ 降低至对数级 $O(\log n)$，极大地优化了分布式系统中的通信开销与验证效率。
+
+图~\ref{fig:merkle-tree} 展示了一个包含八个对象的默克尔树示例。对于一个区间查询 $[40,55]$，结果为 $\{48,54\}$，其对应的证明为 $\{36,60,h_5\}$（如图~\ref{fig:merkle-tree} 阴影节点所示）。验证者可以重构根哈希并将其与已知的根哈希进行比较来验证这些结果。如果匹配，则说明结果未被篡改。同时，证明中的边界数据 $36$ 和 $50$ 保证了结果的完整性。为了支持其它类型的查询，默克尔树已扩展为用于区间查询的默克尔B+树、用于空间查询的默克尔R树，以及用于字符串搜索的默克尔帕特里夏树。
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/Merkle-Tree.png}
-    \caption{Merkle树示例图}
+    \includegraphics[width=0.5\textwidth]{figures/MerkleHashTree.png}
+    \caption{默克尔树示例}
     \label{fig:merkle-tree}
 \end{figure}
-
-逐层迭代计算，计算目标数据 64 的哈希值 9Dog，并与其左兄弟节点 1FXq 级联哈希，得到父节点 781a。
-将计算得到的 781a 与其左兄弟节点 ec20 级联哈希，得到更高一级的父节点 5c71。
-将 5c71 与其右兄弟节点 8f74 级联哈希，最终计算出该树的根哈希值。
-验证者将计算得出的根哈希值与预存的区块头根哈希 6c0a 进行比对。若两者完全一致，则证明数据块 64 确实存在于该数据集中且未被篡改。
-通过此过程，轻节点无需下载完整的交易数据集，仅需请求 $O(\log n)$ 长度的证明即可确认交易的确认状态，极大地降低了分布式环境下的通信开销。
-
 \section{本章小结}
-本章系统梳理了可验证查询方案所依赖的基础密码学技术，包括哈希函数、伪随机函数、密码学累加器与 Merkle 树等。
-上述工具为后续方案的安全性、完整性与高效性提供了理论与实现基础。
-理解这些原理，有助于深入把握后文各模块的设计思路与安全分析。
+本章系统梳理了可验证查询方案所依赖的基础密码学技术，包括哈希函数、伪随机函数、密码学累加器与 Merkle 树等，为后续方案的安全性、完整性与高效性提供了理论与实现基础。

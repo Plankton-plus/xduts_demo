@@ -15,14 +15,38 @@
   {}
 
 \usepackage{amsthm}   % 定理类环境
-\usepackage{amsmath}  % 数学符号
-\usepackage{amssymb}  % 可选
+\usepackage{amsmath}
+\providecommand{\blacksquare}{\mathord{\rule{1.2ex}{1.2ex}}} % fallback qed symbol
+\usepackage{enumitem}
+\hbadness=10000
+\vbadness=10000
+
+% Algorithm environments (chapters use \REQUIRE/\ENSURE style)
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+% Map legacy all-caps commands to algpseudocode commands
+\let\REQUIRE\Require
+\let\ENSURE\Ensure
+\let\STATE\State
+\let\FORALL\ForAll
+\let\ENDFOR\EndFor
+\let\WHILE\While
+\let\ENDWHILE\EndWhile
+\let\IF\If
+\let\ELSE\Else
+\let\ENDIF\EndIf
+\let\RETURN\Return
+\let\COMMENT\Comment
 
 % 定义 definition 环境（带编号）
 \newtheorem{definition}{定义}    % 提供 \mathbb 命令
 \usepackage{booktabs}
+\usepackage{multirow}
 \usepackage{array}
 \usepackage{graphicx}
+\let\safeincludegraphics\includegraphics
+
+\usepackage{tabularx}
 \xdusetup{
     style = {
     cjk-font = fandol,
@@ -43,10 +67,9 @@
     bib-resource = {ref.bib},
     abstract = {chapters/abstract_zh.tex},
     abstract* = {chapters/abstract_en.tex},
-    keywords = {牛马动力学,工程创新,工程伦理,施工方法,工程质量控制},
-    keywords* = {Animal Dynamics, Engineering Innovation, Engineering Ethics, Construction Methods, Engineering Quality Control},
+    keywords = {区块链,可验证查询,密文索引,滑动窗口,累加器},
+    keywords* = {Blockchain, Verifiable Query, Encrypted Index, Sliding Window, Accumulator},
     acknowledgements = {chapters/acknowledge.tex},
-    bib-resource = reference.bib
     }
   }
 \begin{document}
@@ -57,14 +80,17 @@
   \addbibresource{ref.bib}
 \fi
 
+% 临时：如果正文里还没写 \cite{}，用它强制打印 ref.bib 里的全部条目（否则会出现 Empty bibliography）
+\nocite{*}
 
-\include{chapters/intro}
-\include{chapters/preliminaries}
-\include{chapters/system_model}
-\include{chapters/system_init}
-\include{chapters/index_buid}
-\include{chapters/cipher_query_verify}
-\include{chapters/conclusion}
+
+\input{chapters/intro}
+\input{chapters/preliminaries}
+\input{chapters/system_model}
+\input{chapters/scheme}
+\input{chapters/theory_analyse.tex}
+\input{chapters/experiments.tex}
+\input{chapters/conclusion}
 
 
 \end{document}
