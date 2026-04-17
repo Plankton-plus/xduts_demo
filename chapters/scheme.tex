@@ -1,35 +1,27 @@
 \chapter{方案设计}
-
 \section{系统初始化}
-系统初始化的目标是为后续索引构建与验证提供统一的公共参数和字典映射。初始化由系统初始化者执行一次，并将公开参数上链发布。初始化产出包括：累加器相关参数、关键字词表以及前缀词表，如表~\ref{tab:init-params}。
-\input{tables/init_params.tex}
 \subsection{关键字词表初始化}
-为支持密文关键字查询，系统首先需要为关键字全集建立统一的编号机制。其原因在于：一方面，关键字认证索引中的节点需要存储关键字对应的认证信息，若直接保存由伪随机函数生成的长比特串，不仅会增加索引存储开销，也会提高后续认证计算的代价；另一方面，累加器要求参与认证的元素来自一个预先约定的有限整数域，而原始关键字属于任意字符串空间，无法直接作为认证输入使用。因此，必须在系统初始化阶段将关键字从明文字符串空间映射到固定的整数编号空间。
-
-具体地，设系统关键字全集为 $\mathcal{W}$。对于每个明文关键字 $w\in\mathcal{W}$，首先对其进行规范化处理，然后利用伪随机函数生成对应的令牌$\tau(w)=F(mk,w)$。由于伪随机函数输出具有确定性与伪随机性，相同关键字在相同密钥下总能得到相同标签，而不同关键字对应的标签在计算上不可区分。随后，将全部关键字标签按固定规则排序，并依次分配唯一编号，从而得到关键字词表$\mathcal{M}_W:\tau(w) \rightarrow id_w$。
-
-该词表在系统初始化阶段生成，并作为共享参数的一部分发布。查询用户在生成关键字查询请求时，首先对目标关键字计算其对应标签，再在词表中查找相应编号；若词表中不存在该标签，则说明该关键字不属于系统支持的关键字全集，查询结果可直接判为空。通过这种方式，系统以关键字词表$\mathcal{M_w}$中的$id_w$指代关键字$w$，将原始关键字查询统一转换为基于关键字编号的认证查询过程，
+为支持密文关键字查询，系统首先需要为原始数据集$D$的关键字全集建立统一的编号。具体地，设系统关键字全集为 $\mathcal{W}$。每个明文关键字 $w\in\mathcal{W}$经过规范化处理后，使用伪随机函数生成对应的令牌$\tau(w)=F(mk,w)$。随后，将全部关键字标签按固定规则排序，并依次分配唯一编号，从而得到关键字词表$\mathcal{M}_W:\tau(w) \rightarrow id_w$。
+例如图~\ref{fig:blockchain}中的 $\mathcal{M}_W$ 所示。通过这种方式，系统以关键字词表$\mathcal{M}_W$中的$id_w$指代关键字$w$，将原始关键字查询统一转换为基于关键字编号的认证查询过程。
 
 \subsection{前缀词表初始化}
 为支持数值范围查询，本文采用前缀转换方法将范围条件转化为若干前缀条件的组合，从而将范围查询统一到密文关键字查询框架下处理。
 
-设 $\mathbb{TR}(\cdot)$ 为前缀转换函数。对于一个数值 $v$，可将其固定长度二进制表示逐层展开为一组前缀。例如，当 $v=4$ 且采用 3 位二进制编码时，有$4=(100)_2$,其对应的前缀集合可表示为$\mathbb{TR}(4)=\{1*,10*,100\}$,其中符号 $*$ 表示通配符。类似地，对于单维范围区间 $[\alpha,\beta]$，可在给定位长的二进制前缀树上求得精确覆盖该区间的最小前缀集合。以区间 $[0,6]$ 为例，在 3 位二进制空间上，其最小覆盖前缀集合为$\{0*,10*,110\}$。
+设 $\mathbb{TR}(\cdot)$ 为前缀转换函数。对于一个数值 $v$，可将其固定长度二进制表示逐层展开为一组前缀。例如，当 $v=4$ 且采用 3 位二进制编码时，有$4=(100)_2$,其对应的前缀集合可表示为$\mathbb{TR}(4)=\{1*,10*,100\}$,其中符号 $*$ 表示通配符。类似地，对于单维范围区间 $[\alpha,\beta]$，可在给定位长的二进制前缀树上求得精确覆盖该区间的最小前缀集合。如图~\ref{fig:prefix-tree}所示，区间 $[0,6]$在 3 位二进制空间上，其最小覆盖前缀集合为$\{0*,10*,110\}$。
 
 经过上述转换后，判断某个数值 $v$ 是否属于区间 $[\alpha,\beta]$，即可转化为检验
-\[
-\mathbb{TR}(v)\cap \mathbb{TR}([\alpha,\beta])\neq\varnothing
-\]
+$\mathbb{TR}(v)\cap \mathbb{TR}([\alpha,\beta])\neq\varnothing$
 是否成立。仍以上述区间为例，由于
-\[
+$
 \{1*,10*,100\}\cap\{0*,10*,110\}=\{10*\}\neq\varnothing
-\]
+$,
 因此 $4\in[0,6]$；而
-\[
+$
 \{1*,11*,111\}\cap\{0*,10*,110\}=\varnothing
-\]
+$,
 故 $7\notin[0,6]$。
 
-基于此前缀转换机制，系统可进一步为全部可能前缀建立统一编号。具体地，用户根据数值属性的编码位长，预先枚举对应前缀空间中的全部前缀，并利用伪随机函数为每个前缀生成查询标签，再按照固定规则分配唯一编号，从而得到前缀词表$\mathcal{M}_P:\tau(p)\rightarrow id_p$,其中 $\tau(p)=F(mk,p)$ 表示前缀 $p$ 对应的伪随机标签。该词表建立后，数值范围查询即可被转化为对若干前缀编号的组合查询。后续范围索引将不再引用原始的前缀$p$，而引用该前缀在前缀词表$M_p$中的对应标识符$id_p$。
+基于此前缀转换机制，系统可进一步为全部可能前缀建立统一编号。具体地，用户根据数值属性的编码位长，预先枚举对应前缀空间中的全部前缀，并利用伪随机函数为每个前缀生成查询标签，再按照固定规则分配唯一编号，从而得到前缀词表$\mathcal{M}_P:\tau(p)\rightarrow id_p$,其中 $\tau(p)=F(mk,p)$ 表示前缀 $p$ 对应的伪随机标签。该词表建立后，数值范围查询即可被转化为对若干前缀编号的组合查询。后续范围索引将不再引用原始的前缀$p$，而引用该前缀在前缀词表$\mathcal{M}_P$中的对应标识符$id_p$。例如图~\ref{fig:blockchain}中的 $\mathcal{M}_P$ 所示。
 
 \begin{figure}[htbp]
     \centering
@@ -38,6 +30,36 @@
     \label{fig:prefix-tree}
 \end{figure}
 
+
+\subsection{系统初始化}
+在完成关键字词表与前缀词表的预处理后，系统还需生成累加器公钥并初始化三类空认证结构，为后续索引构建、查询与验证提供统一的公共参数。该过程如算法~\ref{alg:init}所示，由系统初始化者执行一次，并将公开参数上链发布。扩展区块结构如图~\ref{fig:blockchain}所示，其中记录了对象注册索引、关键字认证索引与范围认证索引对应的根摘要。
+% ==================== 算法 1：系统初始化 ====================
+\begin{algorithm}[t]
+\caption{系统初始化}
+\label{alg:init}
+\begin{algorithmic}[1]
+\INPUT 原始数据集 $D$，安全参数 $\lambda$，对象标识符全集大小 $q$，扇出 $f$，数值长度 $l$，最大标识符 $id_{\max}$
+\OUTPUT 累加器公钥 $pk$，关键字词表 $\mathcal{M}_W$，前缀词表 $\mathcal{M}_P$，以及三个空认证结构 $\mathcal{T}_O$（对象注册树）、$\mathcal{T}_A$（属性摘要树）、$\mathcal{T}_R$（范围摘要树）
+
+\STATE 生成累加器公钥：$pk \gets \mathsf{ACC.SetUp}(1^\lambda, q)$
+\STATE 初始化关键字词表 $\mathcal{M}_W \gets \emptyset$，前缀词表 $\mathcal{M}_P \gets \emptyset$
+\FOR {每个数据对象 $o_i \in D$}
+    \FOR {每个关键字 $w \in o_i.W$}
+        \STATE $\mathcal{M}_W.\mathsf{insert}\bigl(F(w)\bigr)$
+    \ENDFOR
+\ENDFOR
+\FOR {数值长度为 $l$ 的每个前缀 $p$}
+    \STATE $\mathcal{M}_P.\mathsf{insert}\bigl(F(p)\bigr)$
+\ENDFOR
+\STATE $\mathcal{T}_O \gets \mathsf{InitTree}(f,\, id_{\max})$          \COMMENT{初始化对象注册树}
+\STATE $\mathcal{T}_A \gets \mathsf{InitTree}(f,\, |\mathcal{M}_W|)$   \COMMENT{初始化属性摘要树}
+\STATE $\mathcal{T}_R \gets \mathsf{InitTree}(f,\, |\mathcal{M}_P|)$   \COMMENT{初始化范围摘要树}
+
+\RETURN $(pk,\; \mathcal{M}_W,\; \mathcal{M}_P,\; \mathcal{T}_O,\; \mathcal{T}_A,\; \mathcal{T}_R)$
+\end{algorithmic}
+\end{algorithm}
+
+
 \begin{figure}[htbp]
     \centering
     \safeincludegraphics[width=1.0\textwidth]{figures/ExtendBlockStructure.png}
@@ -45,82 +67,62 @@
     \label{fig:blockchain}
 \end{figure}
 
-\begin{algorithm}[htbp]
-\caption{系统初始化}
-\label{alg:setup}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 原始数据集 $\mathcal{D}$，安全参数 $\lambda$，累加器全集上界 $q$，树扇出 $f$，数值编码长度 $\ell$，最大对象标识符 $id_{\max}$ \\
-\textbf{输出:} & 公钥 $pk$，关键字词表 $\mathcal{M}_W$，前缀词表 $\mathcal{M}_P$，对象注册树 $\mathsf{ObjReg}$，关键字认证索引 $\mathsf{AttDigest}$，范围认证索引 $\mathsf{RngDigest}$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
-\begin{algorithmic}[1]
-\State $pk \gets \mathsf{ACC.Setup}(1^\lambda, q)$
-\State $\mathcal{M}_W \gets \emptyset$, $\mathcal{M}_P \gets \emptyset$
-\For{每个数据对象 $o \in \mathcal{D}$}
-    \For{每个关键字 $w \in W(o)$}
-        \State $\mathcal{M}_W \gets \mathcal{M}_W \cup \{F(w)\}$
-    \EndFor
-    \For{每个数值属性 $v \in V(o)$}
-        \State $\mathcal{M}_P \gets \mathcal{M}_P \cup \mathsf{TR}(v,\ell)$
-    \EndFor
-\EndFor
-\State 对 $\mathcal{M}_W$ 中元素顺序编号，得到映射 $\mathcal{M}_W : F(w) \mapsto id_w$
-\State 对 $\mathcal{M}_P$ 中元素顺序编号，得到映射 $\mathcal{M}_P : F(p) \mapsto id_p$
-\State $\mathsf{ObjReg} \gets \mathsf{BuildEmptyTree}(f, id_{\max}, \textsf{obj})$
-\State $\mathsf{AttDigest} \gets \mathsf{BuildEmptyTree}(f, |\mathcal{M}_W|, \textsf{att})$
-\State $\mathsf{RngDigest} \gets \mathsf{BuildEmptyTree}(f, |\mathcal{M}_P|, \textsf{rng})$
-\State \Return $\langle pk,\mathcal{M}_W,\mathcal{M}_P,\mathsf{ObjReg},\mathsf{AttDigest},\mathsf{RngDigest}\rangle$
-\end{algorithmic}
-\end{algorithm}
-
-\begin{algorithm}[htbp]
-\caption{空树构造过程}
-\label{alg:build-empty-tree}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 树扇出 $f$，叶子数 $N$，类型标记 $\tau \in \{\textsf{obj},\textsf{att},\textsf{rng}\}$ \\
-\textbf{输出:} & 对应类型的空认证树 $\mathcal{T}$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
-\begin{algorithmic}[1]
-\For{$j \gets 1$ to $N$}
-    \If{$\tau = \textsf{obj}$}
-        \State 置第 $j$ 个叶节点状态为 $\langle id_o=\bot,\, h_j = H(\bot)\rangle$
-    \Else
-        \State 置第 $j$ 个叶节点状态为 $\langle S_j=\emptyset,\, acc_j=\mathsf{ACC}(\emptyset),\, h_j = H(j \parallel acc_j)\rangle$
-    \EndIf
-\EndFor
-\State 自底向上计算内部节点哈希：
-\[
-h_n = H(h_{c_1}\parallel h_{c_2}\parallel \cdots \parallel h_{c_f})
-\]
-\State 构造得到一棵扇出为 $f$ 的完全平衡 Merkle 树 $\mathcal{T}$
-\State \Return $\mathcal{T}$
-\end{algorithmic}
-\end{algorithm}
-
 \section{索引构建}
+\subsection{滑动窗口机制}
 本文采用滑动窗口机制维护链上认证索引状态。设当前窗口大小为 $\omega$，则在区块 $B_h$ 处，系统仅维护最近 $\omega$ 个区块内对象的认证状态，即窗口区间 $[h-\omega+1,h]$。当新区块 $B_{h+1}$ 到达时，窗口左端过期对象需要从索引中删除，而新区块中的对象需要插入索引，从而使系统状态由窗口 $[h-\omega+1,h]$ 平滑转移到 $[h-\omega+2,h+1]$。
 
-为支持不同类型的密文查询，本文构建三类认证索引：对象注册索引 ObjReg 用于为窗口内对象分配紧凑且唯一的对象标识；关键字认证索引 AttDigest 用于维护关键字到对象标识符集合的认证映射；范围认证索引 RangeDigest 用于维护前缀到对象标识符集合的认证映射。三类索引的根摘要分别记为 $root_h^{obj}$、$root_h^{att}$ 和 $root_h^{rng}$，并作为区块 $B_h$ 对应窗口状态的链上认证承诺。
+为支持这一动态维护过程，系统需在窗口滑动时同步更新对象注册索引、关键字认证索引与范围认证索引，其整体更新流程如算法~\ref{alg:update}所示。具体而言，算法首先删除滑出窗口的旧区块对象，再插入新区块对象，并同步重计算三类认证索引的根摘要。
+
+为支持不同类型的密文查询，本文构建三类认证索引：对象注册索引 ObjReg 用于为窗口内对象分配紧凑且唯一的对象标识；关键字认证索引 AttDigest 用于维护关键字到对象标识符集合的认证映射；范围认证索引 RngDigest 用于维护前缀到对象标识符集合的认证映射。三类索引的根摘要分别记为 $root_O^h$、$root_A^h$ 和 $root_R^h$，并作为区块 $B_h$ 对应窗口状态的链上认证承诺。
+
+\begin{algorithm}[t]
+\caption{索引更新（滑动窗口）}
+\label{alg:update}
+\scriptsize
+\begin{algorithmic}[1]
+\INPUT 新到达的区块 $B_{i+1}$，即将淘汰的区块 $B_{i-\omega+1}$；以及它们对应的认证结构 $(\mathcal{T}_O^{B},\mathcal{T}_A^{B},\mathcal{T}_R^{B})$（$B$ 分别为 $B_{i-\omega+1}$ 和 $B_{i+1}$）
+\OUTPUT 更新后的认证结构 $(\mathcal{T}_O^{i+1},\mathcal{T}_A^{i+1},\mathcal{T}_R^{i+1})$，并发布新区块头中的新根哈希
+\STATE \COMMENT{阶段1：删除旧区块 $B_{i-\omega+1}$ 中的数据}
+\FOR {每个数据对象 $o \in B_{i-\omega+1}$}
+    \STATE $id \gets \mathcal{T}_O^{i-\omega+1}.\mathsf{lookup}(o)$  \COMMENT{获取对象在树中的叶子标识符}
+    \STATE $X_W \gets \emptyset$，$X_P \gets \emptyset$
+    \FOR {每个关键字 $w \in o.\mathsf{keywords}$}
+        \STATE $id_w \gets \mathcal{M}_W.\mathsf{lookup}\bigl(F(w)\bigr)$
+        \STATE $X_W \gets X_W \cup \{id_w\}$
+    \ENDFOR
+    \STATE $\mathcal{T}_A^{i+1}.\mathsf{Update}(X_W,\, id,\, \text{false})$ \COMMENT{false 表示删除}
+    \STATE 对数值属性值 $o.\mathsf{v}$ 计算前缀集合 $P \gets \mathbb{TR}(o.\mathsf{v}) = \{p_0, p_1, \dots, p_l\}$
+    \FOR {每个前缀 $p \in P$}
+        \STATE $id_p \gets \mathcal{M}_P.\mathsf{lookup}\bigl(F(p)\bigr)$
+        \STATE $X_P \gets X_P \cup \{id_p\}$
+    \ENDFOR
+    \STATE $\mathcal{T}_R^{i+1}.\mathsf{Update}(X_P,\, id,\, \text{false})$
+\ENDFOR
+\STATE \COMMENT{阶段2：插入新区块 $B_{i+1}$ 中的数据}
+\FOR {每个数据对象 $o \in B_{i+1}$}
+    \STATE 为新对象分配叶子标识符 $id$（例如递增序号）
+    \STATE 更新对象注册树：$\mathcal{T}_O^{i+1}.\mathsf{insert}(id, o)$
+    \STATE 同理，$\mathcal{T}_A^{i+1}.\mathsf{Update}(X_W,\, id,\, \text{true})$ \COMMENT{true 表示插入}
+    \STATE 同理，$\mathcal{T}_R^{i+1}.\mathsf{Update}(X_P,\, id,\, \text{true})$
+\ENDFOR
+\STATE 重新计算三个树的根哈希，并存入新区块头中
+\end{algorithmic}
+\end{algorithm}
 
 \subsection{对象注册索引 ObjReg 的构建}
 由于本文采用的双线性累加器对输入全集规模敏感，若直接将对象映射到大整数域中，将导致公钥规模和证明代价迅速增长。为控制认证对象的全集规模，本文设计对象注册索引 ObjReg，在滑动窗口范围内为每个对象分配紧凑且唯一的对象标识，并以该标识作为后续认证索引的统一引用对象。
 
-对象注册索引 ObjReg 在逻辑上被构造为一棵具有固定扇出 $f$ 的完全平衡 Merkle 树。其初始化配置由局部参数与全局参数共同决定：局部参数为扇出 $f$ ($f \ge 2$)，决定了树的分叉结构与对象标识符的编码基；全局参数包括累加器全集容量 $q$ (即最大并发对象数 $\text{maxID}$) 与滑动窗口宽度 $w$。全集容量 $q$ 限定了该树在同一逻辑时刻能够容纳的有效对象数目上限，而窗口宽度 $w$ 则由上层协议控制，决定了需保留的历史区块状态区间。
+对象注册索引 ObjReg 在逻辑上被构造为一棵具有固定扇出 $f$ 的完全平衡 Merkle 树,记为$T_O$。其初始化配置包括扇出 $f$ ($f \ge 2$)，累加器全集容量 $q$ 与滑动窗口宽度 $w$。
 
-在 ObjReg 初始化时，所有叶子节点槽位均被置为空值 $\emptyset$。尽管物理树高由扇出 $f$ 与容量 $q$ 补齐至理论叶节点数 $\lceil \log_f q \rceil$，但在逻辑上，仅前 $q$ 个叶子槽位允许被分配有效载荷，其余槽位作为结构占位符存在。当一个新的数据对象 $o$ 被注册时，系统为其分配一个紧凑且唯一的对象标识符 $id \in [0, q-1]$。该标识符可唯一映射为树中的一条自根向下的定位路径：若将 $id$ 表示为以 $f$ 为基数的 $h$ 位数字序列 $\langle d_{h-1}, d_{h-2}, \dots, d_0 \rangle_f$，其中 $h = \lceil \log_f q \rceil$ 且 $d_j \in [0, f-1]$，则每一位数字 $d_j$ 依次决定了从根节点到叶子节点路径上第 $j$ 层的子节点索引（子节点自 $0$ 起始编号）。对象哈希值被存入对应的叶子槽位后，系统自底向上重新计算受影响的内部节点哈希，直至更新根摘要 $root_h^{obj}$。
+在$T_O$初始化时，所有叶子节点槽位均被置为空值 $\emptyset$。逻辑上，仅前 $q$ 个叶子槽位允许被分配有效数据，其余槽位作为结构占位符存在。当一个新的数据对象 $o$ 被注册时，系统为其分配一个紧凑且唯一的对象标识符 $id \in [0, q-1]$。该标识符可唯一映射为树中的一条自根向下的定位路径：若将 $id$ 表示为以 $f$ 为基数的 $h$ 位数字序列 $\langle d_{h-1}, d_{h-2}, \dots, d_0 \rangle_f$，其中 $h = \lceil \log_f q \rceil$ 且 $d_j \in [0, f-1]$，则每一位数字 $d_j$ 依次决定了从根节点到叶子节点路径上第 $j$ 层的子节点索引（子节点自 $0$ 起始编号）。对象哈希值被存入对应的叶子槽位后，系统自底向上重新计算受影响的内部节点哈希，直至更新根摘要 $root_O^h$。
 
-为了支持滑动窗口内的状态演进，ObjReg 实现了紧凑的标识符复用机制。当窗口向前滑动导致部分数据过期时，系统根据过期对象对应的标识符执行删除操作，将其占用的叶子槽位置为 $\emptyset$ 并释放该 $id$。在插入新区块数据对象时，标识符分配器采用循环游标策略，优先复用最近释放的 $id$ 空槽。这一设计保证了在任意时刻，实际参与 Merkle 树计算的有效元素数量始终严格控制在 $q$ 以内，避免了状态无限膨胀。最终，新区块数据插入完成后的 ObjReg 根摘要将与当前区块高度 $|B_i|$ 绑定，经哈希运算后作为对象状态的认证标识写入区块头中。
+当窗口向前滑动导致部分数据过期时，系统根据过期对象对应的标识符执行删除操作，将其占用的叶子槽位置为 $\emptyset$ 并释放该 $id$，在插入新区块数据对象时则可以复用最近释放的空闲标识符槽位。这一设计保证了在任意时刻，实际参与累加器计算的元素数量始终严格控制在 $q$ 以内，避免了状态无限膨胀。最终，新区块数据插入完成后得到的$T_O$根摘要记为 $root_O^i$，并与当前区块高度 $|B_i|$ 绑定后写入区块头，作为窗口内对象状态的链上认证承诺。
 
-为具体阐述上述维护过程，图~\ref{fig:objreg} 给出了一个配置实例：设全集容量 $q = 5$ (即 $\text{maxID} = 5$)，扇出 $f = 3$，滑动窗口宽度 $w = 2$。
+为具体阐述上述维护过程，图~\ref{fig:objreg} 给出实例：设全集容量 $q = 5$ (即 $\text{maxID} = 4$)，扇出 $f = 3$，滑动窗口宽度 $w = 2$。
 
-在时刻 $\tau(i)$，系统开始处理区块 $B_{i-1}$ 与 $B_i$ 内的数据。首个数据对象被分配标识符 $id_0$，随后依次分配至 $id_3$。以对象 $o_3$ 的插入为例，其标识符 $id_3$ 在 $f=3$ 的进制下可表示为 $(10)3$。据此编码路径：从根节点出发，首先选择第 $1$ 个子节点（编号从 $0$ 开始），随后在下一层选择第 $0$ 个子节点，即可定位到 $o_3$ 专属的叶子槽位。将 $o_3$ 的哈希承诺存入该槽位后，仅需重新计算该分支路径上的内部节点哈希即可递归得到新的根摘要。此时 $\tau(i)$ 时刻的 ObjReg 构建完成，其根哈希 $h{root}$ 绑定区块高度 $|B_i|$ 后写入区块头。
+在时刻 $\tau_{i}$，系统开始处理图~\ref{fig:blockchain}区块 $B_{i-1}$ 与 $B_i$ 内的数据。首个数据对象被分配标识符 $id_0$，随后依次分配至 $id_3$。以对象 $o_3$ 的插入为例，其标识符 $id_3$ 在 $f=3$ 的进制下可表示为 $(10)_{3}$。据此编码路径：从根节点出发，首先选择第 $1$ 个子节点（编号从 $0$ 开始），随后在下一层选择第 $0$ 个子节点，即可定位到 $o_3$ 专属的叶子槽位。将 $o_3$ 的哈希承诺存入该槽位后，仅需重新计算该分支路径上的内部节点哈希即可递归得到新的根摘要。此时 $\tau_{i}$ 时刻的 ObjReg 构建完成，其根摘要记为 $root_O^i$，并绑定区块高度 $|B_i|$ 后写入区块头。
 
-当时间推进至 $\tau(i+1)$ 处理新区块 $B_{i+1}$ 时，窗口滑动机制启动。系统首先移除已滑出窗口的过期区块 $B_{i-1}$ 中的所有对象，释放对应的标识符槽位（例如释放 $id_0$ 等）。在插入 $B_{i+1}$ 的新对象 $o_4$ 时，分配器检测到 $id_4 \le \text{maxID}$，可直接分配。随后插入后续对象时，标识符分配游标循环至空闲区域，自动复用刚才释放的 $id_0$。由此实现了在 $q=5$ 的容量限制下，连续窗口内对象标识符的紧凑复用，确保了树结构的规模稳定性。
+当时间推进至 $\tau_{i+1}$ 处理新区块 $B_{i+1}$ 时，系统首先移除已滑出窗口的过期区块 $B_{i-1}$ 中的所有对象，释放对应的标识符槽位$id_0$和$id_1$。在插入 $B_{i+1}$ 的新对象 $o_4$ 时，分配器检测到 $id_4 \le \text{maxID}$，可直接分配。随后插入对象$o_5$时，标识符分配游标循环至空闲区域，自动复用刚才释放的 $id_0$。由此实现了在 $q=5$ 的容量限制下，连续窗口内对象标识符的紧凑复用。
 
 \begin{figure}[htbp]
     \centering
@@ -130,38 +132,12 @@ h_n = H(h_{c_1}\parallel h_{c_2}\parallel \cdots \parallel h_{c_f})
 \end{figure}
 
 \subsection{关键字认证索引 AttDigest 的构建}
-AttDigest 用于支持关键字查询与布尔查询。其核心思想是：利用系统初始化阶段生成的关键字词表，将各关键字映射为稳定稠密的编号 $id_w$，并以该编号作为索引键，为每个关键字维护一个倒排的对象标识符集合及其认证累加器摘要。下面给出每个索引节点定义：
-\begin{definition}[AttDigest 叶节点]
-设关键字认证索引 AttDigest 的叶节点 $n_{id_w}$ 对应关键字编号 $id_w$，其节点字段定义如下：
-\begin{itemize}
-    \item $id_w$ 表示该叶节点对应的关键字编号；
-    \item $S_{id_w}=\{id_o \mid o_i \text{包含关键字 } k\}$ 表示关键字 $id_w$ 对应的对象标识符集合；
-    \item $acc(S_{id_w})$ 表示集合 $S_{id_w}$ 的累加器摘要；
-    \item $h_{id_w}$ 表示叶节点哈希,$h_{id_w} = H\big(id_w\parallel acc(S_{id_w}) \parallel |S_{id_w}|\big)$。
-\end{itemize}
-若当前窗口内不存在包含关键字 $k$ 的对象，则令 $S_k=\varnothing$，并据此计算空集合对应的累加器摘要和叶节点哈希。
-\end{definition}
+AttDigest 用于支持关键字查询与布尔查询，其索引树记为$\mathcal{T}_A$。其核心思想是利用系统初始化阶段生成的关键字词表，将各关键字$w$映射为稳定稠密的编号 $id_w$，并以该编号作为索引键，为每个关键字维护一个倒排的对象标识符集合及其认证累加器摘要。
 
-\begin{definition}[AttDigest 内部节点]
-设 AttDigest 的内部节点为 $n$，其子节点集合为
-\[
-    \{c_1, c_2, \dots, c_f\}
-\]
-其中 $f$ 为树的扇出。其内部节点定义如下。
-\begin{itemize}
-    \item $h_n$：内部节点哈希（$n$ 为非根内部节点）：
-    \[
-        h_n = H\big(acc(K_n)\parallel h_{c_1}\parallel h_{c_2}\parallel \cdots \parallel h_{c_f}\big)
-    \]
-    \item $h_n$：内部节点哈希（$n$ 为根节点）：
-    \[
-        h_n = H\big(acc(K_n)\parallel h_{c_1}\parallel h_{c_2}\parallel \cdots \parallel h_{c_f}\parallel h\big)
-    \]
-\end{itemize}
-\end{definition}
+叶节点对应关键字编号 $id_w$，存储包含该关键字的对象标识符集合 $S_{id_w}$、累加器摘要 $acc(S_{id_w})$ 及叶节点哈希 $h_{id_w}=H(id_w\parallel acc(S_{id_w}))$。内部节点存储子节点哈希的聚合结果，最终根摘要记为 $root_A^h$。
 
-AttDigest 的构建过程在树结构与更新路径上与 ObjReg 保持一致，主要区别在于数据插入时的批量处理模式。当插入一个新的数据对象 $o$ 时，该对象可能关联多个关键字。系统首先扫描对象的关键字集合，通过伪随机函数将每个关键字映射至词表中的对应编号 $id_w$，形成临时倒排映射。例如，若对象 $id_3$ 包含关键字 ${ab, d}$，其在词表中分别对应编号 $3$ 与 $5$，则本次插入产生两个更新对 ${3 \rightarrow id_3, 5 \rightarrow id_3}$。对于每一个参与更新的关键字编号 $id_w$，系统依据其 $f$ 进制表示定位至 AttDigest 树中的对应叶节点，将对象标识符 $id_o$ 添加至集合 $S_{id_w}$，并调用累加器更新算法重新计算 $acc(S_{id_w})$。待所有受影响的叶节点更新完毕后，系统自底向上重新计算相关内部节点哈希，直至得到新的根摘要。该过程充分利用了关键字编号的稠密性与树结构的平衡性，使得批量更新能够高效收敛至统一根摘要。
 
+$T_A$的构建过程在树结构与更新路径上与$T_O$保持一致，主要区别在于数据插入时的批量处理模式。当插入一个新的数据对象 $o$ 时，该对象可能关联多个关键字。系统首先扫描对象的关键字集合，通过伪随机函数将每个关键字映射至词表中的对应编号 $id_w$，形成临时倒排映射。如图~\ref{fig:att-digest} 中深色节点所示，图~\ref{fig:blockchain} 中的对象 $o_3$ 包含关键字 $\{ab,d\}$，其在词表中分别对应编号 $3$ 与 $5$，则本次插入产生两个更新对 $\{3 \rightarrow id_3,\, 5 \rightarrow id_3\}$，进一步定位至 $\mathcal{T}_A$ 中的对应叶节点，将对象标识符 $id_3$ 添加至集合 $S_3$ 和 $S_5$，并调用累加器更新算法重新计算 $acc(S_3)$ 与 $acc(S_5)$。待所有受影响的叶节点更新完毕后，系统自底向上重新计算相关内部节点哈希，直至得到新的根摘要 $root_A^i$。
 \begin{figure}[htbp]
     \centering
     \safeincludegraphics[width=1.0\textwidth]{figures/AttDigest.png}
@@ -171,9 +147,9 @@ AttDigest 的构建过程在树结构与更新路径上与 ObjReg 保持一致�
 
 \subsection{范围认证索引 RngDigest 的构建}
 
-RngDigest 将关键字查询扩展至范围查询，其结构与 AttDigest 类似，区别在于以前缀词表中的前缀编号 $id_p$ 作为索引键。当插入新对象时，系统将对象的值转换为固定长度的进制串，求取其前缀集合，并依据前缀词表映射为前缀编号集合 ${id_p}$。
+RngDigest 将关键字查询扩展至范围查询，其结构与 AttDigest 类似，记为$T_R$，但区别在于以前缀词表中的前缀编号 $id_p$ 作为索引键。当插入新对象时，系统将对象的值转换为固定长度的进制串，求取其前缀集合，并依据前缀词表映射为前缀编号集合。
 
-以图~\ref{fig:rng-digest} 为例：假设向区块 $B_i$ 插入对象 $o_3$，其值为 $2$，二进制表示为 ${10}$。其前缀集为 ${, 1, 10}$，在前缀词表中对应的 $id_p$ 集合为 ${0, 2, 5}$。系统依次更新这三个编号对应的叶节点：将 $id_3$ 加入各自的集合 $S$，更新累加器摘要 $acc(S)$，并重新计算叶节点哈希。待叶节点更新完成后，沿受影响路径重新计算内部节点哈希 $\langle h_9, h_{10}, h_{\text{root}} \rangle$。
+以图~\ref{fig:rng-digest} 为例：假设向区块 $B_i$ 插入对象 $o_3$，其值为 $2$，二进制表示为 $10$。其前缀集合为 $\{\ast,1,10\}$，在前缀词表中对应的前缀编号集合为 $\{0,2,5\}$。系统依次更新这三个编号对应的叶节点：将对象标识符 $id_3$ 加入各自叶节点维护的对象集合，更新相应累加器摘要，并重新计算叶节点哈希。待叶节点更新完成后，再沿受影响路径向上重计算内部节点哈希，直至得到新的范围认证根摘要 $root_R^i$。
 
 \begin{figure}[htbp]
     \centering
@@ -182,205 +158,188 @@ RngDigest 将关键字查询扩展至范围查询，其结构与 AttDigest 类�
     \label{fig:rng-digest}
 \end{figure}
 
-\begin{algorithm}[htbp]
-\small
-\caption{索引更新}
-\label{alg:index-update}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 过期区块 $b_{i-\omega+1}$，新区块 $b_{i+1}$，词表 $\mathcal{M}_W,\mathcal{M}_P$，当前认证结构 $\mathsf{ObjReg},\mathsf{AttDigest},\mathsf{RngDigest}$ \\
-\textbf{输出:} & 更新后的 $\mathsf{ObjReg},\mathsf{AttDigest},\mathsf{RngDigest}$ \\
-\bottomrule
-\end{tabular}
+上述$T_A$与$T_R$在执行插入或删除时，均调用统一的叶节点更新子过程。该子过程如算法~\ref{alg:tree-update}所示，用于完成对象标识符集合更新、累加器摘要更新以及自底向上的哈希回溯。
+
+% 树中单个叶子节点的更新子过程（供 Update 调用）
+\begin{algorithm}[t]
+\caption{叶子节点更新（$\mathsf{Update}$ 子过程）}
+\label{alg:tree-update}
 \begin{algorithmic}[1]
-\For{$(b, \mathsf{op}) \in \{(b_{i-\omega+1},\textsf{delete}), (b_{i+1},\textsf{insert})\}$}
-    \For{$o \in b$}
-        \If{$\mathsf{op}=\textsf{delete}$}
-            \State $id_o \gets \mathsf{ObjReg.Lookup}(o)$
-        \Else
-            \State $id_o \gets \mathsf{ObjReg.Insert}(o)$
-        \EndIf
-        \State $X_W \gets \emptyset$, $X_P \gets \emptyset$
-        \For{$w \in W(o)$}
-            \State $id_w \gets \mathcal{M}_W[F(w)]$
-            \State $X_W \gets X_W \cup \{id_w\}$
-        \EndFor
-        \For{$v \in V(o)$}
-            \For{$p \in \mathsf{TR}(v,\ell)$}
-                \State $id_p \gets \mathcal{M}_P[F(p)]$
-                \State $X_P \gets X_P \cup \{id_p\}$
-            \EndFor
-        \EndFor
-        \State $\mathsf{AttDigest} \gets \mathsf{UpdateDigest}(\mathsf{AttDigest}, X_W, id_o, \mathsf{op})$
-        \State $\mathsf{RngDigest} \gets \mathsf{UpdateDigest}(\mathsf{RngDigest}, X_P, id_o, \mathsf{op})$
-        \If{$\mathsf{op}=\textsf{delete}$}
-            \State $\mathsf{ObjReg} \gets \mathsf{ObjReg.Delete}(id_o)$
-        \EndIf
-    \EndFor
-\EndFor
-\State \Return $\langle \mathsf{ObjReg},\mathsf{AttDigest},\mathsf{RngDigest}\rangle$
+\INPUT 叶子标识符集合 $X$（元素为 $id_w$ 或 $id_p$），对象标识符 $id$，操作标志 $\mathit{isInsert}$（true=插入，false=删除）
+\OUTPUT 更新后的树结构（全局状态）
+\FUNCTION{$\mathcal{T}.\mathsf{Update}$}{$X, id, \mathit{isInsert}$}
+    \FOR {每个 $x \in X$}
+        \STATE 根据 $x$ 定位到树中的叶子节点 $n \gets \mathsf{locate}(x)$ \COMMENT{通过前缀编码或直接映射}
+        \IF {$\mathit{isInsert} = \text{true}$}
+            \STATE $S_n \gets S_n \cup \{id\}$
+            \STATE $acc_n \gets \mathsf{ACC.Update}(acc_n,\, \mathsf{acc}(\{id\}),\, pk)$
+        \ELSE
+            \STATE $S_n \gets S_n \setminus \{id\}$
+            \STATE $acc_n \gets \mathsf{ACC.Update}(acc_n,\, -\mathsf{acc}(\{id\}),\, pk)$
+        \ENDIF
+        \STATE 重新计算叶子节点 $n$ 的哈希：$h_n \gets H(x \,\|\, acc_n)$
+    \ENDFOR
+    \FOR {每个从更新叶子到根路径上的内部节点 $u$}
+        \STATE 将 $u$ 的所有子节点哈希拼接后重新计算哈希，更新 $h_u$
+    \ENDFOR
+    \RETURN 更新后的树根哈希
+\ENDFUNCTION
 \end{algorithmic}
 \end{algorithm}
 
-\begin{algorithm}[htbp]
-\caption{认证索引节点更新}
-\label{alg:update-digest}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 认证树 $\mathcal{T}$，叶子标识符集合 $X$，对象标识符 $id_o$，操作类型 $\mathsf{op}\in\{\textsf{insert},\textsf{delete}\}$ \\
-\textbf{输出:} & 更新后的认证树 $\mathcal{T}$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
-\begin{algorithmic}[1]
-\State $\mathcal{P} \gets \emptyset$
-\For{每个叶子标识符 $x \in X$}
-    \State $n \gets \mathsf{LocateLeaf}(x)$
-    \If{$\mathsf{op}=\textsf{insert}$}
-        \If{$id_o \notin S_n$}
-            \State $S_n \gets S_n \cup \{id_o\}$
-            \State $acc_n \gets \mathsf{ACC.Update}(acc_n, id_o, \textsf{insert})$
-        \EndIf
-    \Else
-        \If{$id_o \in S_n$}
-            \State $S_n \gets S_n \setminus \{id_o\}$
-            \State $acc_n \gets \mathsf{ACC.Update}(acc_n, id_o, \textsf{delete})$
-        \EndIf
-    \EndIf
-    \State 更新叶节点哈希 $h_n \gets H(x \parallel acc_n)$
-    \State $\mathcal{P} \gets \mathcal{P} \cup \mathsf{Path}(n,\mathsf{root})$
-\EndFor
-\For{路径集 $\mathcal{P}$ 上的每个内部节点 $u$，按自底向上顺序}
-    \State $h_u \gets H(h_{c_1}\parallel h_{c_2}\parallel \cdots \parallel h_{c_f})$
-\EndFor
-\State \Return $\mathcal{T}$
-\end{algorithmic}
-\end{algorithm}
+
 
 \section{查询与验证}
+\subsection{陷门生成}
+查询执行前，用户需首先将明文查询转换为服务端可处理的陷门形式。具体生成过程如算法~\ref{alg:trapdoor}所示：算法首先按照滑动窗口将时间区间划分为若干子查询，再分别将关键字条件映射为关键字编号集合，将范围条件映射为前缀编号集合，从而得到统一的查询陷门 $T_Q$。
 
-\begin{algorithm}[htbp]
-\caption{查询陷门生成}
+对于单关键字查询，用户首先利用伪随机函数对查询关键字进行映射，得到对应的关键字编号 $id_w$，并将其作为查询令牌提交给服务提供方SP。如图~\ref{fig:att-digest}中请求$q = \{a\}$为例，有算法~\ref{alg:trapdoor}可生成陷门$T_Q=\langle [t_{i+1}^{'},t_{i+1}^{'}],\{id_{w_0}\},\emptyset\rangle$。对于布尔查询，查询请求被解析为树结构：叶节点为各查询关键字映射后对应的编号 $id_w$，内部节点为合取（$\wedge$）或析取（$\vee$）运算符。对于范围查询，用户先将区间条件转换为最小覆盖前缀集合，再将各前缀映射至前缀词表中的对应编号 $id_p$，最终得到范围查询令牌。以图~\ref{fig:rng-digest}中请求 $q=[0,2]$ 为例，由算法~\ref{alg:trapdoor}可生成陷门
+$T_Q=\langle [t_{i+1}',t_{i+1}'],\emptyset,\{\{id_{p_1},id_{p_5}\}\}\rangle$。
+
+% ==================== 算法 3：陷门生成 ====================
+\begin{algorithm}[t]
+\caption{陷门生成}
 \label{alg:trapdoor}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 查询 $Q=\langle [t_s,t_e],\Phi_W,\Phi_V\rangle$，窗口大小 $\omega$，词表 $\mathcal{M}_W,\mathcal{M}_P$ \\
-\textbf{输出:} & 查询陷门集合 $\mathcal{T}_Q$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
 \begin{algorithmic}[1]
-\State 将时间区间 $[t_s,t_e]$ 按窗口大小 $\omega$ 划分为子查询集合 $\mathcal{Q}_s=\{q_1,\ldots,q_m\}$
-\State $\mathcal{T}_Q \gets \emptyset$
-\For{每个子查询 $q=\langle [t_s',t_e'],\Phi_W,\Phi_V\rangle \in \mathcal{Q}_s$}
-    \State $\Phi_W' \gets \emptyset$, $\Phi_V' \gets \emptyset$
-    \For{每个关键字条件 $w \in \Phi_W$}
-        \State $\Phi_W' \gets \Phi_W' \cup \{\mathcal{M}_W[F(w)]\}$
-    \EndFor
-    \For{每个范围条件 $v \in \Phi_V$}
-        \State $P_v \gets \mathsf{TR}(v,\ell)$
-        \State $S_v \gets \emptyset$
-        \For{每个前缀 $p \in P_v$}
-            \State $S_v \gets S_v \cup \{\mathcal{M}_P[F(p)]\}$
-        \EndFor
-        \State $\Phi_V' \gets \Phi_V' \cup \{S_v\}$
-    \EndFor
-    \State $t_q \gets \langle [t_s',t_e'],\Phi_W',\Phi_V' \rangle$
-    \State $\mathcal{T}_Q \gets \mathcal{T}_Q \cup \{t_q\}$
-\EndFor
-\State \Return $\mathcal{T}_Q$
+\INPUT 查询 $Q = [t_s, t_e, \Phi_W, \Phi_V]$，其中 $\Phi_W$ 为关键字集合，$\Phi_V$ 为数值范围集合
+\OUTPUT 陷门 $T_Q$
+\STATE 将时间区间 $[t_s, t_e]$ 按滑动窗口大小 $\omega$ 划分为若干子区间，得到子查询列表 $qs = \{q_1, q_2, \dots, q_t\}$
+\STATE $T_Q \gets \emptyset$
+\FOR {每个子查询 $q \in qs$}
+    \STATE 解析 $q = \bigl([t_s', t_e'], \Phi_W, \Phi_V\bigr)$
+    \STATE $\Phi_W' \gets \emptyset$，$\Phi_V' \gets \emptyset$
+    \FOR {每个关键字 $w \in \Phi_W$}
+        \STATE $id_w \gets \mathcal{M}_W.\mathsf{lookup}\bigl(F(w)\bigr)$
+        \STATE $\Phi_W' \gets \Phi_W' \cup \{id_w\}$
+    \ENDFOR
+    \FOR {每个范围约束 $v \in \Phi_V$} \COMMENT{例如 $v$ 形如 $[a,b]$}
+        \STATE 计算前缀集合 $X \gets \mathbb{TR}(v) = \{x_1, x_2, \dots, x_t\}$
+        \STATE $S_{id} \gets \emptyset$
+        \FOR {每个前缀 $x \in X$}
+            \STATE $id_p \gets \mathcal{M}_P.\mathsf{lookup}\bigl(F(x)\bigr)$
+            \STATE $S_{id} \gets S_{id} \cup \{id_p\}$
+        \ENDFOR
+        \STATE $\Phi_V' \gets \Phi_V' \cup \{S_{id}\}$
+    \ENDFOR
+    \STATE $T_Q.\mathsf{add}\bigl( \langle [t_s', t_e'], \Phi_W', \Phi_V' \rangle \bigr)$
+\ENDFOR
+
+\RETURN $T_Q$
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{ObjReg的查询与验证}
+\subsection{ObjReg 的查询与验证}
 
-基于 ObjReg 的查询结果认证遵循标准 Merkle 证明范式。客户端发起查询获得结果集 ${id_k}$ 后，服务端根据每个 $id_k$ 的树状定位路径，提取从对应叶节点至根节点路径上的所有兄弟节点哈希，构造验证对象（VO）。以图~\ref{fig:objreg} 中时刻 $\tau(i+1)$ 的状态为例，若查询结果集包含对象 $id_5$，则其对应的证明路径 $\pi$ 为 ${h_1, h_2, h_{10'}, h_{11}}$。
+基于$T_O$的查询结果认证遵循标准 Merkle 证明范式。客户端发起查询获得对象标识符结果集 $R_{id}$ 后，服务端根据每个 $id\in R_{id}$ 的树状定位路径，提取从对应叶节点至根节点路径上的所有兄弟节点哈希，构造验证对象 $\mathit{VO}$。以图~\ref{fig:objreg} 中时刻 $\tau_{i+1}$ 的状态为例，若查询结果为 $R_{id}=\{id_4\}$，则其对应的证明路径可记为 $\pi_{obj}=\langle h_3,h_5,h_9',h_{11}\rangle$。
 
-用户端接收到加密数据对象与 VO 后，执行以下验证流程：首先计算 $id_5$ 对应对象数据的哈希值 $hash(o_5)$；随后按照 ObjReg 的内部哈希组合规则，自底向上重构根哈希：
-若重构得到的 $h'{\text{root}}$ 与区块头中存储的、绑定当前区块高度 $|B{i+1}|$ 的 ObjReg 根哈希一致，则证明该数据对象确实包含于该时刻的注册索引中且未经篡改。
+用户端接收到对象结果与 $\mathit{VO}$ 后，首先计算叶节点对象承诺对应的哈希值，再按照$T_O$的内部哈希组合规则自底向上重构根摘要。若重构得到的根摘要与区块头中记录的 $root_O^{i+1}$ 一致，则说明该对象确实属于当前窗口下的对象注册索引，且结果未被篡改。
 
 \subsection{单关键字查询与验证}
-对于单关键字查询，用户首先利用伪随机函数对查询关键字进行加密，生成对应的关键字编号 $id_w$ 作为查询令牌提交给服务提供方（SP）。SP 收到令牌后，依据 $id_w$ 的定位路径访问 AttDigest 树中对应叶节点，返回该节点存储的对象标识符集合 $S_{id_w}$ 作为结果集，同时提供从该叶节点至根的 Merkle 认证路径作为 VO。例如，查询关键字编号 $0$（路径 $\langle 1,1 \rangle$），SP 返回结果集 $S_0 = \varnothing$ 及认证路径 ${h_1, h_2, h_{10}, h_{11}}$。用户收到后，本地计算叶节点哈希 $h'0 = H(0 \parallel acc(S_0) \parallel |S_0|)$，并利用认证路径中的兄弟哈希自底向上重构根哈希 $h'{\text{root}}$。若重构结果与区块头中存储的 AttDigest 根哈希一致，则验证通过，确认结果集的完整性与正确性。
+SP 收到令牌后，依据 $id_w$ 的定位路径访问 $\mathcal{T}_A$ 中对应叶节点，返回该节点存储的对象标识符集合 $S_{id_w}$ 作为结果集，同时提供从该叶节点至根的 Merkle 认证路径作为 VO。例如在图~\ref{fig:att-digest} 的 $\tau_{i+1}$ 状态下，查询关键字编号 $id_{w_0}$ 时，其定位路径为 $\langle 0,0\rangle$。SP 返回结果集 $R_{\mathrm{leaf}}=S_{id_{w_0}}=\emptyset$ 及认证路径 $\pi_{\mathrm{leaf}}=\langle h_1,h_2,h_{10},h_{11}\rangle$。用户收到后，本地重新计算叶节点哈希 $h_0^{\prime}=H(id_{w_0}\parallel acc(R_{\mathrm{leaf}}))$，并利用认证路径中的兄弟哈希自底向上重构根摘要。若重构结果与区块头中记录的 $root_A^{i+1}$ 一致，则验证通过，从而确认结果集的正确性与完整性。
 
 \subsection{布尔查询与验证}
-对于布尔查询，查询请求被解析为树结构：叶节点为各查询关键字加密后对应的编号 $id_w$（由单关键字令牌生成算法得到），内部节点为合取（$\wedge$）或析取（$\vee$）运算符。设关键字布尔表达式为 $\Phi_w(w_1, w_2, \ldots, w_m)$（仅包含合取与析取）。对于表达式中的每个原子关键字 $w_j$，用户本地得到对应关键字编号 $k_j$，SP 分别返回叶节点倒排集合及其认证证明 $\langle R_{k_j}, \pi_j \rangle$。随后，SP 根据布尔表达式 $\Phi_w$ 对这些集合执行集合运算。例如，当 $\Phi_w = w_1 \wedge (w_2 \vee w_3)$ 时，SP 先利用并集证明得到 $R_{23} = R_{k_2} \cup R_{k_3}$，再利用交集证明得到 $R_W = R_{k_1} \cap R_{23}$。整个过程 SP 不仅返回最终结果集合 $R_W$，还需返回每一步集合运算对应的累加器证明 $\pi_{op}$，使得用户能够验证布尔结果确由已认证的各关键字倒排集合按给定逻辑组合而成。
+设关键字布尔表达式为 $\Phi_w(w_1, w_2, \ldots, w_m)$（仅包含合取与析取）。
+对于表达式中的每个原子关键字 $w_j$，用户本地得到对应关键字编号 $k_j$，SP 分别返回叶节点倒排集合及其认证证明 $\langle R_{k_j}, \pi_j \rangle$。
+随后，SP 根据布尔表达式 $\Phi_w$ 对这些集合执行集合运算。例如，当 $\Phi_w = w_1 \wedge (w_2 \vee w_3)$ 时，SP 先利用并集证明得到 $R_{23} = R_{k_2} \cup R_{k_3}$，再利用交集证明得到 $R_W = R_{k_1} \cap R_{23}$。
+整个过程 SP 不仅返回最终结果集合 $R_W$，还需返回每一步集合运算对应的累加器证明 $\Pi_{\mathrm{bool}}$ 与中间结果集合，使得用户能够验证布尔结果确由已认证的各关键字倒排集合按给定逻辑组合而成。
+
 
 \subsection{范围查询与验证}
-以请求 $q = [0, 2]$ 为例，其在二进制前缀树中的最小覆盖前缀集为 ${0*, 01}$，对应前缀词表编号 ${id_{p1}, id_{p5}}$。SP 分别返回 $\langle R_1, \pi_1 \rangle$（其中 $R_1 = {id_0, id_2}$，$\pi_1 = \langle h'0, h'2, h'{10}, h'{11} \rangle$）和 $\langle R_2, \pi_2 \rangle$（$R_2 = {id_3}$，$\pi_2 = \langle h'_3, h'_4, h'9, h'{11} \rangle$）。进一步，SP 调用累加器并集证明生成 $\langle R_V, \pi_V \rangle$，其中 $R_V = {id_0, id_2, id_3}$。用户收到后，先分别验证各前缀结果与认证路径，再验证并集操作证明。验证通过后，解析结果集中各对象的值（如 ${1, 1, 2}$）即可确认范围查询的正确性与完备性。
+范围查询需要同时验证前缀叶节点返回结果的来源正确性，以及多个前缀结果经并集运算后的完整性。其查询与验证对象生成过程如算法~\ref{alg:range-query} 所示，验证过程如算法~\ref{alg:range-verify} 所示。具体地，SP 对令牌集合中的每个前缀编号 $id_p$ 按单关键字查询方式获取对应叶节点的结果集与认证路径 $\langle R_{id_p}, \pi_{id_p} \rangle$，随后基于累加器生成各叶节点结果的并集证明，并进一步在对象注册索引 $\mathcal{T}_O$ 上恢复最终对象结果。
 
-\begin{algorithm}[htbp]
-\caption{范围查询}
+以图~\ref{fig:rng-digest} 中请求 $q=[0,2]$ 为例，其在二进制前缀树上的最小覆盖前缀集为 $\{0^\ast,01\}$，对应前缀编号集合 $\{id_{p_1},id_{p_5}\}$。因此，由算法~\ref{alg:trapdoor} 生成的子陷门可写为
+$q'=\langle [t_{i+1}',t_{i+1}'],\, \emptyset,\, \{\{id_{p_1},id_{p_5}\}\}\rangle$。
+
+SP 首先在 $\mathcal{T}_R^{i+1}$ 上执行查找，得到$\langle R_1,\pi_1\rangle$,其中 $\pi_1=\langle h_0',h_2',h_{10}',h_{11}'\rangle$,$R_1=\{id_0,id_2\}$；以及
+$\langle R_2,\pi_2\rangle$，其中 $\pi_2=\langle h_3',h_4',h_9',h_{11}'\rangle$，$R_2=\{id_3\}$。于是，
+$R_{\mathrm{leaf}}=\{R_1,R_2\}$,$\pi_{\mathrm{leaf}}=\{\pi_1,\pi_2\}$。
+
+随后，SP 调用累加器并集证明算法$\langle R_{\mathrm{inner}},\pi_{\mathrm{inner}}\rangle
+\leftarrow
+\mathsf{ACC.Prove}(R_1,R_2,\cup,pk)$,
+得到$
+R_{\mathrm{inner}}=R_1\cup R_2=\{id_0,id_2,id_3\}$。
+由于该例仅包含一个范围谓词，且只需合并两个前缀结果，因此此时已有$
+R_\gamma = R_{\mathrm{inner}}$,$\pi_\gamma=\pi_{\mathrm{inner}}$。
+
+接着，SP 在对象注册索引 $\mathcal{T}_O^{i+1}$ 中对 $R_\gamma$ 内每个对象标识符执行查询，得到对应对象及其认证路径：
+$
+\langle o_0,\pi_{obj,0}\rangle,\quad
+\langle o_2,\pi_{obj,2}\rangle,\quad
+\langle o_3,\pi_{obj,3}\rangle.
+$。
+因此最终返回的对象结果集为
+$
+R=\{o_0,o_2,o_3\},
+$
+相应验证对象可表示为
+$
+\mathit{VO}=\{\pi_{\mathrm{leaf}},\,R_{\mathrm{inner}},\,\pi_{\mathrm{inner}},\,R_\gamma,\,\pi_\gamma,\,\pi_{\mathrm{obj}}\},
+$
+其中 $\pi_{\mathrm{obj}}=\{\pi_{obj,0},\pi_{obj,2},\pi_{obj,3}\}$。
+
+用户收到结果后，首先利用 $\pi_1$ 与 $\pi_2$ 分别重构范围认证索引 $\mathcal{T}_R^{i+1}$ 的根摘要，并与区块头中的 $\root_R^{i+1}$ 进行比较；随后利用 $\pi_{obj,0},\pi_{obj,2},\pi_{obj,3}$ 重构对象注册索引 $\mathcal{T}_O^{i+1}$ 的根摘要，并与 $root_O^{i+1}$ 比较。之后，用户执行
+$
+\mathsf{ACC.Verify}(R_1,R_2,\cup,\pi_{\mathrm{inner}},R_{\mathrm{inner}},pk),
+$
+验证并集运算的正确性。由于该例中仅进行一层并集，因此只需再确认 $R_\gamma=R_{\mathrm{inner}}$，并检查结果集 $R$ 对应的对象标识符集合确为 $\{id_0,id_2,id_3\}$。若上述检查均通过，则说明返回对象的属性值（例如 $\{1,1,2\}$）均来自合法认证路径，且恰好覆盖区间 $[0,2]$ 对应的全部命中对象，从而确认范围查询结果的正确性与完备性。
+\begin{algorithm}[t]
+\caption{范围查询与验证对象生成}
 \label{alg:range-query}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 范围查询陷门 $t_q=\langle [t_s,t_e],\Phi_V'\rangle$，区块认证结构 $\mathsf{ObjReg}_e,\mathsf{RngDigest}_e$ \\
-\textbf{输出:} & 查询结果集 $\mathcal{R}$ 与验证对象 $\mathsf{VO}$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
 \begin{algorithmic}[1]
-\State 根据 $t_e$ 定位目标区块 $b_e$
-\State $\mathcal{R} \gets \emptyset$, $\mathsf{VO} \gets \emptyset$
-\For{每个维度上的前缀标识符集合 $S_v \in \Phi_V'$}
-    \State $\mathcal{R}_{leaf} \gets \emptyset$, $\Pi_{leaf} \gets \emptyset$
-    \For{每个前缀标识符 $id_p \in S_v$}
-        \State $\langle S_{id_p},\pi_{id_p}\rangle \gets \mathsf{RngDigest}_e.\mathsf{Lookup}(id_p)$
-        \State $\mathcal{R}_{leaf} \gets \mathcal{R}_{leaf} \cup \{S_{id_p}\}$
-        \State $\Pi_{leaf} \gets \Pi_{leaf} \cup \{\pi_{id_p}\}$
-    \EndFor
-    \State 利用累加器证明对 $\mathcal{R}_{leaf}$ 做并集归约，得到
-    \[
-    \langle R_v,\Pi_v\rangle \gets \mathsf{ACC.UnionProve}(\mathcal{R}_{leaf}, pk)
-    \]
-    \State $\mathsf{VO} \gets \mathsf{VO} \cup \{\Pi_{leaf},\Pi_v\}$
-\EndFor
-\State 将各维度结果继续做交集归约，得到候选对象标识符集合
-\[
-\langle R^\star,\Pi^\star\rangle \gets \mathsf{ACC.IntersectProve}(\{R_v\}, pk)
-\]
-\State $\mathsf{VO} \gets \mathsf{VO} \cup \{\Pi^\star\}$
-\For{每个对象标识符 $id_o \in R^\star$}
-    \State $\langle o,\pi_o\rangle \gets \mathsf{ObjReg}_e.\mathsf{Lookup}(id_o)$
-    \State $\mathcal{R} \gets \mathcal{R} \cup \{o\}$
-    \State $\mathsf{VO} \gets \mathsf{VO} \cup \{\pi_o\}$
-\EndFor
-\State \Return $\langle \mathcal{R}, \mathsf{VO} \rangle$
+\INPUT 陷门 $T_Q$（由算法~\ref{alg:trapdoor} 生成），其中每个子陷门为 $\langle [t_s', t_e'], \Phi_W', \Phi_V' \rangle$
+\OUTPUT 对象结果集 $R$，验证对象 $\mathit{VO}$
+\STATE 定位到时间戳 $t_e$ 对应的区块 $B_e$，读取其认证结构 $(\mathcal{T}_O^e,\mathcal{T}_A^e,\mathcal{T}_R^e)$ 及区块头中的根摘要 $root_O^e,root_R^e$
+\STATE $R \gets \emptyset$，$\mathit{VO} \gets \emptyset$
+\FOR {每个子陷门 $q \in T_Q$}
+    \FOR {每个前缀编号集合 $S_{id} \in \Phi_V'$}
+        \STATE $L \gets [\,]$，$\Pi_{\mathrm{leaf}} \gets \emptyset$
+        \FOR {每个 $id_p \in S_{id}$}
+            \STATE $\langle R_{id_p}, \pi_{id_p} \rangle \gets \mathcal{T}_R^e.\mathsf{lookup}(id_p)$
+            \STATE $L.\mathsf{append}(R_{id_p})$，$\Pi_{\mathrm{leaf}} \gets \Pi_{\mathrm{leaf}} \cup \{\langle id_p,R_{id_p},\pi_{id_p}\rangle\}$
+        \ENDFOR
+        \STATE 基于 $L$ 中各叶节点结果依次生成并集证明，得到最终对象标识符集合 $R_\gamma$ 及证明 $\Pi_\gamma$
+        \FOR {每个对象标识符 $id \in R_\gamma$}
+            \STATE $\langle o,\pi_{obj}\rangle \gets \mathcal{T}_O^e.\mathsf{lookup}(id)$
+            \STATE $R \gets R \cup \{o\}$
+            \STATE $\mathit{VO} \gets \mathit{VO} \cup \{\langle id,o,\pi_{obj}\rangle\}$
+        \ENDFOR
+        \STATE $\mathit{VO} \gets \mathit{VO} \cup \{\Pi_{\mathrm{leaf}},\Pi_\gamma\}$
+    \ENDFOR
+\ENDFOR
+\RETURN $\langle R,\mathit{VO}\rangle$
 \end{algorithmic}
 \end{algorithm}
 
-\begin{algorithm}[htbp]
-\caption{范围结果验证}
+% ==================== 算法 5：范围验证 ====================
+\begin{algorithm}[t]
+\caption{范围验证}
 \label{alg:range-verify}
-\begin{tabular}{@{}p{0.16\textwidth}p{0.78\textwidth}@{}}
-\toprule
-\textbf{输入:}  & 查询结果集 $\mathcal{R}$，验证对象 $\mathsf{VO}$，区块头中的认证根摘要 \\
-\textbf{输出:} & 验证结果 $\mathsf{true}$ 或 $\mathsf{false}$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.5em}
 \begin{algorithmic}[1]
-\For{每条叶节点认证路径 $\pi_{id_p}$ 与对象认证路径 $\pi_o$}
-    \State 分别重建对应的 $\mathsf{RngDigest}$ 根哈希和 $\mathsf{ObjReg}$ 根哈希
-    \If{重建结果与区块头记录的根摘要不一致}
-        \State \Return $\mathsf{false}$
-    \EndIf
-\EndFor
-\State 对 $\mathsf{VO}$ 中的并集证明进行验证：
-\[
-\mathsf{ACC.VerifyUnion}(\mathsf{VO}, pk)
-\]
-\If{验证失败}
-    \State \Return $\mathsf{false}$
-\EndIf
-\State 对 $\mathsf{VO}$ 中的交集证明进行验证：
-\[
-\mathsf{ACC.VerifyIntersect}(\mathsf{VO}, pk)
-\]
-\If{验证失败}
-    \State \Return $\mathsf{false}$
-\EndIf
-\State \Return $\mathsf{true}$
+\INPUT 对象结果集 $R$，验证对象 $\mathit{VO}$，区块头中的根摘要 $root_O^e,root_R^e$
+\OUTPUT 验证通过（true）或失败（false）
+\STATE 从 $\mathit{VO}$ 中提取各前缀叶节点结果 $\langle id_p,R_{id_p},\pi_{id_p}\rangle$ 及对应并集证明 $\Pi_\gamma$
+\FOR {每个前缀叶节点证明 $\langle id_p,R_{id_p},\pi_{id_p}\rangle$}
+    \STATE 重构对应叶节点哈希并利用 $\pi_{id_p}$ 计算根摘要
+    \IF {重构结果 $\neq root_R^e$}
+        \RETURN \textbf{false}
+    \ENDIF
+\ENDFOR
+\STATE 验证 $\Pi_\gamma$ 中各步并集证明的正确性，确认最终对象标识符集合为 $R_\gamma$
+\IF {任一步累加器验证失败}
+    \RETURN \textbf{false}
+\ENDIF
+\STATE 从 $\mathit{VO}$ 中提取每个对象证明 $\langle id,o,\pi_{obj}\rangle$
+\FOR {每个对象证明 $\langle id,o,\pi_{obj}\rangle$}
+    \STATE 利用 $\pi_{obj}$ 重构对象注册索引根摘要
+    \IF {重构结果 $\neq root_O^e$}
+        \RETURN \textbf{false}
+    \ENDIF
+\ENDFOR
+\STATE 检查由对象证明恢复出的对象标识符集合是否恰为 $R_\gamma$
+\IF {不一致}
+    \RETURN \textbf{false}
+\ENDIF
+\RETURN \textbf{true}
 \end{algorithmic}
 \end{algorithm}
-
-\end{document}

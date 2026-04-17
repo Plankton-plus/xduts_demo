@@ -2,8 +2,11 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{float}
-\usepackage{unicode-math}
-\setmathfont{XITS Math}
+% 移除花体字母：把 \mathcal{A} 这种写法渲染成普通数学字母 A
+% 用 AtBeginDocument 确保在 xduugthesis/unicode-math 完成设置后再覆盖
+\AtBeginDocument{\let\mathcal\mathnormal}
+%\usepackage{unicode-math}
+%\setmathfont{XITS Math}
 \usepackage{titlesec}
 \titleformat{\section}[block]
   {\bfseries\fontsize{14pt}{16.8pt}\selectfont\centering}
@@ -25,21 +28,29 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 % Map legacy all-caps commands to algpseudocode commands
+\let\INPUT\Require
+\let\OUTPUT\Ensure
 \let\REQUIRE\Require
 \let\ENSURE\Ensure
 \let\STATE\State
+\let\FOR\For
 \let\FORALL\ForAll
 \let\ENDFOR\EndFor
+% algpseudocode doesn't define \TO (the older algorithmic package does)
+\providecommand{\TO}{\textbf{to}\ }
 \let\WHILE\While
 \let\ENDWHILE\EndWhile
 \let\IF\If
 \let\ELSE\Else
 \let\ENDIF\EndIf
+\let\FUNCTION\Function
+\let\ENDFUNCTION\EndFunction
 \let\RETURN\Return
 \let\COMMENT\Comment
 
 % 定义 definition 环境（带编号）
-\newtheorem{definition}{定义}    % 提供 \mathbb 命令
+\newtheorem{definition}{定义}
+\newtheorem{theorem}{定理}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
@@ -88,8 +99,8 @@
 \input{chapters/preliminaries}
 \input{chapters/system_model}
 \input{chapters/scheme}
-\input{chapters/theory_analyse.tex}
-\input{chapters/experiments.tex}
+\input{chapters/theory_analyse}
+\input{chapters/experiments}
 \input{chapters/conclusion}
 
 

@@ -48,7 +48,7 @@ $Object_i=\langle T_i,V_i,W_i\rangle$，
 综合图~\ref{fig:ads_construction}可以看出，VSCC在构建时间和存储开销上落后于vChain+，主要是因为VSCC同时维护关键字和前缀两套倒排树，其内部节点存储了活跃集合的累加器，导致每次插入或删除都需要沿路径更新所有祖先节点的累加器，这将涉及到多处群指数运算，且序列化时这些集合会显著增加存储体积；而vchain仅将累加器保存在叶子节点，内部节点只存储哈希，更新时仅需重算单条路径的哈希，因此构建更快、存储更紧凑。
 
 总而言之，在索引构建阶段，vChain+在时间和空间两个维度上均表现出更低的基础开销，而VSCC则以更高的构建代价换取了更强的查询表达能力与更紧凑的后续验证对象。
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig1_ads_construction.png}
 \caption{不同时间下ADS构建开销对比}
@@ -64,7 +64,7 @@ $Object_i=\langle T_i,V_i,W_i\rangle$，
 如图~\ref{fig:query_breakdown}(c)所示，在验证时间方面，在验证性能上，不同方案同样表现出显著差异：single / and / or 查询中 VSCC 更优，因为 VSCC 的证明结构紧凑，其内部节点预存了活跃集合的累加器，使得布尔运算只需常数个群元素即可完成证明验证，即常数次配对运算，而 vChain+ 需对每个原子查询验证整条 Merkle 路径，且布尔运算需逐一验证多个中间集合的累加器证明，导致验证开销更大；
 一维 range 查询中 vChain+ 更优，其 B+ 树范围证明只需验证覆盖叶子节点的单条路径，而 VSCC 需对区间拆分出的每个前缀分别验证 Merkle 路径，再验证并集累加器证明，步骤更多；二维 range\_2d 查询中 VSRQ 最优，其 VO 条目少，不相交节点仅需常数次配对验证，相交节点只需检查哈希一致性，而 VSCC 和 vChain+ 需分别验证两个一维范围再取交集，验证步骤显著更多。
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=1.0\textwidth]{figures/fig2_query_time_breakdown.png}
 \caption{不同查询类型下查询处理开销对比}
@@ -75,7 +75,7 @@ $Object_i=\langle T_i,V_i,W_i\rangle$，
 如图~\ref{fig:vo_size}所示，随着查询类型从single逐步扩展到and、or、range以及range\_2d，三种方案的VO大小总体上呈增长趋势。这说明随着查询语义复杂度提升，系统需要返回更多中间证明信息与认证路径，从而导致验证对象规模增加。
 
 此外，在 single、and、or 和 range 查询中，VSCC 的 VO 始终小于 vChain+，原因在于 VSCC 采用完全平衡的 f 叉树，实验中高度仅为2，Merkle 路径短；而 vChain+ 的 Trie 树高度等于关键字字符串长度，路径哈希多，且布尔证明需返回多个完整路径，导致 VO 更大。对于二维范围查询，VSRQ 的 VO 最大，因其需返回多个空间前缀的不相交证明及四叉树路径节点；vChain+ 次之，VSCC 最小。这表明 VSRQ 以更大的证明体积换取了查询与验证效率，而 VSCC 在证明紧凑性上综合最优。
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.65\textwidth]{figures/fig3_vo_size.png}
 \caption{不同查询类型下验证对象VO大小对比}

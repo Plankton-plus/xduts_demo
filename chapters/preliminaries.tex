@@ -31,56 +31,25 @@ $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以�
 在本实验中，采用 BN254 椭圆曲线，在保证约 128 位安全强度的同时，提供高效的配对运算性能。
 \subsection{累加器算法}
 
-本文实现的是一种求和型多项式双线性累加器，核心思想是将集合元素编码为多项式指数项求和。对集合 $X={x_1,x_2,\dots,x_n}$，定义
-\begin{equation}
-A_X(S)=\sum_{x\in X}S^x
-\end{equation}
-同时使用交叉多项式
-\begin{equation}
-B_X(R,S)=\sum_{x\in X}R^x S^{q-x}
-\end{equation}
-用于配对验证。
+本文实现的是一种求和型多项式双线性累加器，支持多种可验证集合操作，包括交（$\cap$),并($\cap$),差（$\setminus$)。算法包括5个步骤：
+$\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk)$：
+输入安全参数$\lambda$和累加器全集大小q,输出公钥$pk$。
 
-$\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk,sk)$：
-随机选取 $s,r,\beta,\gamma,\delta\in\mathbb{Z}_p^*$ 作为私钥。公钥包含 $\mathbb{G}_1,\mathbb{G}_2$ 的生成元 $g,h$，以及一系列预计算的典型元素，例如
-$g^{s^i}, g^{r^i}, h^{r^i s^{q-i}}, h^{s^i r^{q-i}}, g^{r^i s^j}, g^{\delta r^i s^j}$，并包含 $h^{s^q},h^{r^q}$ 等。
-关键在于，公钥中不包含 $g^{s^q}, g^{r^q}$，且不包含任何含 $s^q$ 或 $r^q$ 的交叉项，如 $g^{r^i s^q}$、$g^{r^q s^j}$。
-
-$\mathbf{Setup}(X,pk)\rightarrow acc(X)$：
-累加器值由多组群元素组成，其中主要包括
-\begin{equation}
-acc_s(X)=g^{A_X(s)}=\prod_{x\in X}g^{s^x},\quad acc_r(X)=g^{A_X(r)}=\prod_{x\in X}g^{r^x}
-\end{equation}
-实现中还同时计算 $acc_{sr}(X)=h^{B_X(s,r)}$ 与 $acc_{rs}(X)=h^{B_X(r,s)}$，用于后续配对验证。
+$\mathbf{SetUp}(X,pk)\rightarrow acc(X)$：
+输入集合X和公钥pk，输出基于X的累计值$acc(X)$。
 
 $\mathbf{Update}(acc(X),\Delta,pk)\rightarrow acc(X\pm\Delta)$：
-由于指数是求和形式，群元素满足同态性。插入（$\Delta\cap X=\varnothing$）时：
-\begin{equation}
-acc_s(X\cup\Delta)=acc_s(X)\cdot g^{A_\Delta(s)}
-\end{equation}
-删除（$\Delta\subseteq X$）时：
-\begin{equation}
-acc_s(X\setminus\Delta)=acc_s(X)\cdot\left(g^{A_\Delta(s)}\right)^{-1}
-\end{equation}
-其它分量可同理更新。
+输入一个集合$X$的累加器$acc(X)$,和一个增量更新的集合$\Delta$的累加器$acc(\Delta)$，其中$\Delta$可以是插入或删除集合的元素，以及公钥$pk$。最后输出更新后的累加器$acc(X+\Delta)$,该累加器是基于新的集合$X+\Delta$计算的。
 
 $\mathbf{Prove}(X_1,X_2,opt,pk)\rightarrow(R,\pi_{opt})$：
-以交集为例，令 $R=X_1\cap X_2$。构造
-\begin{equation}
-A_{X_1}(S)=\sum_{i\in X_1}S^i,\qquad B_{X_2}(R,S)=\sum_{j\in X_2}R^j S^{q-j}
-\end{equation}
-二者相乘会产生 $S^q$ 项，且仅当 $i=j$ 时出现。将交集对应的项剥离后得到剩余多项式 $Q(R,S)$。证明由 $A_R(r)$、$A_R(s)$ 以及 $Q(r,s)$ 在群中的编码组成，并附带与公钥一致性的必要元素，例如与 $\beta,\delta$ 相关的一致性检查。
+输入集合$X_{1}$和$X_{2}$.以及一个操作集合$opt,opt\in(\cap,\cup,\setminus)$和公钥$pk$，然后它返回结果$R = opt(X_{1},X_{2})$，和一个证明$\pi_{opt}$。
 
 $\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
-验证者利用配对关系检查交集多项式关系。关键等式为
-\begin{equation}
-e(acc_s(X_1),acc_{rs}(X_2))=e(acc_r(R),h^{s^q})\cdot e(Q_{r,s},h)
-\end{equation}
-若成立且证明内部与公钥一致性检查通过，则接受。
+如果$R = opt(X_{1},X_{2})$,就返回1。
 
 \subsection{安全性假设}
 
-本方案安全性基于 $q$-DHE 类假设。即使公开了大量幂次，例如 ${g^{s^i}}_{i\neq q}$，仍然无法在多项式时间内计算出缺失的关键项 $g^{s^q}$。同理对 $r$ 也成立。形式化地，对任意概率多项式时间敌手 $\mathcal{A}$，
+本方案安全性基于 $q$-DHE 类假设。即使公开了大量幂次，仍然无法在多项式时间内计算出缺失的关键项 $g^{s^q}$。形式化地，对任意概率多项式时间敌手 $\mathcal{A}$，
 \begin{equation}
 \Pr\left[s\leftarrow\mathbb{Z}p^*;\ \sigma={g^{s^i}}{i=1,i\neq q}^{2q-1};\ y\leftarrow\mathcal{A}(\sigma):y=g^{s^q}\right]\approx 0
 \end{equation}
