@@ -2,10 +2,9 @@
 本章将系统性介绍本文提出的可验证区块链查询方案的系统、数据与查询建模、并通过形式化定义与安全分析，为后续方案实现奠定基础。
 
 \section{系统模型}
-本文提出了一种新的VSCC框架，研究了在密态区块链数据库上的可验证查询处理。如图~\ref{fig:system-model}展示了本文的系统模型。
-DO 负责系统初始化、数据加密、索引构建与更新，并将密文索引上传至区块链，而真实数据以加密形式存储在链下数据库中。DU 作为轻量级节点，在本地利用授权密钥材料生成查询陷门，
-并向 SP 发起查询请求。SP 基于链上索引执行检索，生成结果集及验证对象后返回给 DU，DU 在本地完成验证与解密。
+本文面向密态区块链数据库中的可验证查询处理问题，构建了一种新的 VSCC 框架，其系统模型如图~\ref{fig:system-model} 所示。系统中包含数据拥有者（DO）、服务提供者（SP）与数据用户（DU）三类参与方。
 
+其中，DO 负责系统初始化、数据加密以及认证索引的构建与更新，并将索引根摘要写入链上区块头；真实数据则以密文形式存储于链下数据库。SP 作为查询服务节点，维护链上认证索引与链下密文数据，在接收查询请求后执行索引检索，生成查询结果及相应验证对象并返回给 DU。DU 作为轻量级用户，仅保存必要的授权密钥材料与公共验证信息，在本地生成查询陷门，并对 SP 返回的结果进行正确性与完备性验证。只有当验证通过时，DU 才接受相应查询结果。
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.65\textwidth]{figures/system_model.png}
@@ -17,40 +16,35 @@ DO 负责系统初始化、数据加密、索引构建与更新，并将密文�
 
 我们将系统中的数据对象建模为一系列序列化对象 $o_1, o_2, \dots, o_n$，每个数据对象 $o_i$ 可以表示为三元组：
 \begin{equation}
-    o_i = \langle t_i, W_i, v_i \rangle
+    o_i = \langle t_i, K_i, v_i \rangle
 \end{equation}
-其中，$t_i$ 表示对象的时间属性，在本文场景下可等同理解为对象写入时对应的区块高度；$W_i$ 表示对象的关键字集合；$v_i$ 表示对象的数值属性向量，为了便于说明，下文主要以一维数值属性为例。例如，考虑一条供应链金融中的资产凭证记录：
-\begin{equation}
-    o_i = \langle \text{2024-03-22 10:00:00}, \{\text{Alice}, \text{Bob}\}, 5000 \rangle
-\end{equation}
-该对象包括一个交易时间戳 $t_i = \text{2024-03-22 10:00:00}$，关键字集合 $W_i$ 则包含了该资产的发行方“Alice”和接收方“Bob”，而数值属性 $v_i$ 记录了该笔资产的金额 $5000$ 元。
+其中，$t_i$ 表示对象的时间属性，在本文场景下可等同理解为对象写入时对应的区块高度；$K_i$ 表示对象的关键字集合；$v_i$ 表示对象的数值属性向量，为了便于说明，下文主要以一维数值属性为例。相应地，记 $\mathcal{K}(o_i)=\mathcal{K}_i$，$\mathsf{val}(o_i)=v_i$。例如，考虑一条供应链金融中的资产凭证记录：
+$o_i = \langle \text{2024-03-22 10:00:00}, \{\text{Alice}, \text{Bob}\}, 5000 \rangle$。
+该对象包括一个交易时间戳 $t_i = \text{2024-03-22 10:00:00}$，关键字集合 $K_i$ 则包含了该资产的发行方“Alice”和接收方“Bob”，而数值属性 $v_i$ 记录了该笔资产的金额 $5000$ 元。
+
 
 基于上述建模，用户发起的复杂检索请求可以表示为一个三元组查询：
 \begin{equation}
     Q = \langle [t_s, t_e], \Phi_W, \Phi_V \rangle
 \end{equation}
-其中，$[t_s, t_e]$ 是查询时间区间，$\Phi_W$ 为定义在关键字上的布尔表达式（仅支持合取与析取），$\Phi_V$ 为定义在数值属性上的范围查询。当查询不包含某类条件时，可将对应谓词设为空。例如，一个典型的审计查询可以表示为：
-\begin{equation}
-    Q = \langle [2024\text{-}01, 2024\text{-}03], (\text{Buyer} = \text{Alice} \wedge \text{Status} = \text{Approved}), [1000, 5000] \rangle
-\end{equation}
+其中，$[t_s, t_e]$ 是查询时间区间，$\Phi_W$ 为定义在关键字上的布尔表达式（仅支持合取与析取），$\Phi_V$ 为定义在数值属性上的范围查询。当查询不包含某类条件时，可将对应谓词设为空。例如，一个审计查询可以表示为：
+$Q = \langle [2024\text{-}01, 2024\text{-}03], (\text{Buyer} = \text{Alice} \wedge \text{Status} = \text{Approved}), [1000, 5000] \rangle$
 该查询将搜索所有时间戳在 2024 年第一季度内、金额位于 $[1000, 5000]$ 范围内，且关键字同时满足买方为 Alice 和状态为已审核的交易记录。
 
 
 \section{系统形式化定义}
-本文提出的可验证查询方案包括六个关键阶段：系统初始化、索引构建、陷门生成、查询执行、结果验证和结果解密。相应地，方案由以下六个多项式时间算法组成：
+本文方案主要包括系统初始化、索引构建、陷门生成、查询执行与结果验证五个阶段，对应如下五个多项式时间算法。
 
 \begin{enumerate}[label=(\arabic*)]
-    \item $\mathbf{Setup}(1^\lambda,q)\rightarrow(msk,pp)$：由 DO 执行。输入安全参数 $\lambda$ 和累加器参数 $q$，输出主密钥 $msk=(mk,sk)$，其中 $mk$ 为令牌生成与数据加密所需的对称密钥，$sk$ 为累加器私钥；输出公开参数 $pp=(pk,H,F,q)$，其中 $pk$ 为累加器公钥，$H$ 为哈希函数，$F$ 为伪随机函数。
+    \item $\mathbf{Setup}(1^\lambda)\rightarrow \{\mathbb{TR}(\cdot),H(\cdot),F(\cdot),\mathcal{M}_W,\mathcal{M}_P,\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R\}$：由 DO 执行。输入安全参数 $\lambda$，初始化前缀转换函数 $\mathbb{TR}(\cdot)$、哈希函数 $H(\cdot)$ 与伪随机函数 $F(\cdot)$，建立密文词表 $\mathcal{M}_W$ 与密文前缀表 $\mathcal{M}_P$，并完成对象注册索引 $\mathcal{T}_O$、关键字认证索引 $\mathcal{T}_A$ 与范围认证索引 $\mathcal{T}_R$ 的系统参数配置。
 
-    \item $\mathbf{GenIndex}(D,msk,\omega,f)\rightarrow(\mathcal{M}_W,\mathcal{M}_P,I)$：由 DO 执行。输入原始数据集 $D=\{o_i=\langle t_i,W_i,v_i\rangle\}$、主密钥 $msk$、滑动窗口大小 $\omega$ 和树结构扇出 $f$，首先生成关键字词表 $\mathcal{M}_W$ 与前缀词表 $\mathcal{M}_P$，随后对数据进行密文映射并构建密文索引 $I$。对于每个区块 $B_h$，系统在链上维护对象注册索引、关键字认证索引和范围认证索引的根摘要 $\langle root_h^{obj}, root_h^{att}, root_h^{rng}\rangle$，作为对应窗口状态的认证承诺。
+    \item $\mathbf{GenIndex}(\{o_i\},\mathcal{M}_W,\mathcal{M}_P,\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R)\rightarrow \{root_O^i,root_A^i,root_R^i\}$：由 DO 执行。输入数据对象集合 $\{o_i=\langle t_i,\mathcal{K}_i,v_i\rangle\}$、密文词表 $\mathcal{M}_W$、密文前缀表 $\mathcal{M}_P$ 以及三类索引结构。算法将对象按窗口状态插入对应索引叶节点，并自底向上更新对象注册索引、关键字认证索引与范围认证索引的根摘要，得到时刻 $i$ 对应的 $root_O^i$、$root_A^i$ 与 $root_R^i$，并将其作为认证承诺写入区块头。
 
-    \item $\mathbf{Trapdoor}(Q,mk,\mathcal{M}_W,\mathcal{M}_P)\rightarrow T_Q$：由 DU 执行。输入查询请求 $Q$、令牌生成密钥 $mk$、关键字词表 $\mathcal{M}_W$ 和前缀词表 $\mathcal{M}_P$，生成对应的查询陷门 $T_Q$。
+    \item $\mathbf{Trapdoor}(Q,\mathcal{M}_W,\mathcal{M}_P,F(\cdot))\rightarrow \mathcal{T}_Q$：由 DU 执行。输入原始查询 $Q$、密文词表 $\mathcal{M}_W$ 与密文前缀表 $\mathcal{M}_P$，利用伪随机函数 $F(\cdot)$ 生成关键字标签与前缀标签，并将查询中的关键字条件与范围条件分别转换为编号化查询条件,最终得到陷门$T_Q$。
 
-    \item $\mathbf{Query}(I,T_Q,pp)\rightarrow(R_Q,VO_Q)$：由 SP 执行。在密文索引 $I$ 上检索满足陷门 $T_Q$ 的结果集 $R_Q$，并生成对应的验证对象 $VO_Q=\{\pi_{obj},\pi_{att},\pi_{rng},\Pi_{op}\}$。
+    \item $\mathbf{Query}(\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R,\mathcal{T}_Q)\rightarrow (R,VO)$：由 SP 执行。输入对象注册索引 $\mathcal{T}_O$、关键字认证索引 $\mathcal{T}_A$、范围认证索引 $\mathcal{T}_R$ 以及查询条件 $\Phi_W,\Phi_V$。算法首先在 $\mathcal{T}_A$ 与 $\mathcal{T}_R$ 中检索相关叶节点结果，生成叶节点结果集合及其中间集合运算结果；随后结合 $\mathcal{T}_O$ 得到对象结果 $R$。我们将其中所有步骤的证明构成验证对象$VO$。最终返回对象结果集合$R$和验证对象$VO$。
 
-    \item $\mathbf{Verify}(R_Q,VO_Q,pp)\rightarrow\{0,1\}$：由 DU 执行。利用公开参数 $pp$ 和验证对象 $VO_Q$ 对结果集 $R_Q$ 的正确性与完备性进行验证。若验证通过则输出 $1$，否则输出 $0$。
-
-    \item $\mathbf{Decrypt}(R_Q,mk)\rightarrow D_Q$：由 DU 执行。对通过验证的结果集 $R_Q$ 进行解密，恢复对应的明文结果集 $D_Q$。
+    \item $\mathbf{Verify}(R,VO)\rightarrow \{0,1\}$：由 DU 执行。输入查询结果 $R$、验证对象 $VO$ 。算法分别验证叶节点结果来源、中间集合运算过程、最终对象标识符结果以及对象结果与三类认证根摘要的一致性；若全部验证通过则输出 $1$，否则输出 $0$。
 \end{enumerate}
 
 \input{tables/notations.tex}
@@ -119,5 +113,5 @@ SP 负责托管密文索引并执行检索计算。由于程序故障、恶意�
 
     \item \textbf{完备性}：对于任意查询请求，所有满足查询条件的对象都应被完整返回。若服务端故意遗漏部分合法结果，或通过伪造空结果、折叠子树等方式隐藏匹配对象，则用户应能够通过认证路径和集合证明发现该行为。
 \end{enumerate}
-\subsection{本章小结}
+\section{本章小结}
 本章围绕可验证区块链查询方案，系统阐述了系统模型、数据与查询建模、形式化定义和安全目标，为后续方案实现提供了理论基础和设计依据。

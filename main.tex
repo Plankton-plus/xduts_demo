@@ -2,6 +2,7 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{float}
+\usepackage[section]{placeins}
 % 移除花体字母：把 \mathcal{A} 这种写法渲染成普通数学字母 A
 % 用 AtBeginDocument 确保在 xduugthesis/unicode-math 完成设置后再覆盖
 \AtBeginDocument{\let\mathcal\mathnormal}
@@ -48,14 +49,73 @@
 \let\RETURN\Return
 \let\COMMENT\Comment
 
-% 定义 definition 环境（带编号）
+% 定义/定理/证明：保持与正文一致的宋体字形（避免 \itshape 映射为仿宋导致不统一）
+\newtheoremstyle{xdu-songti}%
+  {0.5\baselineskip}% Space above
+  {0.5\baselineskip}% Space below
+  {\normalfont}% Body font
+  {\parindent}% Indent amount
+  {\bfseries}% Head font
+  {.}% Punctuation after head
+  {1em}% Space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}% Head spec
+\theoremstyle{xdu-songti}
 \newtheorem{definition}{定义}
 \newtheorem{theorem}{定理}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}%
+  \normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1\@addpunct{.}]%
+  \ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{graphicx}
+\makeatletter
+\let\origincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+  \IfFileExists{#2}{%
+    \origincludegraphics[#1]{#2}%
+  }{%
+    \typeout{*** Missing graphic file: #2}%
+    \begingroup
+      \setlength{\fboxsep}{1pt}%
+      \fbox{%
+        \parbox[c][0.6\linewidth][c]{\linewidth}{%
+          \centering
+          \small Missing graphic\\{\ttfamily\detokenize{#2}}%
+        }%
+      }%
+    \endgroup
+  }%
+}
+\makeatother
 \let\safeincludegraphics\includegraphics
+
+% Keep floats from drifting across (sub)sections too aggressively.
+\makeatletter
+\AtBeginDocument{%
+  \let\origsubsection\subsection
+  \renewcommand{\subsection}{\FloatBarrier\origsubsection}%
+  \let\origsubsubsection\subsubsection
+  \renewcommand{\subsubsection}{\FloatBarrier\origsubsubsection}%
+}
+\makeatother
+
+% Allow LaTeX to place more floats per page to reduce "float piling".
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
 
 \usepackage{tabularx}
 \xdusetup{

@@ -1,43 +1,69 @@
 \begin{table}[htbp]
 \centering
 \caption{方案主要符号及其含义}
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+\label{tab:notations}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{p{0.30\linewidth} p{0.64\linewidth}}
 \toprule
 符号 & 含义 \\
 \midrule
-$\lambda, q, \omega, f$ 
-& 安全参数、累加器参数、滑动窗口大小和树结构扇出 \\
 
-$o_i=\langle t_i,W_i,v_i\rangle$ 
-& 第 $i$ 个数据对象，$t_i$ 为时间属性，$W_i$ 为关键字集合，$v_i$ 为数值属性 \\
+$o_i=\langle t_i,\mathcal{K}_i,v_i\rangle$
+& 第 $i$ 个数据对象，其中 $t_i$、$\mathcal{K}_i$、$v_i$ 分别表示时间戳、关键字集合与数值属性 \\
+\midrule
 
-$Q=\langle [t_s,t_e],\Phi_W,\Phi_V\rangle$ 
-& 查询请求，$[t_s,t_e]$ 为时间区间，$\Phi_W$ 为关键字布尔谓词，$\Phi_V$ 为数值范围谓词 \\
+$id_{o_i},\,id_{w_j},\,id_{p_k}$
+& 分别表示对象 $o_i$ 的标识符、关键字 $w_j$ 的编号与前缀 $p_k$ 的编号 \\
+\midrule
 
-$mk, sk, pk$ 
-& 对称密钥、累加器私钥、累加器公钥 \\
+$\mathcal{M}_W,\ \mathcal{M}_P$
+& 分别表示密文词表与密文前缀表，用于维护标签到编号的映射关系 \\
+\midrule
 
-$msk, pp$ 
-& 主密钥与系统公开参数，$msk=(mk,sk)$，$pp=(pk,H,F,q)$ \\
+$\mathcal{T}_O,\ \mathcal{T}_A,\ \mathcal{T}_R$
+& 分别表示对象注册索引、关键字认证索引与范围认证索引 \\
+\midrule
 
-$H(\cdot), F(\cdot), \mathbb{TR}(\cdot)$ 
-& 哈希函数、伪随机函数、前缀转换函数 \\
+$\mathbb{TR}(\cdot),\ H(\cdot),\ F(\cdot)$
+& 分别表示前缀转换函数、哈希函数与伪随机函数 \\
+\midrule
 
-$\mathcal{M}_W, \mathcal{M}_P, I$ 
-& 关键字词表、前缀词表、密文索引 \\
+$\tau(w),\ \tau(p)$
+& 分别表示关键字 $w$ 与前缀 $p$ 经伪随机映射后得到的标签 \\
+\midrule
 
-$B_h,\; root_h^{obj}, root_h^{att}, root_h^{rng}$ 
-& 高度为 $h$ 的区块，该区块对应的对象注册索引根摘要、关键字认证索引根摘要和范围认证索引根摘要 \\
+$\Phi_W,\ \Phi_V$
+& 分别表示编号化后的关键字查询条件与范围查询条件 \\
+\midrule
 
-$T_Q,\; R_Q,\; VO_Q,\; D_Q$ 
-& 查询陷门、查询结果集、验证对象、解密后的明文结果集 \\
+$S_n$
+& 叶节点或子树节点 $n$ 关联的对象标识符集合 \\
+\midrule
 
-$id_o,\;id_w,\;id_p$
-& 分别表示数据对象在注册索引中的标识符、关键字在词表中的标识符以及前缀在词表中的标识符。\\
+$acc_n,\ cnt_n$
+& 分别表示集合 $S_n$ 的累加器值与元素个数 \\
+\midrule
 
-$\pi_{obj}, \pi_{att}, \pi_{rng}, \Pi_{op}$ 
-& 对象注册索引证明、关键字认证索引证明、范围认证索引证明、集合运算证明 \\
+$root_O^i,\ root_A^i,\ root_R^i$
+& 分别表示时刻 $i$ 下对象注册索引、关键字认证索引与范围认证索引的根摘要 \\
+\midrule
+
+$R_{id_w},\ R_{id_p}$
+& 分别表示关键字编号 $id_w$ 与前缀编号 $id_p$ 对应叶节点返回的对象标识符结果集合 \\
+\midrule
+
+$R_{\mathrm{inner}},\ R_{\gamma},\ R$
+& 分别表示中间集合运算结果、最终对象标识符结果与最终对象结果 \\
+\midrule
+
+$VO$
+& 服务端返回的验证对象 \\
+\midrule
+
+$\Pi_{\mathrm{leaf}},\ \Pi_{\mathrm{inner}},\ \Pi_{\gamma},\ \Pi_{\mathrm{obj}}$
+& 分别表示叶节点证明、中间结果证明、最终结果证明与对象证明 \\
 
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}

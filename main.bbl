@@ -19,513 +19,2210 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
-    \entry{smith2020biological}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
-           family={Smith},
+    \entry{song2000pratical}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=4933ed25bdc8bf2c0328344f98fc7239}{%
+           family={Song},
            familyi={S\bibinitperiod},
-           given={John},
-           giveni={J\bibinitperiod}}}%
-        {{hash=440408ac5fb70ad6f9eae5ef0ee839fb}{%
-           family={Brown},
-           familyi={B\bibinitperiod},
-           given={Emily},
-           giveni={E\bibinitperiod}}}%
+           given={Dawn\bibnamedelima Xiaoding},
+           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=4b2fa3a8d45766a5aaafe9c01bd7c28e}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=e1cd502d6532a5ad6eeb3334e99964ed}{%
+           family={Perrig},
+           familyi={P\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
       }
-      \name{namea}{2}{}{%
-        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
-           family={Smith},
+      \name{namea}{3}{}{%
+        {{hash=4933ed25bdc8bf2c0328344f98fc7239}{%
+           family={Song},
            familyi={S\bibinitperiod},
-           given={John},
-           giveni={J\bibinitperiod}}}%
-        {{hash=440408ac5fb70ad6f9eae5ef0ee839fb}{%
-           family={Brown},
-           familyi={B\bibinitperiod},
-           given={Emily},
-           giveni={E\bibinitperiod}}}%
+           given={Dawn\bibnamedelima Xiaoding},
+           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=4b2fa3a8d45766a5aaafe9c01bd7c28e}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=e1cd502d6532a5ad6eeb3334e99964ed}{%
+           family={Perrig},
+           familyi={P\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \list{publisher}{1}{%
-        {Historical Engineering Society}%
-      }
-      \strng{namehash}{2d05b2cf738af6ea5fe08887b681d257}
-      \strng{fullhash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{fullhashraw}{39c4f1573265ba378056e4cac1f34625}
-      \strng{bibnamehash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{authorbibnamehash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{authornamehash}{2d05b2cf738af6ea5fe08887b681d257}
-      \strng{authorfullhash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{authorfullhashraw}{39c4f1573265ba378056e4cac1f34625}
-      \strng{nameabibnamehash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{nameanamehash}{2d05b2cf738af6ea5fe08887b681d257}
-      \strng{nameafullhash}{39c4f1573265ba378056e4cac1f34625}
-      \strng{nameafullhashraw}{39c4f1573265ba378056e4cac1f34625}
+      \strng{namehash}{e6581e63ed0502cd4791a1cbdf63876f}
+      \strng{fullhash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{fullhashraw}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{bibnamehash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{authorbibnamehash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{authornamehash}{e6581e63ed0502cd4791a1cbdf63876f}
+      \strng{authorfullhash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{authorfullhashraw}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{nameabibnamehash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{nameanamehash}{e6581e63ed0502cd4791a1cbdf63876f}
+      \strng{nameafullhash}{a79782000ed2a9f47b9592867cd5de28}
+      \strng{nameafullhashraw}{a79782000ed2a9f47b9592867cd5de28}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Historical Engineering}
+      \field{booktitle}{Proceeding 2000 IEEE Symposium on Security and Privacy. S\&P 2000}
       \field{langid}{english}
       \field{languageid}{english}
       \field{lansortorder}{4}
-      \field{number}{2}
-      \field{title}{Biological Mechanisms in Ancient Construction: The Role of Cattle and Horses}
-      \field{usera}{J}
-      \field{userd}{english}
-      \field{userf}{english}
-      \field{volume}{35}
-      \field{year}{2020}
-      \field{dateera}{ce}
-      \true{nocite}
-      \field{pages}{123\bibrangedash 134}
-      \range{pages}{12}
-      \keyw{smith2020biological}
-    \endentry
-    \entry{chen2019mechanics}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-      }
-      \name{namea}{1}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{publisher}{1}{%
-        {Civil Engineering Press}%
-      }
-      \strng{namehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{fullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{fullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{bibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{authorbibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{authornamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{authorfullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{authorfullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{nameabibnamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{nameanamehash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{nameafullhash}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \strng{nameafullhashraw}{685d97480ebafb5a158e7c3dfdcb69a8}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{langid}{english}
-      \field{languageid}{english}
-      \field{lansortorder}{4}
-      \field{title}{Mechanics of Animal Power in Civil Engineering}
-      \field{usera}{M}
-      \field{userd}{english}
-      \field{userf}{english}
-      \field{year}{2019}
-      \field{dateera}{ce}
-      \true{nocite}
-      \keyw{chen2019mechanics}
-    \endentry
-    \entry{song2000practical}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{hash=13f93515c5184d08bed11373075ca839}{%
-           family={Song},
-           familyi={S\bibinitperiod},
-           given={Dawn\bibnamedelima Xiaodong},
-           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
-        {{hash=45a593fbd4e5b2f4d60199ccfdb4fe59}{%
-           family={Wagner},
-           familyi={W\bibinitperiod},
-           given={David},
-           giveni={D\bibinitperiod}}}%
-        {{hash=7008e0fc312a01ec512c7479e63bf472}{%
-           family={Perrig},
-           familyi={P\bibinitperiod},
-           given={Adrian},
-           giveni={A\bibinitperiod}}}%
-      }
-      \name{namea}{3}{}{%
-        {{hash=13f93515c5184d08bed11373075ca839}{%
-           family={Song},
-           familyi={S\bibinitperiod},
-           given={Dawn\bibnamedelima Xiaodong},
-           giveni={D\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
-        {{hash=45a593fbd4e5b2f4d60199ccfdb4fe59}{%
-           family={Wagner},
-           familyi={W\bibinitperiod},
-           given={David},
-           giveni={D\bibinitperiod}}}%
-        {{hash=7008e0fc312a01ec512c7479e63bf472}{%
-           family={Perrig},
-           familyi={P\bibinitperiod},
-           given={Adrian},
-           giveni={A\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{location}{1}{%
-        {Berkeley, CA, USA}%
-      }
-      \list{publisher}{1}{%
-        {IEEE}%
-      }
-      \strng{namehash}{1a3f471093e7b06f579044a814fff0da}
-      \strng{fullhash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{fullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{bibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{authorbibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{authornamehash}{1a3f471093e7b06f579044a814fff0da}
-      \strng{authorfullhash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{authorfullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{nameabibnamehash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{nameanamehash}{1a3f471093e7b06f579044a814fff0da}
-      \strng{nameafullhash}{23ba9ecfd68faf13f1dbb63e79866235}
-      \strng{nameafullhashraw}{23ba9ecfd68faf13f1dbb63e79866235}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 2000 IEEE Symposium on Security and Privacy (S\&P)}
-      \field{langid}{english}
-      \field{languageid}{english}
-      \field{lansortorder}{4}
-      \field{month}{5}
-      \field{note}{Also known as S\&P 2000}
       \field{title}{Practical techniques for searches on encrypted data}
       \field{usera}{C}
       \field{userd}{english}
       \field{userf}{english}
       \field{year}{2000}
       \field{dateera}{ce}
-      \true{nocite}
       \field{pages}{44\bibrangedash 55}
       \range{pages}{12}
-      \keyw{song2000practical}
+      \verb{doi}
+      \verb 10.1109/SECPRI.2000.848445
+      \endverb
+      \keyw{Cryptography;File servers;Data security;Memory;Electronic mail;Data privacy;Authorization;US Government agencies;Contracts;Postal services}
     \endentry
-    \entry{xu2019vchain}{inproceedings}{}{}
+    \entry{Kamara2012SSE}{inproceedings}{}{}
       \name{author}{3}{}{%
-        {{hash=9e3f5382bd82f58980e0e9c0368f63fc}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={C.},
+        {{hash=2c260bb1ac4ba4df50d3b5e30487cfd6}{%
+           family={Kamara},
+           familyi={K\bibinitperiod},
+           given={Seny},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5431c56f2cf763edae635e05168625f2}{%
+           family={Papamanthou},
+           familyi={P\bibinitperiod},
+           given={Charalampos},
            giveni={C\bibinitperiod}}}%
-        {{hash=08835018e7f90fcf262517bf88eb4d72}{%
+        {{hash=465a9a3bb733bdf12b31ae5865298a7d}{%
+           family={Roeder},
+           familyi={R\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=2c260bb1ac4ba4df50d3b5e30487cfd6}{%
+           family={Kamara},
+           familyi={K\bibinitperiod},
+           given={Seny},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5431c56f2cf763edae635e05168625f2}{%
+           family={Papamanthou},
+           familyi={P\bibinitperiod},
+           given={Charalampos},
+           giveni={C\bibinitperiod}}}%
+        {{hash=465a9a3bb733bdf12b31ae5865298a7d}{%
+           family={Roeder},
+           familyi={R\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Raleigh, North Carolina, USA}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{0c457327c0de93e6b33377662e1d084e}
+      \strng{fullhash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{fullhashraw}{70a405eafc4975f10408946dfdbb1334}
+      \strng{bibnamehash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{authorbibnamehash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{authornamehash}{0c457327c0de93e6b33377662e1d084e}
+      \strng{authorfullhash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{authorfullhashraw}{70a405eafc4975f10408946dfdbb1334}
+      \strng{nameabibnamehash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{nameanamehash}{0c457327c0de93e6b33377662e1d084e}
+      \strng{nameafullhash}{70a405eafc4975f10408946dfdbb1334}
+      \strng{nameafullhashraw}{70a405eafc4975f10408946dfdbb1334}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Searchable symmetric encryption (SSE) allows a client to encrypt its data in such a way that this data can still be searched. The most immediate application of SSE is to cloud storage, where it enables a client to securely outsource its data to an untrusted cloud provider without sacrificing the ability to search over it.SSE has been the focus of active research and a multitude of schemes that achieve various levels of security and efficiency have been proposed. Any practical SSE scheme, however, should (at a minimum) satisfy the following properties: sublinear search time, security against adaptive chosen-keyword attacks, compact indexes and the ability to add and delete files efficiently. Unfortunately, none of the previously-known SSE constructions achieve all these properties at the same time. This severely limits the practical value of SSE and decreases its chance of deployment in real-world cloud storage systems.To address this, we propose the first SSE scheme to satisfy all the properties outlined above. Our construction extends the inverted index approach (Curtmola et al., CCS 2006) in several non-trivial ways and introduces new techniques for the design of SSE. In addition, we implement our scheme and conduct a performance evaluation, showing that our approach is highly efficient and ready for deployment.}
+      \field{booktitle}{Proceedings of the 2012 ACM Conference on Computer and Communications Security}
+      \field{isbn}{9781450316514}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{series}{CCS '12}
+      \field{title}{Dynamic searchable symmetric encryption}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2012}
+      \field{dateera}{ce}
+      \field{pages}{965\bibrangedash 976}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1145/2382196.2382298
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/2382196.2382298
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/2382196.2382298
+      \endverb
+      \keyw{searchable symmetric encryption,cloud storage,cloud computing}
+    \endentry
+    \entry{Boneh2004PEKS}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=9ef331cc9e5b527723547dfa1becd8cf}{%
+           family={Boneh},
+           familyi={B\bibinitperiod},
+           given={Dan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f151c90852d88bdab084eb1c15d5a932}{%
+           family={Di\bibnamedelima Crescenzo},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Giovanni},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a9721cf40a3150cd65a1b3d65d86fe94}{%
+           family={Ostrovsky},
+           familyi={O\bibinitperiod},
+           given={Rafail},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3374fd1e7ade5c9ef25b3562d43be3f3}{%
+           family={Persiano},
+           familyi={P\bibinitperiod},
+           given={Giuseppe},
+           giveni={G\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=61f4a4d4aad7fed4999cd33172ca4ff3}{%
+           family={Cachin},
+           familyi={C\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b2398660beda391bc1d653b4c9f361cd}{%
+           family={Camenisch},
+           familyi={C\bibinitperiod},
+           given={Jan\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \name{namea}{4}{}{%
+        {{hash=9ef331cc9e5b527723547dfa1becd8cf}{%
+           family={Boneh},
+           familyi={B\bibinitperiod},
+           given={Dan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f151c90852d88bdab084eb1c15d5a932}{%
+           family={Di\bibnamedelima Crescenzo},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Giovanni},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a9721cf40a3150cd65a1b3d65d86fe94}{%
+           family={Ostrovsky},
+           familyi={O\bibinitperiod},
+           given={Rafail},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3374fd1e7ade5c9ef25b3562d43be3f3}{%
+           family={Persiano},
+           familyi={P\bibinitperiod},
+           given={Giuseppe},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer Berlin Heidelberg}%
+      }
+      \strng{namehash}{5d708e02c7d166f1c824584d996b05e1}
+      \strng{fullhash}{1a3994cb246093f58c66f1b2856ac821}
+      \strng{fullhashraw}{1a3994cb246093f58c66f1b2856ac821}
+      \strng{bibnamehash}{ccb01a49a0fd6223e0d2d41298a14cae}
+      \strng{authorbibnamehash}{ccb01a49a0fd6223e0d2d41298a14cae}
+      \strng{authornamehash}{5d708e02c7d166f1c824584d996b05e1}
+      \strng{authorfullhash}{1a3994cb246093f58c66f1b2856ac821}
+      \strng{authorfullhashraw}{1a3994cb246093f58c66f1b2856ac821}
+      \strng{editorbibnamehash}{4c1ff8fe026757202bc1de5b30c625fb}
+      \strng{editornamehash}{4d0a73216c2f15490193ed73d09f63be}
+      \strng{editorfullhash}{4c1ff8fe026757202bc1de5b30c625fb}
+      \strng{editorfullhashraw}{4c1ff8fe026757202bc1de5b30c625fb}
+      \strng{nameabibnamehash}{ccb01a49a0fd6223e0d2d41298a14cae}
+      \strng{nameanamehash}{5d708e02c7d166f1c824584d996b05e1}
+      \strng{nameafullhash}{1a3994cb246093f58c66f1b2856ac821}
+      \strng{nameafullhashraw}{1a3994cb246093f58c66f1b2856ac821}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We study the problem of searching on data that is encrypted using a public key system. Consider user Bob who sends email to user Alice encrypted under Alice's public key. An email gateway wants to test whether the email contains the keyword ``urgent'' so that it could route the email accordingly. Alice, on the other hand does not wish to give the gateway the ability to decrypt all her messages. We define and construct a mechanism that enables Alice to provide a key to the gateway that enables the gateway to test whether the word ``urgent'' is a keyword in the email without learning anything else about the email. We refer to this mechanism as Public Key Encryption with keyword Search. As another example, consider a mail server that stores various messages publicly encrypted for Alice by others. Using our mechanism Alice can send the mail server a key that will enable the server to identify all messages containing some specific keyword, but learn nothing else. We define the concept of public key encryption with keyword search and give several constructions.}
+      \field{booktitle}{Advances in Cryptology - EUROCRYPT 2004}
+      \field{isbn}{978-3-540-24676-3}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Public Key Encryption with Keyword Search}
+      \field{usera}{C}
+      \field{userc}{english}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \field{pages}{506\bibrangedash 522}
+      \range{pages}{17}
+      \keyw{Boneh2004PEKS}
+    \endentry
+    \entry{Tahir2019SSE1}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=739b25ceb892cd0021d99bc6be6e8f0c}{%
+           family={Tahir},
+           familyi={T\bibinitperiod},
+           given={Shahzaib},
+           giveni={S\bibinitperiod}}}%
+        {{hash=78b8606e24499f04cd0f22372ed9f96f}{%
+           family={Ruj},
+           familyi={R\bibinitperiod},
+           given={Sushmita},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1e9c678ded35f79376f90eba8e943bd9}{%
+           family={Rahulamathavan},
+           familyi={R\bibinitperiod},
+           given={Yogachandran},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=67519f40a85b2485613c5192cdc89a52}{%
+           family={Rajarajan},
+           familyi={R\bibinitperiod},
+           given={Muttukrishnan},
+           giveni={M\bibinitperiod}}}%
+        {{hash=47e8c81b59f7bb7ab0f18b273a3fdd52}{%
+           family={Glackin},
+           familyi={G\bibinitperiod},
+           given={Cornelius},
+           giveni={C\bibinitperiod}}}%
+      }
+      \name{namea}{5}{}{%
+        {{hash=739b25ceb892cd0021d99bc6be6e8f0c}{%
+           family={Tahir},
+           familyi={T\bibinitperiod},
+           given={Shahzaib},
+           giveni={S\bibinitperiod}}}%
+        {{hash=78b8606e24499f04cd0f22372ed9f96f}{%
+           family={Ruj},
+           familyi={R\bibinitperiod},
+           given={Sushmita},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1e9c678ded35f79376f90eba8e943bd9}{%
+           family={Rahulamathavan},
+           familyi={R\bibinitperiod},
+           given={Yogachandran},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=67519f40a85b2485613c5192cdc89a52}{%
+           family={Rajarajan},
+           familyi={R\bibinitperiod},
+           given={Muttukrishnan},
+           giveni={M\bibinitperiod}}}%
+        {{hash=47e8c81b59f7bb7ab0f18b273a3fdd52}{%
+           family={Glackin},
+           familyi={G\bibinitperiod},
+           given={Cornelius},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{4687ebe190c2f29b820abd110e22a899}
+      \strng{fullhash}{fd628822e2f4a34c658ddc36eb6624f4}
+      \strng{fullhashraw}{fd628822e2f4a34c658ddc36eb6624f4}
+      \strng{bibnamehash}{a6eb61152417feb7fbad98482c9c3a87}
+      \strng{authorbibnamehash}{a6eb61152417feb7fbad98482c9c3a87}
+      \strng{authornamehash}{4687ebe190c2f29b820abd110e22a899}
+      \strng{authorfullhash}{fd628822e2f4a34c658ddc36eb6624f4}
+      \strng{authorfullhashraw}{fd628822e2f4a34c658ddc36eb6624f4}
+      \strng{nameabibnamehash}{a6eb61152417feb7fbad98482c9c3a87}
+      \strng{nameanamehash}{4687ebe190c2f29b820abd110e22a899}
+      \strng{nameafullhash}{fd628822e2f4a34c658ddc36eb6624f4}
+      \strng{nameafullhashraw}{fd628822e2f4a34c658ddc36eb6624f4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Emerging Topics in Computing}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{4}
+      \field{title}{A New Secure and Lightweight Searchable Encryption Scheme over Encrypted Cloud Data}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{7}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \field{pages}{530\bibrangedash 544}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1109/TETC.2017.2737789
+      \endverb
+      \keyw{Encryption;Servers;Cloud computing;Search methods;Euclidean distance;Indexes;Searchable encryption;modular inverse;extended euclidean algorithm;indistinguishability;privacy preservation;inverted index;database as a service (DaaS)}
+    \endentry
+    \entry{Li2020SSE2}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=430aed1806f8a3570c0eeeb6ae463e98}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Hongwei},
+           giveni={H\bibinitperiod}}}%
+        {{hash=446e84a6f09f26fc6cf5730853e551ba}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Yi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=62e731ad11d74fc88f80d30d5599266f}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Yuanshun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b59eb1f5bb7d3da06d3abaa844fa6d1a}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Shui},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e9896675bab35e3fde1643a6b617a8eb}{%
+           family={Xiang},
+           familyi={X\bibinitperiod},
+           given={Yong},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \name{namea}{5}{}{%
+        {{hash=430aed1806f8a3570c0eeeb6ae463e98}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Hongwei},
+           giveni={H\bibinitperiod}}}%
+        {{hash=446e84a6f09f26fc6cf5730853e551ba}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Yi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=62e731ad11d74fc88f80d30d5599266f}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Yuanshun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b59eb1f5bb7d3da06d3abaa844fa6d1a}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Shui},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e9896675bab35e3fde1643a6b617a8eb}{%
+           family={Xiang},
+           familyi={X\bibinitperiod},
+           given={Yong},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{0d18d23460773de865a811a7755a3a2f}
+      \strng{fullhash}{6dfd363094d89fa3fbe2d59f1234f981}
+      \strng{fullhashraw}{6dfd363094d89fa3fbe2d59f1234f981}
+      \strng{bibnamehash}{2bdfbe5b4e8503a5ed14594e4d10526f}
+      \strng{authorbibnamehash}{2bdfbe5b4e8503a5ed14594e4d10526f}
+      \strng{authornamehash}{0d18d23460773de865a811a7755a3a2f}
+      \strng{authorfullhash}{6dfd363094d89fa3fbe2d59f1234f981}
+      \strng{authorfullhashraw}{6dfd363094d89fa3fbe2d59f1234f981}
+      \strng{nameabibnamehash}{2bdfbe5b4e8503a5ed14594e4d10526f}
+      \strng{nameanamehash}{0d18d23460773de865a811a7755a3a2f}
+      \strng{nameafullhash}{6dfd363094d89fa3fbe2d59f1234f981}
+      \strng{nameafullhashraw}{6dfd363094d89fa3fbe2d59f1234f981}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Cloud Computing}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{2}
+      \field{title}{Achieving Secure and Efficient Dynamic Searchable Symmetric Encryption over Medical Cloud Data}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{8}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{484\bibrangedash 494}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/TCC.2017.2769645
+      \endverb
+      \keyw{Medical services;Encryption;Servers;Cloud computing;Privacy;Health care;searchable encryption;dynamic updating;attribute-based encryption}
+    \endentry
+    \entry{Sun2022SSE3}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=9188e98e94653f48b90a60e36575ea88}{%
+           family={Sakzad},
+           familyi={S\bibinitperiod},
+           given={Amin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=96520fd9895afb4912b315a8d2a9528f}{%
+           family={Steinfeld},
+           familyi={S\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c9d252613120492d8d9fb89679043908}{%
+           family={Yuen},
+           familyi={Y\bibinitperiod},
+           given={Tsz\bibnamedelima Hon},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c4f7eb3a78e33fb582c82f6d2dd9e8c2}{%
+           family={Gu},
+           familyi={G\bibinitperiod},
+           given={Dawu},
+           giveni={D\bibinitperiod}}}%
+      }
+      \name{namea}{8}{}{%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=9188e98e94653f48b90a60e36575ea88}{%
+           family={Sakzad},
+           familyi={S\bibinitperiod},
+           given={Amin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=96520fd9895afb4912b315a8d2a9528f}{%
+           family={Steinfeld},
+           familyi={S\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c9d252613120492d8d9fb89679043908}{%
+           family={Yuen},
+           familyi={Y\bibinitperiod},
+           given={Tsz\bibnamedelima Hon},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c4f7eb3a78e33fb582c82f6d2dd9e8c2}{%
+           family={Gu},
+           familyi={G\bibinitperiod},
+           given={Dawu},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{19d6b862f5caa5a7dd6bb0a02d71b5e3}
+      \strng{fullhash}{a3811ccbf0d2a3a667010aaa1475f527}
+      \strng{fullhashraw}{a3811ccbf0d2a3a667010aaa1475f527}
+      \strng{bibnamehash}{65fe3b16b37478571721133fe2a44cb1}
+      \strng{authorbibnamehash}{65fe3b16b37478571721133fe2a44cb1}
+      \strng{authornamehash}{19d6b862f5caa5a7dd6bb0a02d71b5e3}
+      \strng{authorfullhash}{a3811ccbf0d2a3a667010aaa1475f527}
+      \strng{authorfullhashraw}{a3811ccbf0d2a3a667010aaa1475f527}
+      \strng{nameabibnamehash}{65fe3b16b37478571721133fe2a44cb1}
+      \strng{nameanamehash}{19d6b862f5caa5a7dd6bb0a02d71b5e3}
+      \strng{nameafullhash}{a3811ccbf0d2a3a667010aaa1475f527}
+      \strng{nameafullhashraw}{a3811ccbf0d2a3a667010aaa1475f527}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Dependable and Secure Computing}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{1}
+      \field{title}{Non-Interactive Multi-Client Searchable Encryption: Realization and Implementation}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{19}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{pages}{452\bibrangedash 467}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/TDSC.2020.2973633
+      \endverb
+      \keyw{Protocols;Encryption;Databases;Servers;Sun;Data outsourcing;data privacy;searchable encryption;non-interaction;multi-client;constrained PRF}
+    \endentry
+    \entry{Zhang2021SSE4}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=595e661b977a81629d1446e72008799e}{%
            family={Zhang},
            familyi={Z\bibinitperiod},
-           given={C.},
-           giveni={C\bibinitperiod}}}%
-        {{hash=5d099836f6a91712f1b8f9de548a019f}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={J.},
+           given={Mingwu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5ffb5aba0d9858b862639d446d48f8eb}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e2d26f1c8e24c3fa0ad150a3069813b5}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Jiajun},
            giveni={J\bibinitperiod}}}%
       }
       \name{namea}{3}{}{%
-        {{hash=9e3f5382bd82f58980e0e9c0368f63fc}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={C.},
-           giveni={C\bibinitperiod}}}%
-        {{hash=08835018e7f90fcf262517bf88eb4d72}{%
+        {{hash=595e661b977a81629d1446e72008799e}{%
            family={Zhang},
            familyi={Z\bibinitperiod},
+           given={Mingwu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5ffb5aba0d9858b862639d446d48f8eb}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e2d26f1c8e24c3fa0ad150a3069813b5}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Jiajun},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{62ec0c97d01e363924d3e1d56819fed9}
+      \strng{fullhash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{fullhashraw}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{bibnamehash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{authorbibnamehash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{authornamehash}{62ec0c97d01e363924d3e1d56819fed9}
+      \strng{authorfullhash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{authorfullhashraw}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{nameabibnamehash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{nameanamehash}{62ec0c97d01e363924d3e1d56819fed9}
+      \strng{nameafullhash}{9ef48ae406424568299b2de9ef1ae72a}
+      \strng{nameafullhashraw}{9ef48ae406424568299b2de9ef1ae72a}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Systems Journal}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{2}
+      \field{title}{SE-PPFM: A Searchable Encryption Scheme Supporting Privacy-Preserving Fuzzy Multikeyword in Cloud Systems}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{15}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{pages}{2980\bibrangedash 2988}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/JSYST.2020.2997932
+      \endverb
+      \keyw{Encryption;Cloud computing;Indexes;Correlation;Servers;Asymmetric scalar-product-preserving encryp-tion (ASPE);fuzzy search;multikeyword;privacy protection;searchable encryption}
+    \endentry
+    \entry{Mohan2017Blockchain1}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=853a2d0932b38b230275d39b3587338a}{%
+           family={Mohan},
+           familyi={M\bibinitperiod},
            given={C.},
            giveni={C\bibinitperiod}}}%
-        {{hash=5d099836f6a91712f1b8f9de548a019f}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={J.},
+      }
+      \name{namea}{1}{}{%
+        {{hash=853a2d0932b38b230275d39b3587338a}{%
+           family={Mohan},
+           familyi={M\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{publisher}{1}{%
+        {VLDB Endowment}%
+      }
+      \strng{namehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{fullhash}{853a2d0932b38b230275d39b3587338a}
+      \strng{fullhashraw}{853a2d0932b38b230275d39b3587338a}
+      \strng{bibnamehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{authorbibnamehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{authornamehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{authorfullhash}{853a2d0932b38b230275d39b3587338a}
+      \strng{authorfullhashraw}{853a2d0932b38b230275d39b3587338a}
+      \strng{nameabibnamehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{nameanamehash}{853a2d0932b38b230275d39b3587338a}
+      \strng{nameafullhash}{853a2d0932b38b230275d39b3587338a}
+      \strng{nameafullhashraw}{853a2d0932b38b230275d39b3587338a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2150-8097}
+      \field{journaltitle}{Proc. VLDB Endow.}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{month}{8}
+      \field{number}{12}
+      \field{title}{Tutorial: blockchains and databases}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{10}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{pages}{2000\bibrangedash 2001}
+      \range{pages}{2}
+      \verb{doi}
+      \verb 10.14778/3137765.3137830
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.14778/3137765.3137830
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.14778/3137765.3137830
+      \endverb
+      \keyw{Mohan2017Blockchain1}
+    \endentry
+    \entry{vo2018research}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=f547064d1ad7434b3f407b826d76936e}{%
+           family={Vo},
+           familyi={V\bibinitperiod},
+           given={Hoang\bibnamedelima Tam},
+           giveni={H\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=1908a0fd089bd834149f85e9f3064a72}{%
+           family={Kundu},
+           familyi={K\bibinitperiod},
+           given={Ashish},
+           giveni={A\bibinitperiod}}}%
+        {{hash=77a4625d214bf23a7b0fadfecabee399}{%
+           family={Mohania},
+           familyi={M\bibinitperiod},
+           given={Mukesh\bibnamedelima K},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=f547064d1ad7434b3f407b826d76936e}{%
+           family={Vo},
+           familyi={V\bibinitperiod},
+           given={Hoang\bibnamedelima Tam},
+           giveni={H\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=1908a0fd089bd834149f85e9f3064a72}{%
+           family={Kundu},
+           familyi={K\bibinitperiod},
+           given={Ashish},
+           giveni={A\bibinitperiod}}}%
+        {{hash=77a4625d214bf23a7b0fadfecabee399}{%
+           family={Mohania},
+           familyi={M\bibinitperiod},
+           given={Mukesh\bibnamedelima K},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{449d01badbcf5dde0d26abbc4e9553d7}
+      \strng{fullhash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{fullhashraw}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{bibnamehash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{authorbibnamehash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{authornamehash}{449d01badbcf5dde0d26abbc4e9553d7}
+      \strng{authorfullhash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{authorfullhashraw}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{nameabibnamehash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{nameanamehash}{449d01badbcf5dde0d26abbc4e9553d7}
+      \strng{nameafullhash}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \strng{nameafullhashraw}{c0d3ca92d746a1cee93de2b410a7f1d1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{EDBT}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Research Directions in Blockchain Data Management and Analytics.}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{pages}{445\bibrangedash 448}
+      \range{pages}{4}
+      \keyw{vo2018research}
+    \endentry
+    \entry{Zheng2018challenge}{article}{}{}
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Geneva 15, CHE}%
+      }
+      \list{publisher}{1}{%
+        {Inderscience Publishers}%
+      }
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{issn}{1741-1106}
+      \field{journaltitle}{Int. J. Web Grid Serv.}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{month}{1}
+      \field{number}{4}
+      \field{title}{Blockchain challenges and opportunities: a survey}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{volume}{14}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{pages}{352\bibrangedash 375}
+      \range{pages}{24}
+      \keyw{Zheng2018challenge}
+    \endentry
+    \entry{Guo2023Towards}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=7ab947d5412a3e2fb932e67fcdb67505}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=c9191dc69bc22ce41fc456ae9eb63db8}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Chen},
+           giveni={C\bibinitperiod}}}%
+        {{hash=03ebb954658194d4f7fe4cd6f9a1c295}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=2419eb22c35469184209a373ebc3c63e}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Xiaohua},
+           giveni={X\bibinitperiod}}}%
+      }
+      \name{namea}{4}{}{%
+        {{hash=7ab947d5412a3e2fb932e67fcdb67505}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=c9191dc69bc22ce41fc456ae9eb63db8}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Chen},
+           giveni={C\bibinitperiod}}}%
+        {{hash=03ebb954658194d4f7fe4cd6f9a1c295}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=2419eb22c35469184209a373ebc3c63e}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Xiaohua},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{0dd7ca73e94aa755dfb24ebb05f0fc18}
+      \strng{fullhash}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \strng{fullhashraw}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \strng{bibnamehash}{8dea5ac682d80bd3f972eb516cad907d}
+      \strng{authorbibnamehash}{8dea5ac682d80bd3f972eb516cad907d}
+      \strng{authornamehash}{0dd7ca73e94aa755dfb24ebb05f0fc18}
+      \strng{authorfullhash}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \strng{authorfullhashraw}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \strng{nameabibnamehash}{8dea5ac682d80bd3f972eb516cad907d}
+      \strng{nameanamehash}{0dd7ca73e94aa755dfb24ebb05f0fc18}
+      \strng{nameafullhash}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \strng{nameafullhashraw}{f45fdf9c9c50c2c0fa7690bf76a78f07}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Dependable and Secure Computing}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{number}{3}
+      \field{title}{Towards Public Verifiable and Forward-Privacy Encrypted Search by Using Blockchain}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{20}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{pages}{2111\bibrangedash 2126}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/TDSC.2022.3173291
+      \endverb
+      \keyw{Blockchains;Indexes;Servers;Smart contracts;Privacy;Encryption;Prototypes;Blockchain;dynamic searchable symmetric encryption;forward privacy;verifiable searchable encryption}
+    \endentry
+    \entry{Goh2003cryptoeprint}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=88ae09be122ab27463e0e878876e854d}{%
+           family={Goh},
+           familyi={G\bibinitperiod},
+           given={Eu-Jin},
+           giveni={E\bibinithyphendelim J\bibinitperiod}}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=88ae09be122ab27463e0e878876e854d}{%
+           family={Goh},
+           familyi={G\bibinitperiod},
+           given={Eu-Jin},
+           giveni={E\bibinithyphendelim J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{fullhash}{88ae09be122ab27463e0e878876e854d}
+      \strng{fullhashraw}{88ae09be122ab27463e0e878876e854d}
+      \strng{bibnamehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{authorbibnamehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{authornamehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{authorfullhash}{88ae09be122ab27463e0e878876e854d}
+      \strng{authorfullhashraw}{88ae09be122ab27463e0e878876e854d}
+      \strng{nameabibnamehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{nameanamehash}{88ae09be122ab27463e0e878876e854d}
+      \strng{nameafullhash}{88ae09be122ab27463e0e878876e854d}
+      \strng{nameafullhashraw}{88ae09be122ab27463e0e878876e854d}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Cryptology {ePrint} Archive, Paper 2003/216}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Secure Indexes}
+      \field{usera}{EB}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://eprint.iacr.org/2003/216
+      \endverb
+      \verb{url}
+      \verb https://eprint.iacr.org/2003/216
+      \endverb
+      \keyw{Goh2003cryptoeprint}
+    \endentry
+    \entry{Curtmola2006Searchable}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=56f710100aaac251208cd1961981e14d}{%
+           family={Curtmola},
+           familyi={C\bibinitperiod},
+           given={Reza},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a6c476f4d86bcfd8e2acd4ea73596371}{%
+           family={Garay},
+           familyi={G\bibinitperiod},
+           given={Juan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2c260bb1ac4ba4df50d3b5e30487cfd6}{%
+           family={Kamara},
+           familyi={K\bibinitperiod},
+           given={Seny},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a9721cf40a3150cd65a1b3d65d86fe94}{%
+           family={Ostrovsky},
+           familyi={O\bibinitperiod},
+           given={Rafail},
+           giveni={R\bibinitperiod}}}%
+      }
+      \name{namea}{4}{}{%
+        {{hash=56f710100aaac251208cd1961981e14d}{%
+           family={Curtmola},
+           familyi={C\bibinitperiod},
+           given={Reza},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a6c476f4d86bcfd8e2acd4ea73596371}{%
+           family={Garay},
+           familyi={G\bibinitperiod},
+           given={Juan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2c260bb1ac4ba4df50d3b5e30487cfd6}{%
+           family={Kamara},
+           familyi={K\bibinitperiod},
+           given={Seny},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a9721cf40a3150cd65a1b3d65d86fe94}{%
+           family={Ostrovsky},
+           familyi={O\bibinitperiod},
+           given={Rafail},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Alexandria, Virginia, USA}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{97a9e6d9874976957ff3164d6e661161}
+      \strng{fullhash}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \strng{fullhashraw}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \strng{bibnamehash}{28747091e44455b95f2b88494d79f63c}
+      \strng{authorbibnamehash}{28747091e44455b95f2b88494d79f63c}
+      \strng{authornamehash}{97a9e6d9874976957ff3164d6e661161}
+      \strng{authorfullhash}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \strng{authorfullhashraw}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \strng{nameabibnamehash}{28747091e44455b95f2b88494d79f63c}
+      \strng{nameanamehash}{97a9e6d9874976957ff3164d6e661161}
+      \strng{nameafullhash}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \strng{nameafullhashraw}{5ba64c82890de56bbb6ab05e6ae408c3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 13th ACM Conference on Computer and Communications Security}
+      \field{isbn}{1595935185}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{series}{CCS '06}
+      \field{title}{Searchable symmetric encryption: improved definitions and efficient constructions}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{pages}{79\bibrangedash 88}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1145/1180405.1180417
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/1180405.1180417
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/1180405.1180417
+      \endverb
+      \keyw{multi-user,searchable encryption,searchable symmetric encryption,security definitions}
+    \endentry
+    \entry{Golle2004Conjunctive}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=8bed041525df274b57efa85a48ed9783}{%
+           family={Golle},
+           familyi={G\bibinitperiod},
+           given={Philippe},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b2ef1f0d6acc66457d134bc706985856}{%
+           family={Staddon},
+           familyi={S\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=86b19cae38747f83bc6146f03e291e49}{%
+           family={Waters},
+           familyi={W\bibinitperiod},
+           given={Brent},
+           giveni={B\bibinitperiod}}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=16e7baa4ffe4fce265292eb139a29c0b}{%
+           family={Jakobsson},
+           familyi={J\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6671a0099a9d03ad97e5cd32372ef1d0}{%
+           family={Yung},
+           familyi={Y\bibinitperiod},
+           given={Moti},
+           giveni={M\bibinitperiod}}}%
+        {{hash=269ca2371293161be4bc944482b509d7}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Jianying},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=8bed041525df274b57efa85a48ed9783}{%
+           family={Golle},
+           familyi={G\bibinitperiod},
+           given={Philippe},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b2ef1f0d6acc66457d134bc706985856}{%
+           family={Staddon},
+           familyi={S\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=86b19cae38747f83bc6146f03e291e49}{%
+           family={Waters},
+           familyi={W\bibinitperiod},
+           given={Brent},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer Berlin Heidelberg}%
+      }
+      \strng{namehash}{bba7cf827daa9884e99449fbe38e8cb5}
+      \strng{fullhash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{fullhashraw}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{bibnamehash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{authorbibnamehash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{authornamehash}{bba7cf827daa9884e99449fbe38e8cb5}
+      \strng{authorfullhash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{authorfullhashraw}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{editorbibnamehash}{d196caa1fc053fb186c66d64446cad38}
+      \strng{editornamehash}{5565deda38cc027a228b3a64aa14c4bc}
+      \strng{editorfullhash}{d196caa1fc053fb186c66d64446cad38}
+      \strng{editorfullhashraw}{d196caa1fc053fb186c66d64446cad38}
+      \strng{nameabibnamehash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{nameanamehash}{bba7cf827daa9884e99449fbe38e8cb5}
+      \strng{nameafullhash}{6424ea67bb32c42796b0337ad51a0de0}
+      \strng{nameafullhashraw}{6424ea67bb32c42796b0337ad51a0de0}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We study the setting in which a user stores encrypted documents (e.g. e-mails) on an untrusted server. In order to retrieve documents satisfying a certain search criterion, the user gives the server a capability that allows the server to identify exactly those documents. Work in this area has largely focused on search criteria consisting of a single keyword. If the user is actually interested in documents containing each of several keywords (conjunctive keyword search) the user must either give the server capabilities for each of the keywords individually and rely on an intersection calculation (by either the server or the user) to determine the correct set of documents, or alternatively, the user may store additional information on the server to facilitate such searches. Neither solution is desirable; the former enables the server to learn which documents match each individual keyword of the conjunctive search and the latter results in exponential storage if the user allows for searches on every set of keywords.}
+      \field{booktitle}{Applied Cryptography and Network Security}
+      \field{isbn}{978-3-540-24852-1}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Secure Conjunctive Keyword Search over Encrypted Data}
+      \field{usera}{C}
+      \field{userc}{english}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \field{pages}{31\bibrangedash 45}
+      \range{pages}{15}
+      \keyw{Golle2004Conjunctive}
+    \endentry
+    \entry{Cash2013Highly}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=d04dd3866a8ac6e6cee4f4b09d9aab28}{%
+           family={Cash},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=28abbd2c4efcd4c8ee864ae8e7a002e9}{%
+           family={Jarecki},
+           familyi={J\bibinitperiod},
+           given={Stanislaw},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5ab4f25f092905760b7f7dbde95c0fec}{%
+           family={Jutla},
+           familyi={J\bibinitperiod},
+           given={Charanjit},
+           giveni={C\bibinitperiod}}}%
+        {{hash=088445b3855bedf4bcc9d25651eb98b2}{%
+           family={Krawczyk},
+           familyi={K\bibinitperiod},
+           given={Hugo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=575d80465d634e9f0df83d09e4fa15aa}{%
+           family={Rosu},
+           familyi={R\bibinitperiod},
+           given={Marcel-Catalin},
+           giveni={M\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=44fbd4ca80a1669571e386d3877c9600}{%
+           family={Steiner},
+           familyi={S\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{namea}{6}{}{%
+        {{hash=d04dd3866a8ac6e6cee4f4b09d9aab28}{%
+           family={Cash},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=28abbd2c4efcd4c8ee864ae8e7a002e9}{%
+           family={Jarecki},
+           familyi={J\bibinitperiod},
+           given={Stanislaw},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5ab4f25f092905760b7f7dbde95c0fec}{%
+           family={Jutla},
+           familyi={J\bibinitperiod},
+           given={Charanjit},
+           giveni={C\bibinitperiod}}}%
+        {{hash=088445b3855bedf4bcc9d25651eb98b2}{%
+           family={Krawczyk},
+           familyi={K\bibinitperiod},
+           given={Hugo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=575d80465d634e9f0df83d09e4fa15aa}{%
+           family={Rosu},
+           familyi={R\bibinitperiod},
+           given={Marcel-Catalin},
+           giveni={M\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=44fbd4ca80a1669571e386d3877c9600}{%
+           family={Steiner},
+           familyi={S\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{c1b10adafb61014965ac526578960af3}
+      \strng{fullhash}{acdd96ab6c04bf67ce370da4e77e891f}
+      \strng{fullhashraw}{acdd96ab6c04bf67ce370da4e77e891f}
+      \strng{bibnamehash}{bba0b537e9575c5eb34b9b283867beb4}
+      \strng{authorbibnamehash}{bba0b537e9575c5eb34b9b283867beb4}
+      \strng{authornamehash}{c1b10adafb61014965ac526578960af3}
+      \strng{authorfullhash}{acdd96ab6c04bf67ce370da4e77e891f}
+      \strng{authorfullhashraw}{acdd96ab6c04bf67ce370da4e77e891f}
+      \strng{nameabibnamehash}{bba0b537e9575c5eb34b9b283867beb4}
+      \strng{nameanamehash}{c1b10adafb61014965ac526578960af3}
+      \strng{nameafullhash}{acdd96ab6c04bf67ce370da4e77e891f}
+      \strng{nameafullhashraw}{acdd96ab6c04bf67ce370da4e77e891f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-642-40040-7}
+      \field{journaltitle}{Advances in Cryptology-CRYPTO}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{month}{01}
+      \field{title}{Highly-Scalable Searchable Symmetric Encryption with Support for Boolean Queries}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2013}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1007/978-3-642-40041-4_20
+      \endverb
+      \keyw{Cash2013Highly}
+    \endentry
+    \entry{Lai2018leaked}{inproceedings}{}{}
+      \name{author}{9}{}{%
+        {{hash=ce37c66815e2a718103db370a2b07a42}{%
+           family={Lai},
+           familyi={L\bibinitperiod},
+           given={Shangqi},
+           giveni={S\bibinitperiod}}}%
+        {{hash=bcbac4efe8585d7ad2950b72ccbfce96}{%
+           family={Patranabis},
+           familyi={P\bibinitperiod},
+           given={Sikhar},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9188e98e94653f48b90a60e36575ea88}{%
+           family={Sakzad},
+           familyi={S\bibinitperiod},
+           given={Amin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=83f8f0a0cfe9f0baefd44f88ecb617a1}{%
+           family={Mukhopadhyay},
+           familyi={M\bibinitperiod},
+           given={Debdeep},
+           giveni={D\bibinitperiod}}}%
+        {{hash=96520fd9895afb4912b315a8d2a9528f}{%
+           family={Steinfeld},
+           familyi={S\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=39e5b36894a28be4a0e75b3ea4148676}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Dongxi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+      }
+      \name{namea}{9}{}{%
+        {{hash=ce37c66815e2a718103db370a2b07a42}{%
+           family={Lai},
+           familyi={L\bibinitperiod},
+           given={Shangqi},
+           giveni={S\bibinitperiod}}}%
+        {{hash=bcbac4efe8585d7ad2950b72ccbfce96}{%
+           family={Patranabis},
+           familyi={P\bibinitperiod},
+           given={Sikhar},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9188e98e94653f48b90a60e36575ea88}{%
+           family={Sakzad},
+           familyi={S\bibinitperiod},
+           given={Amin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=83f8f0a0cfe9f0baefd44f88ecb617a1}{%
+           family={Mukhopadhyay},
+           familyi={M\bibinitperiod},
+           given={Debdeep},
+           giveni={D\bibinitperiod}}}%
+        {{hash=96520fd9895afb4912b315a8d2a9528f}{%
+           family={Steinfeld},
+           familyi={S\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=39e5b36894a28be4a0e75b3ea4148676}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Dongxi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Toronto, Canada}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{c65c379f421c400d7c2654dba6fdcf01}
+      \strng{fullhash}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \strng{fullhashraw}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \strng{bibnamehash}{b1555be9ef78fffcb53c986bf34fe235}
+      \strng{authorbibnamehash}{b1555be9ef78fffcb53c986bf34fe235}
+      \strng{authornamehash}{c65c379f421c400d7c2654dba6fdcf01}
+      \strng{authorfullhash}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \strng{authorfullhashraw}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \strng{nameabibnamehash}{b1555be9ef78fffcb53c986bf34fe235}
+      \strng{nameanamehash}{c65c379f421c400d7c2654dba6fdcf01}
+      \strng{nameafullhash}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \strng{nameafullhashraw}{d9a65cb315d86c061f6be38a6acc3bd7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security}
+      \field{isbn}{9781450356930}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{series}{CCS '18}
+      \field{title}{Result Pattern Hiding Searchable Encryption for Conjunctive Queries}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{pages}{745\bibrangedash 762}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1145/3243734.3243753
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/3243734.3243753
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/3243734.3243753
+      \endverb
+      \keyw{searchable encryption,leakage profile,hidden vector encryption}
+    \endentry
+    \entry{Azraoui2015towards}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=9b31a376dff7dda87b7494129338e825}{%
+           family={Azraoui},
+           familyi={A\bibinitperiod},
+           given={Monir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6a3c446b1edbe879f3c33aeb9d381217}{%
+           family={Elkhiyaoui},
+           familyi={E\bibinitperiod},
+           given={Kaoutar},
+           giveni={K\bibinitperiod}}}%
+        {{hash=b1b56a907557b2e5e41eb8550c3846ca}{%
+           family={Önen},
+           familyi={Ö\bibinitperiod},
+           given={Melek},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a1c6aecc0efab4aac0a1e4f2571e2a43}{%
+           family={Molva},
+           familyi={M\bibinitperiod},
+           given={Refik},
+           giveni={R\bibinitperiod}}}%
+      }
+      \name{namea}{4}{}{%
+        {{hash=9b31a376dff7dda87b7494129338e825}{%
+           family={Azraoui},
+           familyi={A\bibinitperiod},
+           given={Monir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6a3c446b1edbe879f3c33aeb9d381217}{%
+           family={Elkhiyaoui},
+           familyi={E\bibinitperiod},
+           given={Kaoutar},
+           giveni={K\bibinitperiod}}}%
+        {{hash=b1b56a907557b2e5e41eb8550c3846ca}{%
+           family={Önen},
+           familyi={Ö\bibinitperiod},
+           given={Melek},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a1c6aecc0efab4aac0a1e4f2571e2a43}{%
+           family={Molva},
+           familyi={M\bibinitperiod},
+           given={Refik},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{d2d35c8c1102fc4f2315ed2d7adb81d8}
+      \strng{fullhash}{44349a484e2ab44953dcffabc5617426}
+      \strng{fullhashraw}{44349a484e2ab44953dcffabc5617426}
+      \strng{bibnamehash}{ad5fe9a8b3594987462c8a34c868c56a}
+      \strng{authorbibnamehash}{ad5fe9a8b3594987462c8a34c868c56a}
+      \strng{authornamehash}{d2d35c8c1102fc4f2315ed2d7adb81d8}
+      \strng{authorfullhash}{44349a484e2ab44953dcffabc5617426}
+      \strng{authorfullhashraw}{44349a484e2ab44953dcffabc5617426}
+      \strng{nameabibnamehash}{ad5fe9a8b3594987462c8a34c868c56a}
+      \strng{nameanamehash}{d2d35c8c1102fc4f2315ed2d7adb81d8}
+      \strng{nameafullhash}{44349a484e2ab44953dcffabc5617426}
+      \strng{nameafullhashraw}{44349a484e2ab44953dcffabc5617426}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2015 IEEE Conference on Communications and Network Security (CNS)}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Publicly verifiable conjunctive keyword search in outsourced databases}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2015}
+      \field{dateera}{ce}
+      \field{pages}{619\bibrangedash 627}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/CNS.2015.7346876
+      \endverb
+      \keyw{Servers;Cloud computing;Keyword search;Databases;Public key;Erbium}
+    \endentry
+    \entry{wang2018Towards}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=b41fe9c6cc1e8e9f13e889d20e626c3c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jianfeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9f462aeae7b81268ff85ee1b72f113de}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xiaofeng},
+           giveni={X\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=6bb3b51e1c1f83d3e29a7962f2fcf2ba}{%
+           family={Au},
+           familyi={A\bibinitperiod},
+           given={Man\bibnamedelima Ho},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=ddcbbde7f8d5969d3a8658eeb81b16e5}{%
+           family={Zhan},
+           familyi={Z\bibinitperiod},
+           given={Zhi-Hui},
+           giveni={Z\bibinithyphendelim H\bibinitperiod}}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=6fd77728efc47ea4b651372367fdc499}{%
+           family={Lopez},
+           familyi={L\bibinitperiod},
+           given={Javier},
+           giveni={J\bibinitperiod}}}%
+        {{hash=269ca2371293161be4bc944482b509d7}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Jianying},
+           giveni={J\bibinitperiod}}}%
+        {{hash=c1f1d38f762d5946898e51ee44e1f032}{%
+           family={Soriano},
+           familyi={S\bibinitperiod},
+           given={Miguel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{namea}{6}{}{%
+        {{hash=b41fe9c6cc1e8e9f13e889d20e626c3c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jianfeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9f462aeae7b81268ff85ee1b72f113de}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xiaofeng},
+           giveni={X\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=6bb3b51e1c1f83d3e29a7962f2fcf2ba}{%
+           family={Au},
+           familyi={A\bibinitperiod},
+           given={Man\bibnamedelima Ho},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=ddcbbde7f8d5969d3a8658eeb81b16e5}{%
+           family={Zhan},
+           familyi={Z\bibinitperiod},
+           given={Zhi-Hui},
+           giveni={Z\bibinithyphendelim H\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer International Publishing}%
+      }
+      \strng{namehash}{bd4ad2d2d7b8208799654f9aeeee7439}
+      \strng{fullhash}{ab20042dc88b7f8176c62d91841e8650}
+      \strng{fullhashraw}{ab20042dc88b7f8176c62d91841e8650}
+      \strng{bibnamehash}{59f608d3af483496c61c11ed935033ea}
+      \strng{authorbibnamehash}{59f608d3af483496c61c11ed935033ea}
+      \strng{authornamehash}{bd4ad2d2d7b8208799654f9aeeee7439}
+      \strng{authorfullhash}{ab20042dc88b7f8176c62d91841e8650}
+      \strng{authorfullhashraw}{ab20042dc88b7f8176c62d91841e8650}
+      \strng{editorbibnamehash}{b3189fc7791906e0679a8ae33fb796c9}
+      \strng{editornamehash}{acb805db547726db5d495684d5c06b80}
+      \strng{editorfullhash}{b3189fc7791906e0679a8ae33fb796c9}
+      \strng{editorfullhashraw}{b3189fc7791906e0679a8ae33fb796c9}
+      \strng{nameabibnamehash}{59f608d3af483496c61c11ed935033ea}
+      \strng{nameanamehash}{bd4ad2d2d7b8208799654f9aeeee7439}
+      \strng{nameafullhash}{ab20042dc88b7f8176c62d91841e8650}
+      \strng{nameafullhashraw}{ab20042dc88b7f8176c62d91841e8650}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Computer Security}
+      \field{isbn}{978-3-319-98989-1}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{Towards Efficient Verifiable Conjunctive Keyword Search for Large Encrypted Database}
+      \field{usera}{C}
+      \field{userc}{english}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{pages}{83\bibrangedash 100}
+      \range{pages}{18}
+      \keyw{wang2018Towards}
+    \endentry
+    \entry{Gan2022Verifiable}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=405c13915c322255f632f72d4297547b}{%
+           family={Gan},
+           familyi={G\bibinitperiod},
+           given={Qingqing},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=3968616b3c918008452b8995ddb270e6}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xiaoming},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=109be2ebd868d2ed1e116ff059799a0d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Daxin},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b41fe9c6cc1e8e9f13e889d20e626c3c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jianfeng},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{namea}{8}{}{%
+        {{hash=405c13915c322255f632f72d4297547b}{%
+           family={Gan},
+           familyi={G\bibinitperiod},
+           given={Qingqing},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=53e1794ecb8651ee2ee0d8ddbb520a74}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Joseph\bibnamedelima K.},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=3968616b3c918008452b8995ddb270e6}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xiaoming},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=70e29ad15a6012b240da3ddbd529662b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shi-Feng},
+           giveni={S\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=109be2ebd868d2ed1e116ff059799a0d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Daxin},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4272a6328c6f49fa141be044fd305304}{%
+           family={Zuo},
+           familyi={Z\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b41fe9c6cc1e8e9f13e889d20e626c3c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jianfeng},
            giveni={J\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
       \list{location}{1}{%
-        {Amsterdam, The Netherlands}%
+        {Berlin, Heidelberg}%
       }
-      \strng{namehash}{ccc5662d253a3405c597903dc310f4a8}
-      \strng{fullhash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{fullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{bibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{authorbibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{authornamehash}{ccc5662d253a3405c597903dc310f4a8}
-      \strng{authorfullhash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{authorfullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{nameabibnamehash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{nameanamehash}{ccc5662d253a3405c597903dc310f4a8}
-      \strng{nameafullhash}{c04cd11d434bccc3daefff23ec26f1ae}
-      \strng{nameafullhashraw}{c04cd11d434bccc3daefff23ec26f1ae}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{2fdd0a2282ad6679f2bc6aeda1cdc2b4}
+      \strng{fullhash}{4041bfed3c99773ea7a04c444677c1d6}
+      \strng{fullhashraw}{4041bfed3c99773ea7a04c444677c1d6}
+      \strng{bibnamehash}{756609e201c65c08ed620efa467c99c5}
+      \strng{authorbibnamehash}{756609e201c65c08ed620efa467c99c5}
+      \strng{authornamehash}{2fdd0a2282ad6679f2bc6aeda1cdc2b4}
+      \strng{authorfullhash}{4041bfed3c99773ea7a04c444677c1d6}
+      \strng{authorfullhashraw}{4041bfed3c99773ea7a04c444677c1d6}
+      \strng{nameabibnamehash}{756609e201c65c08ed620efa467c99c5}
+      \strng{nameanamehash}{2fdd0a2282ad6679f2bc6aeda1cdc2b4}
+      \strng{nameafullhash}{4041bfed3c99773ea7a04c444677c1d6}
+      \strng{nameafullhashraw}{4041bfed3c99773ea7a04c444677c1d6}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{The 2019 International Conference on Management of Data}
+      \field{abstract}{Searchable symmetric encryption (SSE) has been introduced for secure outsourcing the encrypted database to cloud storage, while maintaining searchable features. Of various SSE schemes, most of them assume the server is honest but curious, while the server may be trustless in the real world. Considering a malicious server not honestly performing the queries, verifiable SSE (VSSE) schemes are constructed to ensure the verifiability of the search results. However, existing VSSE constructions only focus on single-keyword search or incur heavy computational cost during verification. To address this challenge, we present an efficient VSSE scheme, built on OXT protocol (Cash et al., CRYPTO 2013), for conjunctive keyword queries with sublinear search overhead. The proposed VSSE scheme is based on a privacy-preserving hash-based accumulator, by leveraging a well-established cryptographic primitive, Symmetric Hidden Vector Encryption (SHVE). Our VSSE scheme enables both correctness and completeness verifiability for the result without pairing operations, thus greatly reducing the computational cost in the verification process. Besides, the proposed VSSE scheme can still provide a proof when the search result is empty. Finally, the security analysis and experimental evaluation are given to demonstrate the security and practicality of the proposed scheme.}
+      \field{issn}{2095-2228}
+      \field{journaltitle}{Front. Comput. Sci.}
       \field{langid}{english}
       \field{languageid}{english}
       \field{lansortorder}{4}
-      \field{title}{vChain: Enabling verifiable boolean range queries over blockchain databases}
+      \field{month}{12}
+      \field{number}{6}
+      \field{title}{Verifiable searchable symmetric encryption for conjunctive keyword queries in cloud storage}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{16}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1007/s11704-021-0601-8
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/s11704-021-0601-8
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/s11704-021-0601-8
+      \endverb
+      \keyw{searchable symmetric encryption,verifiability,conjunctive keyword queries,hash-based accumulator,cloud storage}
+    \endentry
+    \entry{xu2019vchain}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {Amsterdam, Netherlands}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{222efff6687868daff5578bc0997d54d}
+      \strng{fullhash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{fullhashraw}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{bibnamehash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{authorbibnamehash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{authornamehash}{222efff6687868daff5578bc0997d54d}
+      \strng{authorfullhash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{authorfullhashraw}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{nameabibnamehash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{nameanamehash}{222efff6687868daff5578bc0997d54d}
+      \strng{nameafullhash}{e46580ac981f68b85d73aa6b327bae63}
+      \strng{nameafullhashraw}{e46580ac981f68b85d73aa6b327bae63}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Blockchains have recently been under the spotlight due to the boom of cryptocurrencies and decentralized applications. There is an increasing demand for querying the data stored in a blockchain database. To ensure query integrity, the user can maintain the entire blockchain database and query the data locally. However, this approach is not economic, if not infeasible, because of the blockchain's huge data size and considerable maintenance costs. In this paper, we take the first step toward investigating the problem of verifiable query processing over blockchain databases. We propose a novel framework, called vChain, that alleviates the storage and computing costs of the user and employs verifiable queries to guarantee the results' integrity. To support verifiable Boolean range queries, we propose an accumulator-based authenticated data structure that enables dynamic aggregation over arbitrary query attributes. Two new indexes are further developed to aggregate intra-block and inter-block data records for efficient query verification. We also propose an inverted prefix tree structure to accelerate the processing of a large number of subscription queries simultaneously. Security analysis and empirical study validate the robustness and practicality of the proposed techniques.}
+      \field{booktitle}{Proceedings of the 2019 International Conference on Management of Data}
+      \field{isbn}{9781450356435}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{series}{SIGMOD '19}
+      \field{title}{vChain: Enabling Verifiable Boolean Range Queries over Blockchain Databases}
       \field{usera}{C}
       \field{userd}{english}
       \field{userf}{english}
       \field{year}{2019}
       \field{dateera}{ce}
-      \true{nocite}
       \field{pages}{141\bibrangedash 158}
       \range{pages}{18}
-      \keyw{xu2019vchain}
+      \verb{doi}
+      \verb 10.1145/3299869.3300083
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/3299869.3300083
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/3299869.3300083
+      \endverb
+      \keyw{blockchain,data integrity,query processing}
     \endentry
-    \entry{williams2018ethics}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=ab8e9cdec237082a76dc691175185bf6}{%
-           family={Williams},
+    \entry{Zhang2021Authenticated}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=87d9cf6eee024198bbb11715188a1a55}{%
+           family={Wang},
            familyi={W\bibinitperiod},
-           given={Mark},
-           giveni={M\bibinitperiod}}}%
+           given={Haixin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f153a5a8b17fb547ca67a09a293a80d6}{%
+           family={Choi},
+           familyi={C\bibinitperiod},
+           given={Byron},
+           giveni={B\bibinitperiod}}}%
       }
-      \name{namea}{1}{}{%
-        {{hash=ab8e9cdec237082a76dc691175185bf6}{%
-           family={Williams},
+      \name{namea}{5}{}{%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=87d9cf6eee024198bbb11715188a1a55}{%
+           family={Wang},
            familyi={W\bibinitperiod},
-           given={Mark},
-           giveni={M\bibinitperiod}}}%
+           given={Haixin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f153a5a8b17fb547ca67a09a293a80d6}{%
+           family={Choi},
+           familyi={C\bibinitperiod},
+           given={Byron},
+           giveni={B\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \list{publisher}{1}{%
-        {Ethical Engineering Association}%
-      }
-      \strng{namehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{fullhash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{fullhashraw}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{bibnamehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{authorbibnamehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{authornamehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{authorfullhash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{authorfullhashraw}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{nameabibnamehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{nameanamehash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{nameafullhash}{ab8e9cdec237082a76dc691175185bf6}
-      \strng{nameafullhashraw}{ab8e9cdec237082a76dc691175185bf6}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \strng{namehash}{d4c45958f9300ae88ce8c5aa7aa7d43a}
+      \strng{fullhash}{74ccca0f7a736c98f203ff6078ec50c0}
+      \strng{fullhashraw}{74ccca0f7a736c98f203ff6078ec50c0}
+      \strng{bibnamehash}{50f7f15fc6cccdb50505db9d18425668}
+      \strng{authorbibnamehash}{50f7f15fc6cccdb50505db9d18425668}
+      \strng{authornamehash}{d4c45958f9300ae88ce8c5aa7aa7d43a}
+      \strng{authorfullhash}{74ccca0f7a736c98f203ff6078ec50c0}
+      \strng{authorfullhashraw}{74ccca0f7a736c98f203ff6078ec50c0}
+      \strng{nameabibnamehash}{50f7f15fc6cccdb50505db9d18425668}
+      \strng{nameanamehash}{d4c45958f9300ae88ce8c5aa7aa7d43a}
+      \strng{nameafullhash}{74ccca0f7a736c98f203ff6078ec50c0}
+      \strng{nameafullhashraw}{74ccca0f7a736c98f203ff6078ec50c0}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Ethics in Engineering}
+      \field{booktitle}{2021 IEEE 37th International Conference on Data Engineering (ICDE)}
       \field{langid}{english}
       \field{languageid}{english}
       \field{lansortorder}{4}
-      \field{number}{3}
-      \field{title}{Engineering Ethics in the Use of Animal Labor}
-      \field{usera}{J}
+      \field{title}{Authenticated Keyword Search in Scalable Hybrid-Storage Blockchains}
+      \field{usera}{C}
       \field{userd}{english}
       \field{userf}{english}
-      \field{volume}{42}
-      \field{year}{2018}
-      \field{dateera}{ce}
-      \true{nocite}
-      \field{pages}{210\bibrangedash 220}
-      \range{pages}{11}
-      \keyw{williams2018ethics}
-    \endentry
-    \entry{kim2021sustainability}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=e29a9ad800ebc95d571b21028d15b0d4}{%
-           family={Kim},
-           familyi={K\bibinitperiod},
-           given={Tae-hyung},
-           giveni={T\bibinithyphendelim h\bibinitperiod}}}%
-        {{hash=9bd28ef9fbad9d740a1f8771a4e14b7c}{%
-           family={Park},
-           familyi={P\bibinitperiod},
-           given={Ji-hyun},
-           giveni={J\bibinithyphendelim h\bibinitperiod}}}%
-      }
-      \name{namea}{2}{}{%
-        {{hash=e29a9ad800ebc95d571b21028d15b0d4}{%
-           family={Kim},
-           familyi={K\bibinitperiod},
-           given={Tae-hyung},
-           giveni={T\bibinithyphendelim h\bibinitperiod}}}%
-        {{hash=9bd28ef9fbad9d740a1f8771a4e14b7c}{%
-           family={Park},
-           familyi={P\bibinitperiod},
-           given={Ji-hyun},
-           giveni={J\bibinithyphendelim h\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{publisher}{1}{%
-        {Sustainable Construction Institute}%
-      }
-      \strng{namehash}{7cfc71985e7cedb9cb61558cee92e7d6}
-      \strng{fullhash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{fullhashraw}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{bibnamehash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{authorbibnamehash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{authornamehash}{7cfc71985e7cedb9cb61558cee92e7d6}
-      \strng{authorfullhash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{authorfullhashraw}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{nameabibnamehash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{nameanamehash}{7cfc71985e7cedb9cb61558cee92e7d6}
-      \strng{nameafullhash}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \strng{nameafullhashraw}{e9c5cfedd532f28bd31c67d019e32d2f}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Sustainable Construction}
-      \field{langid}{english}
-      \field{languageid}{english}
-      \field{lansortorder}{4}
-      \field{number}{1}
-      \field{title}{Sustainability and Animal Power in Modern Construction}
-      \field{usera}{J}
-      \field{userd}{english}
-      \field{userf}{english}
-      \field{volume}{12}
       \field{year}{2021}
       \field{dateera}{ce}
-      \true{nocite}
-      \field{pages}{1\bibrangedash 12}
+      \field{pages}{996\bibrangedash 1007}
       \range{pages}{12}
-      \keyw{kim2021sustainability}
+      \verb{doi}
+      \verb 10.1109/ICDE51399.2021.00091
+      \endverb
+      \keyw{Query processing;Keyword search;Memory;Blockchain;Maintenance engineering;Data structures;Data engineering}
     \endentry
-    \entry{brown2022casestudies}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=165a5da0696c74de50a07a9ec22071a4}{%
-           family={Brown},
-           familyi={B\bibinitperiod},
-           given={Michael},
-           giveni={M\bibinitperiod}}}%
-        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
-           family={Smith},
-           familyi={S\bibinitperiod},
-           given={John},
-           giveni={J\bibinitperiod}}}%
+    \entry{Guan2020Achieving}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=88672e6b6114784dcda05b7c7b4426de}{%
+           family={Guan},
+           familyi={G\bibinitperiod},
+           given={Zhitao},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=58f6e15d3a3a3b4eab3f776fb13862e7}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Naiyu},
+           giveni={N\bibinitperiod}}}%
+        {{hash=199ef1b5db15c3ad539840da6d6f3de4}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Xunfeng},
+           giveni={X\bibinitperiod}}}%
+        {{hash=9f2b4f34029a58b72e2991d9f538f858}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xueyan},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a48b53028a34ba769b8f9882df4ef594}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Longfei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=67c02574ecd081698eb35fd6b901db73}{%
+           family={Wan},
+           familyi={W\bibinitperiod},
+           given={Shaohua},
+           giveni={S\bibinitperiod}}}%
       }
-      \name{namea}{2}{}{%
-        {{hash=165a5da0696c74de50a07a9ec22071a4}{%
-           family={Brown},
-           familyi={B\bibinitperiod},
-           given={Michael},
-           giveni={M\bibinitperiod}}}%
-        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
-           family={Smith},
-           familyi={S\bibinitperiod},
-           given={John},
-           giveni={J\bibinitperiod}}}%
+      \name{namea}{6}{}{%
+        {{hash=88672e6b6114784dcda05b7c7b4426de}{%
+           family={Guan},
+           familyi={G\bibinitperiod},
+           given={Zhitao},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=58f6e15d3a3a3b4eab3f776fb13862e7}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Naiyu},
+           giveni={N\bibinitperiod}}}%
+        {{hash=199ef1b5db15c3ad539840da6d6f3de4}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Xunfeng},
+           giveni={X\bibinitperiod}}}%
+        {{hash=9f2b4f34029a58b72e2991d9f538f858}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xueyan},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a48b53028a34ba769b8f9882df4ef594}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Longfei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=67c02574ecd081698eb35fd6b901db73}{%
+           family={Wan},
+           familyi={W\bibinitperiod},
+           given={Shaohua},
+           giveni={S\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \list{publisher}{1}{%
-        {Case Study Publishing}%
+      \list{location}{1}{%
+        {New York, NY, USA}%
       }
-      \strng{namehash}{f961e9ff7d5cea4e0e8075d870f2feab}
-      \strng{fullhash}{26e752553315e4131a747860ba0074bd}
-      \strng{fullhashraw}{26e752553315e4131a747860ba0074bd}
-      \strng{bibnamehash}{26e752553315e4131a747860ba0074bd}
-      \strng{authorbibnamehash}{26e752553315e4131a747860ba0074bd}
-      \strng{authornamehash}{f961e9ff7d5cea4e0e8075d870f2feab}
-      \strng{authorfullhash}{26e752553315e4131a747860ba0074bd}
-      \strng{authorfullhashraw}{26e752553315e4131a747860ba0074bd}
-      \strng{nameabibnamehash}{26e752553315e4131a747860ba0074bd}
-      \strng{nameanamehash}{f961e9ff7d5cea4e0e8075d870f2feab}
-      \strng{nameafullhash}{26e752553315e4131a747860ba0074bd}
-      \strng{nameafullhashraw}{26e752553315e4131a747860ba0074bd}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{f9de314bca519c126a23f009a5ef0f34}
+      \strng{fullhash}{13d5d8675997e9f6506431a27a0d8bde}
+      \strng{fullhashraw}{13d5d8675997e9f6506431a27a0d8bde}
+      \strng{bibnamehash}{eb4179b9a03b38bcca1def40242152bb}
+      \strng{authorbibnamehash}{eb4179b9a03b38bcca1def40242152bb}
+      \strng{authornamehash}{f9de314bca519c126a23f009a5ef0f34}
+      \strng{authorfullhash}{13d5d8675997e9f6506431a27a0d8bde}
+      \strng{authorfullhashraw}{13d5d8675997e9f6506431a27a0d8bde}
+      \strng{nameabibnamehash}{eb4179b9a03b38bcca1def40242152bb}
+      \strng{nameanamehash}{f9de314bca519c126a23f009a5ef0f34}
+      \strng{nameafullhash}{13d5d8675997e9f6506431a27a0d8bde}
+      \strng{nameafullhashraw}{13d5d8675997e9f6506431a27a0d8bde}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Civil Engineering Case Studies}
+      \field{abstract}{The advances of Internet technology has resulted in the rapid and pervasive development of e-commerce, which has not only changed the production and operation mode of many enterprises, but also affected the economic development mode of the whole society. This trend has incurred a strong need to store and process large amounts of sensitive data. The traditional data storage and search solutions cannot meet such requirements. To tackle this problem, in this article, we proposed Consortium Blockchain-based Distributed Secure Search (CBDSS) Scheme over encrypted data in e-Commerce environment. By integrating the blockchain and searchable encryption model, sensitive data can be effectively protected. The consortium blockchain can ensure that only authorized nodes can join the system. To fairly assign nodes for the search tasks, we developed an endorsement strategy in which two agent roles are set up to divide and match the search tasks with the virtual resources according to the load capacity of each node. The security analysis and experiments are conducted to evaluate the performance of our proposed scheme. The evaluation results have proved the reliability and security of our scheme over existing methods.}
+      \field{issn}{1533-5399}
+      \field{journaltitle}{ACM Trans. Internet Technol.}
       \field{langid}{english}
       \field{languageid}{english}
       \field{lansortorder}{4}
-      \field{number}{4}
-      \field{title}{Case Studies on the Efficiency of Cattle and Horse Power in Contemporary Construction}
+      \field{month}{12}
+      \field{number}{1}
+      \field{title}{Achieving Secure Search over Encrypted Data for e-Commerce: A Blockchain Approach}
       \field{usera}{J}
       \field{userd}{english}
       \field{userf}{english}
-      \field{volume}{8}
+      \field{volume}{21}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1145/3408309
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/3408309
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/3408309
+      \endverb
+      \keyw{smart contract,searchable encryption,Top-k search,Blockchain}
+    \endentry
+    \entry{Su2022BA-RMKABSE}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=db4d1a8f4e413bf3334d60a4e29c64e0}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=6838bb8e00fe29fc07d5fb493f4e0a1f}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Leyou},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a4ca9f470798d2151ba45cc83556515a}{%
+           family={Mu},
+           familyi={M\bibinitperiod},
+           given={Yi},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=db4d1a8f4e413bf3334d60a4e29c64e0}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=6838bb8e00fe29fc07d5fb493f4e0a1f}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Leyou},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a4ca9f470798d2151ba45cc83556515a}{%
+           family={Mu},
+           familyi={M\bibinitperiod},
+           given={Yi},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {NLD}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier Science Publishers B. V.}%
+      }
+      \strng{namehash}{a32c8410d04c78bbab4a9d0bf037b09b}
+      \strng{fullhash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{fullhashraw}{763a1b09494ba27336d03a8655d6a419}
+      \strng{bibnamehash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{authorbibnamehash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{authornamehash}{a32c8410d04c78bbab4a9d0bf037b09b}
+      \strng{authorfullhash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{authorfullhashraw}{763a1b09494ba27336d03a8655d6a419}
+      \strng{nameabibnamehash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{nameanamehash}{a32c8410d04c78bbab4a9d0bf037b09b}
+      \strng{nameafullhash}{763a1b09494ba27336d03a8655d6a419}
+      \strng{nameafullhashraw}{763a1b09494ba27336d03a8655d6a419}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0167-739X}
+      \field{journaltitle}{Future Gener. Comput. Syst.}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{month}{7}
+      \field{number}{C}
+      \field{title}{BA-RMKABSE: Blockchain-aided Ranked Multi-keyword Attribute-based Searchable Encryption with Hiding Policy for Smart Health System}
+      \field{usera}{J}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{volume}{132}
       \field{year}{2022}
       \field{dateera}{ce}
-      \true{nocite}
-      \field{pages}{345\bibrangedash 356}
-      \range{pages}{12}
-      \keyw{brown2022casestudies}
+      \field{pages}{299\bibrangedash 309}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/j.future.2022.01.021
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1016/j.future.2022.01.021
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1016/j.future.2022.01.021
+      \endverb
+      \keyw{Hiding policy,ABE,Ranking search,Smart contract,Blockchain,Multi-keyword search,99-00,00-01}
     \endentry
-    \entry{chen2023experiments}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
+    \entry{Wu2019ServeDB}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=5367909a74a99567f1daf61f716996c2}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Songrui},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b247ada9c21c288f4dcabdae71378271}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Qi},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=82ebafd2e144bf050f398481d670d071}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Guoliang},
+           giveni={G\bibinitperiod}}}%
+        {{hash=25ca0a4b47d914dbc39ead4a6a6ed0cb}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Dong},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=03ebb954658194d4f7fe4cd6f9a1c295}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
       }
-      \name{namea}{2}{}{%
-        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Li},
-           giveni={L\bibinitperiod}}}%
-        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
+      \name{namea}{6}{}{%
+        {{hash=5367909a74a99567f1daf61f716996c2}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Songrui},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b247ada9c21c288f4dcabdae71378271}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Qi},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=82ebafd2e144bf050f398481d670d071}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Guoliang},
+           giveni={G\bibinitperiod}}}%
+        {{hash=25ca0a4b47d914dbc39ead4a6a6ed0cb}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Dong},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b5dfd311eceb6afac11514f5fc53b748}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Xingliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=03ebb954658194d4f7fe4cd6f9a1c295}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Cong},
+           giveni={C\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {english}%
       }
-      \list{publisher}{1}{%
-        {Mechanical Engineering Society}%
-      }
-      \strng{namehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{fullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{fullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{bibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authorbibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authornamehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{authorfullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{authorfullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameabibnamehash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameanamehash}{d0145314fb6db74c3c705bc6b2c8f435}
-      \strng{nameafullhash}{47cd1796761a480a2957ffd3ccf39cc5}
-      \strng{nameafullhashraw}{47cd1796761a480a2957ffd3ccf39cc5}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \strng{namehash}{4152f10ea6bc7ea7f38cb9cb13d719c2}
+      \strng{fullhash}{5fef922a420f272a74b800e1b300780d}
+      \strng{fullhashraw}{5fef922a420f272a74b800e1b300780d}
+      \strng{bibnamehash}{8a38c70caa4d3a4e26775cd784568435}
+      \strng{authorbibnamehash}{8a38c70caa4d3a4e26775cd784568435}
+      \strng{authornamehash}{4152f10ea6bc7ea7f38cb9cb13d719c2}
+      \strng{authorfullhash}{5fef922a420f272a74b800e1b300780d}
+      \strng{authorfullhashraw}{5fef922a420f272a74b800e1b300780d}
+      \strng{nameabibnamehash}{8a38c70caa4d3a4e26775cd784568435}
+      \strng{nameanamehash}{4152f10ea6bc7ea7f38cb9cb13d719c2}
+      \strng{nameafullhash}{5fef922a420f272a74b800e1b300780d}
+      \strng{nameafullhashraw}{5fef922a420f272a74b800e1b300780d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Structural Mechanics}
+      \field{booktitle}{2019 IEEE 35th International Conference on Data Engineering (ICDE)}
       \field{langid}{english}
       \field{languageid}{english}
       \field{lansortorder}{4}
-      \field{number}{2}
-      \field{title}{Experimental Analysis of Animal Power in Structural Stability}
-      \field{usera}{J}
+      \field{title}{ServeDB: Secure, Verifiable, and Efficient Range Queries on Outsourced Database}
+      \field{usera}{C}
       \field{userd}{english}
       \field{userf}{english}
-      \field{volume}{45}
-      \field{year}{2023}
+      \field{year}{2019}
       \field{dateera}{ce}
-      \true{nocite}
-      \field{pages}{88\bibrangedash 97}
-      \range{pages}{10}
-      \keyw{chen2023experiments}
+      \field{pages}{626\bibrangedash 637}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1109/ICDE.2019.00062
+      \endverb
+      \keyw{Cryptography;Servers;Indexes;Query processing;Data privacy;Multi-dimensional range query;Privacy;Efficiency;Verifiability}
     \endentry
   \enddatalist
 \endrefsection

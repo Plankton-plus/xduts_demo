@@ -1,82 +1,371 @@
-@article{smith2020biological,
-  title={Biological Mechanisms in Ancient Construction: The Role of Cattle and Horses},
-  author={Smith, John and Brown, Emily},
-  journal={Journal of Historical Engineering},
-  volume={35},
-  number={2},
-  pages={123--134},
-  year={2020},
-  publisher={Historical Engineering Society}
+@INPROCEEDINGS{song2000pratical,
+  author={Dawn Xiaoding Song and Wagner, D. and Perrig, A.},
+  booktitle={Proceeding 2000 IEEE Symposium on Security and Privacy. S&P 2000}, 
+  title={Practical techniques for searches on encrypted data}, 
+  year={2000},
+  volume={},
+  number={},
+  pages={44-55},
+  keywords={Cryptography;File servers;Data security;Memory;Electronic mail;Data privacy;Authorization;US Government agencies;Contracts;Postal services},
+  doi={10.1109/SECPRI.2000.848445}}
+
+@inproceedings{Kamara2012SSE,
+  author = {Kamara, Seny and Papamanthou, Charalampos and Roeder, Tom},
+  title = {Dynamic searchable symmetric encryption},
+  year = {2012},
+  isbn = {9781450316514},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/2382196.2382298},
+  doi = {10.1145/2382196.2382298},
+  abstract = {Searchable symmetric encryption (SSE) allows a client to encrypt its data in such a way that this data can still be searched. The most immediate application of SSE is to cloud storage, where it enables a client to securely outsource its data to an untrusted cloud provider without sacrificing the ability to search over it.SSE has been the focus of active research and a multitude of schemes that achieve various levels of security and efficiency have been proposed. Any practical SSE scheme, however, should (at a minimum) satisfy the following properties: sublinear search time, security against adaptive chosen-keyword attacks, compact indexes and the ability to add and delete files efficiently. Unfortunately, none of the previously-known SSE constructions achieve all these properties at the same time. This severely limits the practical value of SSE and decreases its chance of deployment in real-world cloud storage systems.To address this, we propose the first SSE scheme to satisfy all the properties outlined above. Our construction extends the inverted index approach (Curtmola et al., CCS 2006) in several non-trivial ways and introduces new techniques for the design of SSE. In addition, we implement our scheme and conduct a performance evaluation, showing that our approach is highly efficient and ready for deployment.},
+  booktitle = {Proceedings of the 2012 ACM Conference on Computer and Communications Security},
+  pages = {965–976},
+  numpages = {12},
+  keywords = {searchable symmetric encryption, cloud storage, cloud computing},
+  location = {Raleigh, North Carolina, USA},
+  series = {CCS '12}
 }
 
-@book{chen2019mechanics,
-  title={Mechanics of Animal Power in Civil Engineering},
-  author={Chen, Li},
-  publisher={Civil Engineering Press},
-  year={2019}
+@InProceedings{Boneh2004PEKS,
+  author="Boneh, Dan
+  and Di Crescenzo, Giovanni
+  and Ostrovsky, Rafail
+  and Persiano, Giuseppe",
+  editor="Cachin, Christian
+  and Camenisch, Jan L.",
+  title="Public Key Encryption with Keyword Search",
+  booktitle="Advances in Cryptology - EUROCRYPT 2004",
+  year="2004",
+  publisher="Springer Berlin Heidelberg",
+  address="Berlin, Heidelberg",
+  pages="506--522",
+  abstract="We study the problem of searching on data that is encrypted using a public key system. Consider user Bob who sends email to user Alice encrypted under Alice's public key. An email gateway wants to test whether the email contains the keyword ``urgent'' so that it could route the email accordingly. Alice, on the other hand does not wish to give the gateway the ability to decrypt all her messages. We define and construct a mechanism that enables Alice to provide a key to the gateway that enables the gateway to test whether the word ``urgent'' is a keyword in the email without learning anything else about the email. We refer to this mechanism as Public Key Encryption with keyword Search. As another example, consider a mail server that stores various messages publicly encrypted for Alice by others. Using our mechanism Alice can send the mail server a key that will enable the server to identify all messages containing some specific keyword, but learn nothing else. We define the concept of public key encryption with keyword search and give several constructions.",
+  isbn="978-3-540-24676-3"
 }
-@inproceedings{song2000practical,
-  author    = {Song, Dawn Xiaodong and Wagner, David and Perrig, Adrian},
-  title     = {Practical techniques for searches on encrypted data},
-  booktitle = {Proceedings of the 2000 IEEE Symposium on Security and Privacy (S\&P)},
-  year      = {2000},
-  pages     = {44--55},
-  publisher = {IEEE},
-  address   = {Berkeley, CA, USA},
-  month     = may,
-  note      = {Also known as S\&P 2000}
+
+@ARTICLE{Tahir2019SSE1,
+  author={Tahir, Shahzaib and Ruj, Sushmita and Rahulamathavan, Yogachandran and Rajarajan, Muttukrishnan and Glackin, Cornelius},
+  journal={IEEE Transactions on Emerging Topics in Computing}, 
+  title={A New Secure and Lightweight Searchable Encryption Scheme over Encrypted Cloud Data}, 
+  year={2019},
+  volume={7},
+  number={4},
+  pages={530-544},
+  keywords={Encryption;Servers;Cloud computing;Search methods;Euclidean distance;Indexes;Searchable encryption;modular inverse;extended euclidean algorithm;indistinguishability;privacy preservation;inverted index;database as a service (DaaS)},
+  doi={10.1109/TETC.2017.2737789}}
+
+@ARTICLE{Li2020SSE2,
+  author={Li, Hongwei and Yang, Yi and Dai, Yuanshun and Yu, Shui and Xiang, Yong},
+  journal={IEEE Transactions on Cloud Computing}, 
+  title={Achieving Secure and Efficient Dynamic Searchable Symmetric Encryption over Medical Cloud Data}, 
+  year={2020},
+  volume={8},
+  number={2},
+  pages={484-494},
+  keywords={Medical services;Encryption;Servers;Cloud computing;Privacy;Health care;searchable encryption;dynamic updating;attribute-based encryption},
+  doi={10.1109/TCC.2017.2769645}}
+
+@ARTICLE{Sun2022SSE3,
+  author={Sun, Shi-Feng and Zuo, Cong and Liu, Joseph K. and Sakzad, Amin and Steinfeld, Ron and Yuen, Tsz Hon and Yuan, Xingliang and Gu, Dawu},
+  journal={IEEE Transactions on Dependable and Secure Computing}, 
+  title={Non-Interactive Multi-Client Searchable Encryption: Realization and Implementation}, 
+  year={2022},
+  volume={19},
+  number={1},
+  pages={452-467},
+  keywords={Protocols;Encryption;Databases;Servers;Sun;Data outsourcing;data privacy;searchable encryption;non-interaction;multi-client;constrained PRF},
+  doi={10.1109/TDSC.2020.2973633}}
+
+@ARTICLE{Zhang2021SSE4,
+  author={Zhang, Mingwu and Chen, Yu and Huang, Jiajun},
+  journal={IEEE Systems Journal}, 
+  title={SE-PPFM: A Searchable Encryption Scheme Supporting Privacy-Preserving Fuzzy Multikeyword in Cloud Systems}, 
+  year={2021},
+  volume={15},
+  number={2},
+  pages={2980-2988},
+  keywords={Encryption;Cloud computing;Indexes;Correlation;Servers;Asymmetric scalar-product-preserving encryp-tion (ASPE);fuzzy search;multikeyword;privacy protection;searchable encryption},
+  doi={10.1109/JSYST.2020.2997932}}
+
+
+@article{Mohan2017Blockchain1,
+  author = {Mohan, C.},
+  title = {Tutorial: blockchains and databases},
+  year = {2017},
+  issue_date = {August 2017},
+  publisher = {VLDB Endowment},
+  volume = {10},
+  number = {12},
+  issn = {2150-8097},
+  url = {https://doi.org/10.14778/3137765.3137830},
+  doi = {10.14778/3137765.3137830},
+  journal = {Proc. VLDB Endow.},
+  month = aug,
+  pages = {2000–2001},
+  numpages = {2}
+}
+
+@inproceedings{vo2018research,
+  title={Research Directions in Blockchain Data Management and Analytics.},
+  author={Vo, Hoang Tam and Kundu, Ashish and Mohania, Mukesh K},
+  booktitle={EDBT},
+  pages={445--448},
+  year={2018}
+}
+
+@article{Zheng2018challenge,
+title = {Blockchain challenges and opportunities: a survey},
+year = {2018},
+issue_date = {January 2018},
+publisher = {Inderscience Publishers},
+address = {Geneva 15, CHE},
+volume = {14},
+number = {4},
+issn = {1741-1106},
+journal = {Int. J. Web Grid Serv.},
+month = jan,
+pages = {352–375},
+numpages = {24}
+}
+
+@ARTICLE{Guo2023Towards,
+  author={Guo, Yu and Zhang, Chen and Wang, Cong and Jia, Xiaohua},
+  journal={IEEE Transactions on Dependable and Secure Computing}, 
+  title={Towards Public Verifiable and Forward-Privacy Encrypted Search by Using Blockchain}, 
+  year={2023},
+  volume={20},
+  number={3},
+  pages={2111-2126},
+  keywords={Blockchains;Indexes;Servers;Smart contracts;Privacy;Encryption;Prototypes;Blockchain;dynamic searchable symmetric encryption;forward privacy;verifiable searchable encryption},
+  doi={10.1109/TDSC.2022.3173291}}
+
+@misc{Goh2003cryptoeprint,
+      author = {Eu-Jin Goh},
+      title = {Secure Indexes},
+      howpublished = {Cryptology {ePrint} Archive, Paper 2003/216},
+      year = {2003},
+      url = {https://eprint.iacr.org/2003/216}
+}
+@inproceedings{Curtmola2006Searchable,
+author = {Curtmola, Reza and Garay, Juan and Kamara, Seny and Ostrovsky, Rafail},
+title = {Searchable symmetric encryption: improved definitions and efficient constructions},
+year = {2006},
+isbn = {1595935185},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/1180405.1180417},
+doi = {10.1145/1180405.1180417},
+booktitle = {Proceedings of the 13th ACM Conference on Computer and Communications Security},
+pages = {79–88},
+numpages = {10},
+keywords = {multi-user, searchable encryption, searchable symmetric encryption, security definitions},
+location = {Alexandria, Virginia, USA},
+series = {CCS '06}
+}
+@InProceedings{Golle2004Conjunctive,
+author="Golle, Philippe
+and Staddon, Jessica
+and Waters, Brent",
+editor="Jakobsson, Markus
+and Yung, Moti
+and Zhou, Jianying",
+title="Secure Conjunctive Keyword Search over Encrypted Data",
+booktitle="Applied Cryptography and Network Security",
+year="2004",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="31--45",
+abstract="We study the setting in which a user stores encrypted documents (e.g. e-mails) on an untrusted server. In order to retrieve documents satisfying a certain search criterion, the user gives the server a capability that allows the server to identify exactly those documents. Work in this area has largely focused on search criteria consisting of a single keyword. If the user is actually interested in documents containing each of several keywords (conjunctive keyword search) the user must either give the server capabilities for each of the keywords individually and rely on an intersection calculation (by either the server or the user) to determine the correct set of documents, or alternatively, the user may store additional information on the server to facilitate such searches. Neither solution is desirable; the former enables the server to learn which documents match each individual keyword of the conjunctive search and the latter results in exponential storage if the user allows for searches on every set of keywords.",
+isbn="978-3-540-24852-1"
+}
+
+@article{Cash2013Highly,
+author = {Cash, David and Jarecki, Stanislaw and Jutla, Charanjit and Krawczyk, Hugo and Rosu, Marcel-Catalin and Steiner, Michael},
+year = {2013},
+month = {01},
+pages = {},
+title = {Highly-Scalable Searchable Symmetric Encryption with Support for Boolean Queries},
+isbn = {978-3-642-40040-7},
+journal = {Advances in Cryptology-CRYPTO},
+doi = {10.1007/978-3-642-40041-4_20}
+}
+@inproceedings{Lai2018leaked,
+author = {Lai, Shangqi and Patranabis, Sikhar and Sakzad, Amin and Liu, Joseph K. and Mukhopadhyay, Debdeep and Steinfeld, Ron and Sun, Shi-Feng and Liu, Dongxi and Zuo, Cong},
+title = {Result Pattern Hiding Searchable Encryption for Conjunctive Queries},
+year = {2018},
+isbn = {9781450356930},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3243734.3243753},
+doi = {10.1145/3243734.3243753},
+booktitle = {Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security},
+pages = {745–762},
+numpages = {18},
+keywords = {searchable encryption, leakage profile, hidden vector encryption},
+location = {Toronto, Canada},
+series = {CCS '18}
+}
+
+@INPROCEEDINGS{Azraoui2015towards,
+  author={Azraoui, Monir and Elkhiyaoui, Kaoutar and Önen, Melek and Molva, Refik},
+  booktitle={2015 IEEE Conference on Communications and Network Security (CNS)}, 
+  title={Publicly verifiable conjunctive keyword search in outsourced databases}, 
+  year={2015},
+  volume={},
+  number={},
+  pages={619-627},
+  keywords={Servers;Cloud computing;Keyword search;Databases;Public key;Erbium},
+  doi={10.1109/CNS.2015.7346876}}
+
+  @InProceedings{wang2018Towards,
+author="Wang, Jianfeng
+and Chen, Xiaofeng
+and Sun, Shi-Feng
+and Liu, Joseph K.
+and Au, Man Ho
+and Zhan, Zhi-Hui",
+editor="Lopez, Javier
+and Zhou, Jianying
+and Soriano, Miguel",
+title="Towards Efficient Verifiable Conjunctive Keyword Search for Large Encrypted Database",
+booktitle="Computer Security",
+year="2018",
+publisher="Springer International Publishing",
+address="Cham",
+pages="83--100",
+isbn="978-3-319-98989-1"
+}
+
+@article{Gan2022Verifiable,
+author = {Gan, Qingqing and Liu, Joseph K. and Wang, Xiaoming and Yuan, Xingliang and Sun, Shi-Feng and Huang, Daxin and Zuo, Cong and Wang, Jianfeng},
+title = {Verifiable searchable symmetric encryption for conjunctive keyword queries in cloud storage},
+year = {2022},
+issue_date = {Dec 2022},
+publisher = {Springer-Verlag},
+address = {Berlin, Heidelberg},
+volume = {16},
+number = {6},
+issn = {2095-2228},
+url = {https://doi.org/10.1007/s11704-021-0601-8},
+doi = {10.1007/s11704-021-0601-8},
+abstract = {Searchable symmetric encryption (SSE) has been introduced for secure outsourcing the encrypted database to cloud storage, while maintaining searchable features. Of various SSE schemes, most of them assume the server is honest but curious, while the server may be trustless in the real world. Considering a malicious server not honestly performing the queries, verifiable SSE (VSSE) schemes are constructed to ensure the verifiability of the search results. However, existing VSSE constructions only focus on single-keyword search or incur heavy computational cost during verification. To address this challenge, we present an efficient VSSE scheme, built on OXT protocol (Cash et al., CRYPTO 2013), for conjunctive keyword queries with sublinear search overhead. The proposed VSSE scheme is based on a privacy-preserving hash-based accumulator, by leveraging a well-established cryptographic primitive, Symmetric Hidden Vector Encryption (SHVE). Our VSSE scheme enables both correctness and completeness verifiability for the result without pairing operations, thus greatly reducing the computational cost in the verification process. Besides, the proposed VSSE scheme can still provide a proof when the search result is empty. Finally, the security analysis and experimental evaluation are given to demonstrate the security and practicality of the proposed scheme.},
+journal = {Front. Comput. Sci.},
+month = dec,
+numpages = {19},
+keywords = {searchable symmetric encryption, verifiability, conjunctive keyword queries, hash-based accumulator, cloud storage}
 }
 @inproceedings{xu2019vchain,
-  author    = {Xu, C. and Zhang, C. and Xu, J.},
-  title     = {vChain: Enabling verifiable boolean range queries over blockchain databases},
-  booktitle = {The 2019 International Conference on Management of Data},
-  address   = {Amsterdam, The Netherlands},
-  year      = {2019},
-  pages     = {141--158}
+author = {Xu, Cheng and Zhang, Ce and Xu, Jianliang},
+title = {vChain: Enabling Verifiable Boolean Range Queries over Blockchain Databases},
+year = {2019},
+isbn = {9781450356435},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3299869.3300083},
+doi = {10.1145/3299869.3300083},
+abstract = {Blockchains have recently been under the spotlight due to the boom of cryptocurrencies and decentralized applications. There is an increasing demand for querying the data stored in a blockchain database. To ensure query integrity, the user can maintain the entire blockchain database and query the data locally. However, this approach is not economic, if not infeasible, because of the blockchain's huge data size and considerable maintenance costs. In this paper, we take the first step toward investigating the problem of verifiable query processing over blockchain databases. We propose a novel framework, called vChain, that alleviates the storage and computing costs of the user and employs verifiable queries to guarantee the results' integrity. To support verifiable Boolean range queries, we propose an accumulator-based authenticated data structure that enables dynamic aggregation over arbitrary query attributes. Two new indexes are further developed to aggregate intra-block and inter-block data records for efficient query verification. We also propose an inverted prefix tree structure to accelerate the processing of a large number of subscription queries simultaneously. Security analysis and empirical study validate the robustness and practicality of the proposed techniques.},
+booktitle = {Proceedings of the 2019 International Conference on Management of Data},
+pages = {141–158},
+numpages = {18},
+keywords = {blockchain, data integrity, query processing},
+location = {Amsterdam, Netherlands},
+series = {SIGMOD '19}
 }
 
-@article{williams2018ethics,
-  title={Engineering Ethics in the Use of Animal Labor},
-  author={Williams, Mark},
-  journal={Ethics in Engineering},
-  volume={42},
-  number={3},
-  pages={210--220},
-  year={2018},
-  publisher={Ethical Engineering Association}
-}
-
-@article{kim2021sustainability,
-  title={Sustainability and Animal Power in Modern Construction},
-  author={Kim, Tae-hyung and Park, Ji-hyun},
-  journal={Journal of Sustainable Construction},
-  volume={12},
-  number={1},
-  pages={1--12},
+@INPROCEEDINGS{Zhang2021Authenticated,
+  author={Zhang, Ce and Xu, Cheng and Wang, Haixin and Xu, Jianliang and Choi, Byron},
+  booktitle={2021 IEEE 37th International Conference on Data Engineering (ICDE)}, 
+  title={Authenticated Keyword Search in Scalable Hybrid-Storage Blockchains}, 
   year={2021},
-  publisher={Sustainable Construction Institute}
+  volume={},
+  number={},
+  pages={996-1007},
+  keywords={Query processing;Keyword search;Memory;Blockchain;Maintenance engineering;Data structures;Data engineering},
+  doi={10.1109/ICDE51399.2021.00091}}
+
+@article{Guan2020Achieving,
+  author = {Guan, Zhitao and Wang, Naiyu and Fan, Xunfeng and Liu, Xueyan and Wu, Longfei and Wan, Shaohua},
+  title = {Achieving Secure Search over Encrypted Data for e-Commerce: A Blockchain Approach},
+  year = {2020},
+  issue_date = {February 2021},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {21},
+  number = {1},
+  issn = {1533-5399},
+  url = {https://doi.org/10.1145/3408309},
+  doi = {10.1145/3408309},
+  abstract = {The advances of Internet technology has resulted in the rapid and pervasive development of e-commerce, which has not only changed the production and operation mode of many enterprises, but also affected the economic development mode of the whole society. This trend has incurred a strong need to store and process large amounts of sensitive data. The traditional data storage and search solutions cannot meet such requirements. To tackle this problem, in this article, we proposed Consortium Blockchain-based Distributed Secure Search (CBDSS) Scheme over encrypted data in e-Commerce environment. By integrating the blockchain and searchable encryption model, sensitive data can be effectively protected. The consortium blockchain can ensure that only authorized nodes can join the system. To fairly assign nodes for the search tasks, we developed an endorsement strategy in which two agent roles are set up to divide and match the search tasks with the virtual resources according to the load capacity of each node. The security analysis and experiments are conducted to evaluate the performance of our proposed scheme. The evaluation results have proved the reliability and security of our scheme over existing methods.},
+  journal = {ACM Trans. Internet Technol.},
+  month = dec,
+  articleno = {12},
+  numpages = {17},
+  keywords = {smart contract, searchable encryption, Top-k search, Blockchain}
 }
 
+@article{Su2022BA-RMKABSE,
+author = {Su, Jian and Zhang, Leyou and Mu, Yi},
+title = {BA-RMKABSE: Blockchain-aided Ranked Multi-keyword Attribute-based Searchable Encryption with Hiding Policy for Smart Health System},
+year = {2022},
+issue_date = {Jul 2022},
+publisher = {Elsevier Science Publishers B. V.},
+address = {NLD},
+volume = {132},
+number = {C},
+issn = {0167-739X},
+url = {https://doi.org/10.1016/j.future.2022.01.021},
+doi = {10.1016/j.future.2022.01.021},
+journal = {Future Gener. Comput. Syst.},
+month = jul,
+pages = {299–309},
+numpages = {11},
+keywords = {Hiding policy, ABE, Ranking search, Smart contract, Blockchain, Multi-keyword search, 99-00, 00-01}
+}
 
+@INPROCEEDINGS{Wu2019ServeDB,
+  author={Wu, Songrui and Li, Qi and Li, Guoliang and Yuan, Dong and Yuan, Xingliang and Wang, Cong},
+  booktitle={2019 IEEE 35th International Conference on Data Engineering (ICDE)}, 
+  title={ServeDB: Secure, Verifiable, and Efficient Range Queries on Outsourced Database}, 
+  year={2019},
+  volume={},
+  number={},
+  pages={626-637},
+  keywords={Cryptography;Servers;Indexes;Query processing;Data privacy;Multi-dimensional range query;Privacy;Efficiency;Verifiability},
+  doi={10.1109/ICDE.2019.00062}}
 
-@article{brown2022casestudies,
-  title={Case Studies on the Efficiency of Cattle and Horse Power in Contemporary Construction},
-  author={Brown, Michael and Smith, John},
-  journal={Journal of Civil Engineering Case Studies},
-  volume={8},
-  number={4},
-  pages={345--356},
+@InProceedings{Merkle1990Certified,
+author="Merkle, Ralph C.",
+editor="Brassard, Gilles",
+title="A Certified Digital Signature",
+booktitle="Advances in Cryptology --- CRYPTO' 89 Proceedings",
+year="1990",
+publisher="Springer New York",
+address="New York, NY",
+pages="218--238",
+abstract="A practical digital signature system based on a conventional encryption function which is as secure as the conventional encryption function is described. Since certified conventional systems are available it can be implemented quickly, without the several years delay required for certification of an untested system.",
+isbn="978-0-387-34805-6"
+}
+
+@INPROCEEDINGS{Zhang2017Accumulator,
+  author={Zhang, Yupeng and Katz, Jonathan and Papamanthou, Charalampos},
+  booktitle={2017 IEEE European Symposium on Security and Privacy (EuroS&P)}, 
+  title={An Expressive (Zero-Knowledge) Set Accumulator}, 
+  year={2017},
+  volume={},
+  number={},
+  pages={158-173},
+  keywords={Complexity theory;Servers;Public key;Data structures;Europe;cryptographic accumulators;zero-knowledge accumulators;verifiable set operations},
+  doi={10.1109/EuroSP.2017.35}}
+
+@INPROCEEDINGS{Wang2022vchain+,
+  author={Wang, Haixin and Xu, Cheng and Zhang, Ce and Xu, Jianliang and Peng, Zhe and Pei, Jian},
+  booktitle={2022 IEEE 38th International Conference on Data Engineering (ICDE)}, 
+  title={vChain+: Optimizing Verifiable Blockchain Boolean Range Queries}, 
   year={2022},
-  publisher={Case Study Publishing}
-}
+  volume={},
+  number={},
+  pages={1927-1940},
+  keywords={Databases;Query processing;Public key;Decentralized applications;Data engineering;Robustness;Blockchains;Blockchain;Query Processing;Verifiable Computing;Integrity},
+  doi={10.1109/ICDE53745.2022.00190}}
 
-@article{chen2023experiments,
-  title={Experimental Analysis of Animal Power in Structural Stability},
-  author={Chen, Li and Zhang, Wei},
-  journal={Journal of Structural Mechanics},
-  volume={45},
-  number={2},
-  pages={88--97},
-  year={2023},
-  publisher={Mechanical Engineering Society}
-}

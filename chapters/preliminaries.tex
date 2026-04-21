@@ -31,21 +31,23 @@ $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以�
 在本实验中，采用 BN254 椭圆曲线，在保证约 128 位安全强度的同时，提供高效的配对运算性能。
 \subsection{累加器算法}
 
-本文实现的是一种求和型多项式双线性累加器，支持多种可验证集合操作，包括交（$\cap$),并($\cap$),差（$\setminus$)。算法包括5个步骤：
-$\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk)$：
+本文采用的是一种求和型多项式双线性累加器\cite{Zhang2017Accumulator}，支持多种可验证集合操作，包括交（$\cap$),并($\cap$),差（$\setminus$)。算法包括5个步骤：
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk)$：
 输入安全参数$\lambda$和累加器全集大小q,输出公钥$pk$。
 
-$\mathbf{SetUp}(X,pk)\rightarrow acc(X)$：
+\item $\mathbf{SetUp}(X,pk)\rightarrow acc(X)$：
 输入集合X和公钥pk，输出基于X的累计值$acc(X)$。
 
-$\mathbf{Update}(acc(X),\Delta,pk)\rightarrow acc(X\pm\Delta)$：
+\item $\mathbf{Update}(acc(X),\Delta,pk)\rightarrow acc(X\pm\Delta)$：
 输入一个集合$X$的累加器$acc(X)$,和一个增量更新的集合$\Delta$的累加器$acc(\Delta)$，其中$\Delta$可以是插入或删除集合的元素，以及公钥$pk$。最后输出更新后的累加器$acc(X+\Delta)$,该累加器是基于新的集合$X+\Delta$计算的。
 
-$\mathbf{Prove}(X_1,X_2,opt,pk)\rightarrow(R,\pi_{opt})$：
+\item $\mathbf{Prove}(X_1,X_2,opt,pk)\rightarrow(R,\pi_{opt})$：
 输入集合$X_{1}$和$X_{2}$.以及一个操作集合$opt,opt\in(\cap,\cup,\setminus)$和公钥$pk$，然后它返回结果$R = opt(X_{1},X_{2})$，和一个证明$\pi_{opt}$。
 
-$\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
+\item $\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
 如果$R = opt(X_{1},X_{2})$,就返回1。
+\end{enumerate}
 
 \subsection{安全性假设}
 
@@ -56,7 +58,7 @@ $\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
 该假设保证攻击者难以伪造累加器相关证明。
 
 \section{默克尔树}
-默克尔树（Merkle Tree，又称默克尔哈希树）是一种基于哈希函数构建的分层校验数据结构，旨在实现大规模数据集完整性的高效验证。
+默克尔树（Merkle Tree，又称默克尔哈希树）\cite{Merkle1990Certified}是一种基于哈希函数构建的分层校验数据结构，旨在实现大规模数据集完整性的高效验证。
 其构造采用自底向上的哈希级联方式：首先将原始数据块映射为叶子节点的哈希值；随后，每两个相邻子节点通过字节串拼接并再次执行哈希运算，生成其父节点哈希值，直至汇聚为唯一的顶层节点——默克尔根。
 默克尔根是对所有底层数据的密码学承诺。由于哈希函数的雪崩效应，数据集中任何微小的变动都会导致根哈希发生显著变化。
 
