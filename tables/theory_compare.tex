@@ -1,19 +1,50 @@
+% \begin{table}[htbp]
+% \centering
+% \caption{两种方案主要计算开销对比}
+% \label{tab:complexity_compare}
+% \renewcommand{\arraystretch}{1.35}
+% \setlength{\tabcolsep}{14pt}
+% \begin{tabular}{ccc}
+% \toprule
+% 阶段 & VSCC & vChain+ \\
+% \midrule
+% 系统建立   & $q^{2}E$     & $q^{2}E$ \\
+% 索引构建   & $2nE$        & $nE$ \\
+% 陷门生成   & --           & -- \\
+% 关键字查询 & $kE$         & $kE$ \\
+% 范围查询   & $2sE$        & $sE$ \\
+% 结果验证   & $(k+s)E+P$   & $(k+s)E+P$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
 \begin{table}[htbp]
 \centering
-\caption{两种方案主要计算开销对比}
+\caption{VSCC 与 vChain+ 的主要复杂度对比}
 \label{tab:complexity_compare}
-\renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{14pt}
-\begin{tabular}{ccc}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{p{0.18\linewidth} p{0.34\linewidth} p{0.34\linewidth}}
 \toprule
 阶段 & VSCC & vChain+ \\
 \midrule
-系统建立   & $q^{2}E$     & $q^{2}E$ \\
-索引构建   & $2nE$        & $nE$ \\
-陷门生成   & --           & -- \\
-关键字查询 & $kE$         & $kE$ \\
-范围查询   & $2sE$        & $sE$ \\
-结果验证   & $(k+s)E+P$   & $(k+s)E+P$ \\
+
+系统初始化
+& $\Theta(q^2E)$
+& $\Theta(q^2E)$ \\
+
+索引构建（单对象）
+& $\Theta\big((m+r)E\big)$
+& $\Theta\big((m+\log q)E\big)$ \\
+
+查询处理
+& $\Theta\!\Big(\big(\sum_j(|S_j|-1)+(c-1)\big)\,qE\Big)$
+& $\Theta\big((c-1)qE\big)$ \\
+
+结果验证 
+& $\Theta\!\Big(\big(\sum_j(|S_j|-1)\big)(11P+E)+(c-1)(5P+|R|E)\Big)$
+& $\Theta\!\big((c-1)(5P+|R|E)\big)$ \\
+
 \bottomrule
 \end{tabular}
 \end{table}

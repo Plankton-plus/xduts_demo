@@ -2967,25 +2967,26 @@
     <bcf:citekey order="7" intorder="1">Zheng2018challenge</bcf:citekey>
     <bcf:citekey order="7" intorder="2">Guo2023Towards</bcf:citekey>
     <bcf:citekey order="8" intorder="1">song2000pratical</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">Goh2003cryptoeprint</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">Curtmola2006Searchable</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">Golle2004Conjunctive</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">Cash2013Highly</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">Lai2018leaked</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">Azraoui2015towards</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">wang2018Towards</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">Gan2022Verifiable</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">xu2019vchain</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">Zhang2021Authenticated</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">Guan2020Achieving</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">Su2022BA-RMKABSE</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">xu2019vchain</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">Wu2019ServeDB</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">Zhang2017Accumulator</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">Merkle1990Certified</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">xu2019vchain</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">Zhang2017Accumulator</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">Wang2022vchain+</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">song2000pratical</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Goh2003cryptoeprint</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Curtmola2006Searchable</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">Golle2004Conjunctive</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">Cash2013Highly</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">Lai2018leaked</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">Azraoui2015towards</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">wang2018Towards</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">Gan2022Verifiable</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">xu2019vchain</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">Zhang2021Authenticated</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">Guan2020Achieving</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">Su2022BA-RMKABSE</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">xu2019vchain</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">Wu2019ServeDB</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">Zhang2017Accumulator</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">Merkle1990Certified</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">xu2019vchain</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">Zhang2017Accumulator</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">Wang2022vchain+</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

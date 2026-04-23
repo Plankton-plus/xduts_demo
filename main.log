@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.21)  20 APR 2026 17:19
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.21)  23 APR 2026 21:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1438,7 +1438,8 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 t line 146.
 \@quotelevel=\count505
 \@quotereset=\count506
- (./main.aux)
+
+No file main.aux.
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 146.
@@ -1461,7 +1462,6 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 146.
 LaTeX Font Info:    ... okay on input line 146.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 146.
 LaTeX Font Info:    ... okay on input line 146.
-
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -1501,9 +1501,11 @@ Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring OFF on input line 146.
-(./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
 
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
@@ -1571,45 +1573,45 @@ File: xdulogo.pdf Graphic file (type pdf)
 
 ] [4
 
-] (./main.toc
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 12.04628pt on input line 1.
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 9.03471pt on input line 1.
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 7.22777pt on input line 1.
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 12.0437pt on input line 1.
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 9.03278pt on input line 1.
-LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 7.22623pt on input line 1.
- [5
-
-
-])
+]
+No file main.toc.
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [6] (./chapters/intro.tex
-第一章
-[1
+[5
 
+
+] [6
+
+] (./chapters/intro.tex
+第一章
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 12.04628pt on input line 4.
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 9.03471pt on input line 4.
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 7.22777pt on input line 4.
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 12.0437pt on input line 4.
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 9.03278pt on input line 4.
+LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 7.22623pt on input line 4.
+[1
 
 
 ] [2] [3]) (./chapters/preliminaries.tex [4]
 第二章
 [5
 
-]
+] [6]
 
-LaTeX Warning: Citation 'Zhang2017Accumulator' on page 6 undefined on input lin
-e 34.
+LaTeX Warning: Reference `fig:merkle-tree' on page 7 undefined on input line 68
+.
 
-[6]
 
-LaTeX Warning: Citation 'Merkle1990Certified' on page 7 undefined on input line
- 61.
+LaTeX Warning: Reference `fig:merkle-tree' on page 7 undefined on input line 68
+.
 
 File: figures/MerkleHashTree.png Graphic file (type bmp)
 <figures/MerkleHashTree.png>
@@ -1618,6 +1620,10 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 [7]) (./chapters/system_model.tex [8]
 第三章
+
+LaTeX Warning: Reference `fig:system-model' on page 9 undefined on input line 5
+.
+
 File: figures/system_model.png Graphic file (type bmp)
 <figures/system_model.png>
 [9
@@ -1640,53 +1646,137 @@ LaTeX Font Info:    Font shape `TU/XITSMath-Regular.otf(3)/m/n' will be
 
 ]
 第四章
+
+LaTeX Warning: Reference `fig:blockchain' on page 15 undefined on input line 7.
+
+
+
+LaTeX Warning: Reference `fig:prefix-tree' on page 15 undefined on input line 1
+2.
+
+
+LaTeX Warning: Reference `fig:blockchain' on page 15 undefined on input line 20
+.
+
 File: figures/prefix-tree.png Graphic file (type bmp)
 <figures/prefix-tree.png>
 [15]
+
+LaTeX Warning: Reference `fig:blockchain' on page 16 undefined on input line 30
+.
+
 File: figures/ExtendBlockStructure.png Graphic file (type bmp)
 <figures/ExtendBlockStructure.png>
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 40.
- [16] [17] [18]
+[16]
+
+LaTeX Warning: Reference `fig:objreg' on page 17 undefined on input line 61.
+
+
+LaTeX Warning: Reference `alg:update' on page 17 undefined on input line 61.
+
+[17] [18]
+
+LaTeX Warning: Reference `fig:objreg' on page 19 undefined on input line 111.
+
 File: figures/ObjRegTree.png Graphic file (type bmp)
 <figures/ObjRegTree.png>
- [19]
+[19]
+
+LaTeX Warning: Reference `fig:att-digest' on page 20 undefined on input line 13
+1.
+
+
+LaTeX Warning: Reference `fig:blockchain' on page 20 undefined on input line 13
+1.
+
 File: figures/AttDigest.png Graphic file (type bmp)
 <figures/AttDigest.png>
- [20]
+[20]
+
+LaTeX Warning: Reference `fig:rng-digest' on page 21 undefined on input line 14
+5.
+
 File: figures/RngDigest.png Graphic file (type bmp)
 <figures/RngDigest.png>
- [21] [22] [23] [24] [25] [26])
-(./chapters/theory_analyse.tex [27] [28]
+[21]
+
+LaTeX Warning: Reference `alg:tree-update' on page 22 undefined on input line 1
+54.
+
+[22]
+
+LaTeX Warning: Reference `alg:trapdoor' on page 23 undefined on input line 178.
+
+
+
+LaTeX Warning: Reference `fig:att-digest' on page 23 undefined on input line 18
+2.
+
+
+LaTeX Warning: Reference `fig:rng-digest' on page 23 undefined on input line 18
+2.
+
+[23]
+
+LaTeX Warning: Reference `fig:rng-digest' on page 24 undefined on input line 18
+6.
+
+
+LaTeX Warning: Reference `fig:objreg' on page 24 undefined on input line 211.
+
+
+LaTeX Warning: Reference `fig:att-digest' on page 24 undefined on input line 21
+6.
+
+[24]
+
+LaTeX Warning: Reference `alg:range-query' on page 25 undefined on input line 2
+29.
+
+
+LaTeX Warning: Reference `alg:range-verify' on page 25 undefined on input line 
+229.
+
+[25]
+
+LaTeX Warning: Reference `fig:rng-digest' on page 26 undefined on input line 23
+1.
+
+[26] [27]) (./chapters/theory_analyse.tex [28]
 第五章
 
-LaTeX Warning: Citation 'Zhang2017Accumulator' on page 29 undefined on input li
-ne 29.
+LaTeX Warning: Reference `def:acc-security' on page 29 undefined on input line 
+20.
+
+
+LaTeX Warning: Reference `def:query-unforgeability' on page 29 undefined on inp
+ut line 43.
 
 [29
 
-] [30] (./tables/theory_compare.tex)
-
-LaTeX Warning: Citation 'Wang2022vchain+' on page 31 undefined on input line 10
-5.
-
-[31]) (./chapters/experiments.tex [32]
+] [30] (./tables/theory_compare.tex) [31]) (./chapters/experiments.tex
+[32]
 第六章
 [33
 
-] [34]
-File: figures/fig1_ads_construction.png Graphic file (type bmp)
-<figures/fig1_ads_construction.png>
+] (./tables/ADS_build.tex) [34]
+File: figures/fig_eth_query.png Graphic file (type bmp)
+<figures/fig_eth_query.png>
+File: figures/fig_eth_verify.png Graphic file (type bmp)
+<figures/fig_eth_verify.png>
+File: figures/fig_fsq_query.png Graphic file (type bmp)
+<figures/fig_fsq_query.png>
+File: figures/fig_fsq_verify.png Graphic file (type bmp)
+<figures/fig_fsq_verify.png>
  [35]
-File: figures/fig2a_trapdoor_time.png Graphic file (type bmp)
-<figures/fig2a_trapdoor_time.png>
-File: figures/fig2b_query_time.png Graphic file (type bmp)
-<figures/fig2b_query_time.png>
-File: figures/fig2c_verification_time.png Graphic file (type bmp)
-<figures/fig2c_verification_time.png>
-File: figures/fig3_vo_size.png Graphic file (type bmp)
-<figures/fig3_vo_size.png>
- [36]) (./chapters/conclusion.tex [37] [38
+File: figures/fig_eth_vo.png Graphic file (type bmp)
+<figures/fig_eth_vo.png>
+File: figures/fig_fsq_vo.png Graphic file (type bmp)
+<figures/fig_fsq_vo.png>
+ [36]) (./chapters/conclusion.tex
+[37] [38
 
 ]
 第七章
@@ -1707,8 +1797,17 @@ L3 programming layer <2022/08/05>
 
 LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 1DA920910E3C102F012D5F14E70FB682;7849.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  4457F82AB93F74A27D1AFD487FF07DC3;7684.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main
@@ -1719,12 +1818,12 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 33408 strings out of 470139
- 698369 string characters out of 5475197
- 1752249 words of memory out of 5000000
- 61530 multiletter control sequences out of 15000+600000
+ 33400 strings out of 470139
+ 698061 string characters out of 5475197
+ 1741782 words of memory out of 5000000
+ 61526 multiletter control sequences out of 15000+600000
  633268 words of font info for 149 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 107i,14n,109p,1480b,6698s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,16n,109p,1480b,6698s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (53 pages).

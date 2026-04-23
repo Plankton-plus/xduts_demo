@@ -1,18 +1,25 @@
 \begin{table}[htbp]
-    \centering
-    \caption{区块构建效率}
-    \label{tab:ads_cost_comparison}
-    \begin{tabular}{cccccc}
-        \toprule
-        \multirow{2}{*}{window\_size} & \multicolumn{2}{c}{构建时间 (s/block)} & \multicolumn{2}{c}{ADS 大小 (KB/block)} \\
-        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
-        & 本文方案 & vChain+ & 本文方案 & vChain+ \\
-        \midrule
-        2   & 0.016270 & 0.002227 & 31.311 & 8.306 \\
-        4   & 0.018361 & 0.002389 & 31.958 & 9.164 \\
-        8   & 0.019856 & 0.002401 & 33.147 & 9.416 \\
-        16  & 0.022137 & 0.002418 & 35.485 & 9.657 \\
-        32  & 0.021615 & 0.002643 & 40.130 & 10.323 \\
-        \bottomrule
-    \end{tabular}
+\centering
+\caption{区块构建开销}
+\label{tab:ads_construction_cost}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}c cccc@{}}
+\toprule
+\multirow{2}{*}{Dataset} & \multicolumn{2}{c}{ETH} & \multicolumn{2}{c}{4SQ} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+& T & S & T & S \\
+\midrule
+vChain+ & 0.010657 & 93.935    & 0.016132 & 208.738   \\
+VSCC    & 0.009921 & 22052.830 & 0.025098 & 60002.491 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\raggedright
+\small
+\parbox{\linewidth}{%
+T: ADS construction time (s/block)\\
+S: ADS size (KB/block)%
+}
 \end{table}

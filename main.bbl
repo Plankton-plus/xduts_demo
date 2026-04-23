@@ -146,8 +146,8 @@
       \strng{nameanamehash}{0c457327c0de93e6b33377662e1d084e}
       \strng{nameafullhash}{70a405eafc4975f10408946dfdbb1334}
       \strng{nameafullhashraw}{70a405eafc4975f10408946dfdbb1334}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{abstract}{Searchable symmetric encryption (SSE) allows a client to encrypt its data in such a way that this data can still be searched. The most immediate application of SSE is to cloud storage, where it enables a client to securely outsource its data to an untrusted cloud provider without sacrificing the ability to search over it.SSE has been the focus of active research and a multitude of schemes that achieve various levels of security and efficiency have been proposed. Any practical SSE scheme, however, should (at a minimum) satisfy the following properties: sublinear search time, security against adaptive chosen-keyword attacks, compact indexes and the ability to add and delete files efficiently. Unfortunately, none of the previously-known SSE constructions achieve all these properties at the same time. This severely limits the practical value of SSE and decreases its chance of deployment in real-world cloud storage systems.To address this, we propose the first SSE scheme to satisfy all the properties outlined above. Our construction extends the inverted index approach (Curtmola et al., CCS 2006) in several non-trivial ways and introduces new techniques for the design of SSE. In addition, we implement our scheme and conduct a performance evaluation, showing that our approach is highly efficient and ready for deployment.}
@@ -258,8 +258,8 @@
       \strng{nameanamehash}{5d708e02c7d166f1c824584d996b05e1}
       \strng{nameafullhash}{1a3994cb246093f58c66f1b2856ac821}
       \strng{nameafullhashraw}{1a3994cb246093f58c66f1b2856ac821}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{abstract}{We study the problem of searching on data that is encrypted using a public key system. Consider user Bob who sends email to user Alice encrypted under Alice's public key. An email gateway wants to test whether the email contains the keyword ``urgent'' so that it could route the email accordingly. Alice, on the other hand does not wish to give the gateway the ability to decrypt all her messages. We define and construct a mechanism that enables Alice to provide a key to the gateway that enables the gateway to test whether the word ``urgent'' is a keyword in the email without learning anything else about the email. We refer to this mechanism as Public Key Encryption with keyword Search. As another example, consider a mail server that stores various messages publicly encrypted for Alice by others. Using our mechanism Alice can send the mail server a key that will enable the server to identify all messages containing some specific keyword, but learn nothing else. We define the concept of public key encryption with keyword search and give several constructions.}
@@ -349,8 +349,8 @@
       \strng{nameanamehash}{4687ebe190c2f29b820abd110e22a899}
       \strng{nameafullhash}{fd628822e2f4a34c658ddc36eb6624f4}
       \strng{nameafullhashraw}{fd628822e2f4a34c658ddc36eb6624f4}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Transactions on Emerging Topics in Computing}
@@ -442,8 +442,8 @@
       \strng{nameanamehash}{0d18d23460773de865a811a7755a3a2f}
       \strng{nameafullhash}{6dfd363094d89fa3fbe2d59f1234f981}
       \strng{nameafullhashraw}{6dfd363094d89fa3fbe2d59f1234f981}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Transactions on Cloud Computing}
@@ -565,8 +565,8 @@
       \strng{nameanamehash}{19d6b862f5caa5a7dd6bb0a02d71b5e3}
       \strng{nameafullhash}{a3811ccbf0d2a3a667010aaa1475f527}
       \strng{nameafullhashraw}{a3811ccbf0d2a3a667010aaa1475f527}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Transactions on Dependable and Secure Computing}
@@ -639,8 +639,8 @@
       \strng{nameafullhash}{9ef48ae406424568299b2de9ef1ae72a}
       \strng{nameafullhashraw}{9ef48ae406424568299b2de9ef1ae72a}
       \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Systems Journal}
@@ -937,8 +937,8 @@
       \strng{nameanamehash}{88ae09be122ab27463e0e878876e854d}
       \strng{nameafullhash}{88ae09be122ab27463e0e878876e854d}
       \strng{nameafullhashraw}{88ae09be122ab27463e0e878876e854d}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{Cryptology {ePrint} Archive, Paper 2003/216}
@@ -1025,8 +1025,8 @@
       \strng{nameanamehash}{97a9e6d9874976957ff3164d6e661161}
       \strng{nameafullhash}{5ba64c82890de56bbb6ab05e6ae408c3}
       \strng{nameafullhashraw}{5ba64c82890de56bbb6ab05e6ae408c3}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 13th ACM Conference on Computer and Communications Security}
@@ -1131,8 +1131,8 @@
       \strng{nameanamehash}{bba7cf827daa9884e99449fbe38e8cb5}
       \strng{nameafullhash}{6424ea67bb32c42796b0337ad51a0de0}
       \strng{nameafullhashraw}{6424ea67bb32c42796b0337ad51a0de0}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{abstract}{We study the setting in which a user stores encrypted documents (e.g. e-mails) on an untrusted server. In order to retrieve documents satisfying a certain search criterion, the user gives the server a capability that allows the server to identify exactly those documents. Work in this area has largely focused on search criteria consisting of a single keyword. If the user is actually interested in documents containing each of several keywords (conjunctive keyword search) the user must either give the server capabilities for each of the keywords individually and rely on an intersection calculation (by either the server or the user) to determine the correct set of documents, or alternatively, the user may store additional information on the server to facilitate such searches. Neither solution is desirable; the former enables the server to learn which documents match each individual keyword of the conjunctive search and the latter results in exponential storage if the user allows for searches on every set of keywords.}
@@ -1232,8 +1232,8 @@
       \strng{nameanamehash}{c1b10adafb61014965ac526578960af3}
       \strng{nameafullhash}{acdd96ab6c04bf67ce370da4e77e891f}
       \strng{nameafullhashraw}{acdd96ab6c04bf67ce370da4e77e891f}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{isbn}{978-3-642-40040-7}
@@ -1369,8 +1369,8 @@
       \strng{nameanamehash}{c65c379f421c400d7c2654dba6fdcf01}
       \strng{nameafullhash}{d9a65cb315d86c061f6be38a6acc3bd7}
       \strng{nameafullhashraw}{d9a65cb315d86c061f6be38a6acc3bd7}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security}
@@ -1458,8 +1458,8 @@
       \strng{nameanamehash}{d2d35c8c1102fc4f2315ed2d7adb81d8}
       \strng{nameafullhash}{44349a484e2ab44953dcffabc5617426}
       \strng{nameafullhashraw}{44349a484e2ab44953dcffabc5617426}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2015 IEEE Conference on Communications and Network Security (CNS)}
@@ -1586,6 +1586,7 @@
       \strng{nameanamehash}{bd4ad2d2d7b8208799654f9aeeee7439}
       \strng{nameafullhash}{ab20042dc88b7f8176c62d91841e8650}
       \strng{nameafullhashraw}{ab20042dc88b7f8176c62d91841e8650}
+      \field{extraname}{1}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -2006,8 +2007,8 @@
       \strng{nameanamehash}{f9de314bca519c126a23f009a5ef0f34}
       \strng{nameafullhash}{13d5d8675997e9f6506431a27a0d8bde}
       \strng{nameafullhashraw}{13d5d8675997e9f6506431a27a0d8bde}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{abstract}{The advances of Internet technology has resulted in the rapid and pervasive development of e-commerce, which has not only changed the production and operation mode of many enterprises, but also affected the economic development mode of the whole society. This trend has incurred a strong need to store and process large amounts of sensitive data. The traditional data storage and search solutions cannot meet such requirements. To tackle this problem, in this article, we proposed Consortium Blockchain-based Distributed Secure Search (CBDSS) Scheme over encrypted data in e-Commerce environment. By integrating the blockchain and searchable encryption model, sensitive data can be effectively protected. The consortium blockchain can ensure that only authorized nodes can join the system. To fairly assign nodes for the search tasks, we developed an endorsement strategy in which two agent roles are set up to divide and match the search tasks with the virtual resources according to the load capacity of each node. The security analysis and experiments are conducted to evaluate the performance of our proposed scheme. The evaluation results have proved the reliability and security of our scheme over existing methods.}
@@ -2092,8 +2093,8 @@
       \strng{nameanamehash}{a32c8410d04c78bbab4a9d0bf037b09b}
       \strng{nameafullhash}{763a1b09494ba27336d03a8655d6a419}
       \strng{nameafullhashraw}{763a1b09494ba27336d03a8655d6a419}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{0167-739X}
@@ -2203,8 +2204,8 @@
       \strng{nameanamehash}{4152f10ea6bc7ea7f38cb9cb13d719c2}
       \strng{nameafullhash}{5fef922a420f272a74b800e1b300780d}
       \strng{nameafullhashraw}{5fef922a420f272a74b800e1b300780d}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2019 IEEE 35th International Conference on Data Engineering (ICDE)}
@@ -2223,6 +2224,248 @@
       \verb 10.1109/ICDE.2019.00062
       \endverb
       \keyw{Cryptography;Servers;Indexes;Query processing;Data privacy;Multi-dimensional range query;Privacy;Efficiency;Verifiability}
+    \endentry
+    \entry{Merkle1990Certified}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=7ce153cbcf9fe4d00b9e06666f55de7a}{%
+           family={Merkle},
+           familyi={M\bibinitperiod},
+           given={Ralph\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=504bb784f2241f359d5030d2ca7f2bdd}{%
+           family={Brassard},
+           familyi={B\bibinitperiod},
+           given={Gilles},
+           giveni={G\bibinitperiod}}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=7ce153cbcf9fe4d00b9e06666f55de7a}{%
+           family={Merkle},
+           familyi={M\bibinitperiod},
+           given={Ralph\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \list{location}{1}{%
+        {New York, NY}%
+      }
+      \list{publisher}{1}{%
+        {Springer New York}%
+      }
+      \strng{namehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{fullhash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{fullhashraw}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{bibnamehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{authorbibnamehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{authornamehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{authorfullhash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{authorfullhashraw}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{editorbibnamehash}{504bb784f2241f359d5030d2ca7f2bdd}
+      \strng{editornamehash}{504bb784f2241f359d5030d2ca7f2bdd}
+      \strng{editorfullhash}{504bb784f2241f359d5030d2ca7f2bdd}
+      \strng{editorfullhashraw}{504bb784f2241f359d5030d2ca7f2bdd}
+      \strng{nameabibnamehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{nameanamehash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{nameafullhash}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \strng{nameafullhashraw}{7ce153cbcf9fe4d00b9e06666f55de7a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{A practical digital signature system based on a conventional encryption function which is as secure as the conventional encryption function is described. Since certified conventional systems are available it can be implemented quickly, without the several years delay required for certification of an untested system.}
+      \field{booktitle}{Advances in Cryptology --- CRYPTO' 89 Proceedings}
+      \field{isbn}{978-0-387-34805-6}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{A Certified Digital Signature}
+      \field{usera}{C}
+      \field{userc}{english}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{1990}
+      \field{dateera}{ce}
+      \field{pages}{218\bibrangedash 238}
+      \range{pages}{21}
+      \keyw{Merkle1990Certified}
+    \endentry
+    \entry{Zhang2017Accumulator}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=48aab74b5290c2d93149a58c1b49f7da}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yupeng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=85053e14c4a72772970b91a572b9b9c1}{%
+           family={Katz},
+           familyi={K\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5431c56f2cf763edae635e05168625f2}{%
+           family={Papamanthou},
+           familyi={P\bibinitperiod},
+           given={Charalampos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \name{namea}{3}{}{%
+        {{hash=48aab74b5290c2d93149a58c1b49f7da}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yupeng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=85053e14c4a72772970b91a572b9b9c1}{%
+           family={Katz},
+           familyi={K\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5431c56f2cf763edae635e05168625f2}{%
+           family={Papamanthou},
+           familyi={P\bibinitperiod},
+           given={Charalampos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{fcd0deb79fbee57ef92a9b3d8535349a}
+      \strng{fullhash}{e095c926539789d1f00a6f0482036976}
+      \strng{fullhashraw}{e095c926539789d1f00a6f0482036976}
+      \strng{bibnamehash}{e095c926539789d1f00a6f0482036976}
+      \strng{authorbibnamehash}{e095c926539789d1f00a6f0482036976}
+      \strng{authornamehash}{fcd0deb79fbee57ef92a9b3d8535349a}
+      \strng{authorfullhash}{e095c926539789d1f00a6f0482036976}
+      \strng{authorfullhashraw}{e095c926539789d1f00a6f0482036976}
+      \strng{nameabibnamehash}{e095c926539789d1f00a6f0482036976}
+      \strng{nameanamehash}{fcd0deb79fbee57ef92a9b3d8535349a}
+      \strng{nameafullhash}{e095c926539789d1f00a6f0482036976}
+      \strng{nameafullhashraw}{e095c926539789d1f00a6f0482036976}
+      \field{extraname}{3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2017 IEEE European Symposium on Security and Privacy (EuroS\&P)}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{An Expressive (Zero-Knowledge) Set Accumulator}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{pages}{158\bibrangedash 173}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/EuroSP.2017.35
+      \endverb
+      \keyw{Complexity theory;Servers;Public key;Data structures;Europe;cryptographic accumulators;zero-knowledge accumulators;verifiable set operations}
+    \endentry
+    \entry{Wang2022vchain+}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=87d9cf6eee024198bbb11715188a1a55}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Haixin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a78ba769e15d7653c1cc551493627881}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Zhe},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=56af930e1f5e2c9a791b71e7b347c0ba}{%
+           family={Pei},
+           familyi={P\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{namea}{6}{}{%
+        {{hash=87d9cf6eee024198bbb11715188a1a55}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Haixin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=cdd5259fbc09904bb525253dc396647d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=848d4d50fbfa41d0cacc5c3d3315ac3c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0f46108f4e01b40f002ec14c6dfe3cf0}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jianliang},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a78ba769e15d7653c1cc551493627881}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Zhe},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=56af930e1f5e2c9a791b71e7b347c0ba}{%
+           family={Pei},
+           familyi={P\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {english}%
+      }
+      \strng{namehash}{ed9eecab0da6e2bd64f930ca44de57cf}
+      \strng{fullhash}{143e49263c3d49250cf328f200cd4011}
+      \strng{fullhashraw}{143e49263c3d49250cf328f200cd4011}
+      \strng{bibnamehash}{39450af4861b92c35bd6abc5099c2a4e}
+      \strng{authorbibnamehash}{39450af4861b92c35bd6abc5099c2a4e}
+      \strng{authornamehash}{ed9eecab0da6e2bd64f930ca44de57cf}
+      \strng{authorfullhash}{143e49263c3d49250cf328f200cd4011}
+      \strng{authorfullhashraw}{143e49263c3d49250cf328f200cd4011}
+      \strng{nameabibnamehash}{39450af4861b92c35bd6abc5099c2a4e}
+      \strng{nameanamehash}{ed9eecab0da6e2bd64f930ca44de57cf}
+      \strng{nameafullhash}{143e49263c3d49250cf328f200cd4011}
+      \strng{nameafullhashraw}{143e49263c3d49250cf328f200cd4011}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2022 IEEE 38th International Conference on Data Engineering (ICDE)}
+      \field{langid}{english}
+      \field{languageid}{english}
+      \field{lansortorder}{4}
+      \field{title}{vChain+: Optimizing Verifiable Blockchain Boolean Range Queries}
+      \field{usera}{C}
+      \field{userd}{english}
+      \field{userf}{english}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{pages}{1927\bibrangedash 1940}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1109/ICDE53745.2022.00190
+      \endverb
+      \keyw{Databases;Query processing;Public key;Decentralized applications;Data engineering;Robustness;Blockchains;Blockchain;Query Processing;Verifiable Computing;Integrity}
     \endentry
   \enddatalist
 \endrefsection

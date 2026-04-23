@@ -47,7 +47,7 @@
 \STATE 遍历 $\mathcal{D}$，将对象关键字标签 $F(mk,w)$ 插入 $\mathcal{M}_W$
 \STATE 枚举位长 $l$ 下的全部前缀，将标签 $F(mk,p)$ 插入 $\mathcal{M}_P$
 \STATE 初始化三类空认证结构：$\mathcal{T}_O \gets \mathsf{InitTree}(f,q)$，$\mathcal{T}_A \gets \mathsf{InitTree}(f,|\mathcal{M}_W|)$，$\mathcal{T}_R \gets \mathsf{InitTree}(f,|\mathcal{M}_P|)$
-\RETURN $(pk,\mathcal{M}_W,\mathcal{M}_P,\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R)$
+\STATE \RETURN $(pk,\mathcal{M}_W,\mathcal{M}_P,\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R)$
 \end{algorithmic}
 \end{algorithm}
 
@@ -81,7 +81,7 @@
     \STATE $X_P \gets \{\,\mathcal{M}_P.\mathsf{lookup}(F(mk,p)) \mid p\in \mathbb{TR}(\mathcal{val}(o))\,\}$，并调用 $\mathcal{T}_R^{i+1}.\mathsf{Update}(X_P,id_o,\text{true})$
 \ENDFOR
 \STATE 重计算三类认证索引的根摘要，并将 $(root_O^{i+1},root_A^{i+1},root_R^{i+1})$ 写入新区块头
-\RETURN $(\mathcal{T}_O^{i+1},\mathcal{T}_A^{i+1},\mathcal{T}_R^{i+1})$
+\STATE \RETURN $(\mathcal{T}_O^{i+1},\mathcal{T}_A^{i+1},\mathcal{T}_R^{i+1})$
 \end{algorithmic}
 \end{algorithm}
 
@@ -160,14 +160,14 @@ ObjReg 记为 $\mathcal{T}_O$，逻辑上构造为一棵扇出为 $f$ 的完全�
 \INPUT 叶子标识符集合 $X$（元素为 $id_w$ 或 $id_p$），对象标识符 $id_o$，操作标志 $\mathit{isInsert}$（true 表示插入，false 表示删除）
 \OUTPUT 更新后的树结构
 \FUNCTION{$\mathcal{T}.\mathsf{Update}$}{$X,id_o,\mathit{isInsert}$}
-    $S_n$ 为当前叶节点 $n$ 维护的对象标识符集合；在关键字索引与范围索引中，它分别对应于 $S_{id_w}$ 与 $S_{id_p}$。
+    \STATE $S_n$ 为当前叶节点 $n$ 维护的对象标识符集合；在关键字索引与范围索引中，它分别对应于 $S_{id_w}$ 与 $S_{id_p}$。
     \FOR{每个 $x\in X$}
         \STATE 根据 $x$ 定位到树中的叶子节点 $n\gets\mathsf{locate}(x)$
         \STATE 若 $\mathit{isInsert}=\text{true}$，则将 $id_o$ 插入 $S_n$ 并更新摘要 $acc_n$；否则从 $S_n$ 删除 $id_o$ 并更新摘要 $acc_n$
         \STATE 重新计算叶子节点哈希：$h_n\gets H(x\parallel acc_n)$
     \ENDFOR
     \STATE 沿叶到根路径自底向上重算受影响内部节点哈希，得到新根哈希
-    \RETURN 更新后的树根哈希
+    \STATE \RETURN 更新后的树根哈希
 \ENDFUNCTION
 \end{algorithmic}
 \end{algorithm}
@@ -203,7 +203,7 @@ ObjReg 记为 $\mathcal{T}_O$，逻辑上构造为一棵扇出为 $f$ 的完全�
     \STATE $\Phi_V'\gets\{\,\{\,\mathcal{M}_P.\mathsf{lookup}(F(mk,x))\mid x\in\mathbb{TR}([\alpha,\beta])\,\}\mid [\alpha,\beta]\in\Phi_V\,\}$
     \STATE $T_Q.\mathsf{add}(\langle[t_s',t_e'],\Phi_W',\Phi_V'\rangle)$
 \ENDFOR
-\RETURN $T_Q$
+\STATE \RETURN $T_Q$
 \end{algorithmic}
 \end{algorithm}
 
@@ -271,7 +271,7 @@ $VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},\Pi_\gamma,\Pi
     \ENDFOR
     \STATE 将 $\Pi_\gamma$ 及对象证明集合 $\Pi_{\mathrm{obj}}=\{\langle id_o,o,\pi_{obj}\rangle\}_{id_o\in R_\gamma}$ 加入 $VO$
 \ENDFOR
-\RETURN $\langle R,VO\rangle$
+\STATE \RETURN $\langle R,VO\rangle$
 \end{algorithmic}
 \end{algorithm}
 
