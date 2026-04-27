@@ -1,11 +1,11 @@
 \chapter{方案模型}
-本章将系统性介绍本文提出的可验证区块链查询方案的系统、数据与查询建模、并通过形式化定义与安全分析，为后续方案实现奠定基础。
+本章将系统性介绍本文提出的可验证区块链查询方案的系统、数据与查询建模，并通过形式化定义与安全分析，为后续方案实现奠定基础。
 
 \section{系统模型}
 本文面向密态区块链数据库中的可验证查询处理问题，构建了一种新的 VSCC 框架，其系统模型如图~\ref{fig:system-model} 所示。系统中包含数据拥有者（DO）、服务提供者（SP）与数据用户（DU）三类参与方。
 
-其中，DO 负责系统初始化、数据加密以及认证索引的构建与更新，并将索引根摘要写入链上区块头；真实数据则以密文形式存储于链下数据库。SP 作为查询服务节点，维护链上认证索引与链下密文数据，在接收查询请求后执行索引检索，生成查询结果及相应验证对象并返回给 DU。DU 作为轻量级用户，仅保存必要的授权密钥材料与公共验证信息，在本地生成查询陷门，并对 SP 返回的结果进行正确性与完备性验证。只有当验证通过时，DU 才接受相应查询结果。
-\begin{figure}[h]
+其中，DO 负责系统初始化、数据加密以及认证索引的构建与更新，并将索引根摘要写入链上区块头；真实数据则以密文形式存储于链下数据库。SP 作为查询服务节点，维护链上认证索引与链下密文数据，在接收查询请求后执行索引检索，生成查询结果及相应验证对象并返回给 DU。DU 作为查询发起方，首先将原始查询请求发送给 DO，请求其根据授权信息生成对应的查询陷门；在收到陷门后，DU 再将其发送给 SP 以发起查询，并对 SP 返回的结果与验证对象进行正确性与完备性验证。只有当验证通过时，DU 才接受相应查询结果。
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.65\textwidth]{figures/system_model.png}
     \caption{VSCC系统模型}
@@ -40,11 +40,11 @@ $Q = \langle [2024\text{-}01, 2024\text{-}03], (\text{Buyer} = \text{Alice} \wed
 
     \item $\mathbf{GenIndex}(\{o_i\},\mathcal{M}_W,\mathcal{M}_P,\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R)\rightarrow \{root_O^i,root_A^i,root_R^i\}$：由 DO 执行。输入数据对象集合 $\{o_i=\langle t_i,\mathcal{K}_i,v_i\rangle\}$、密文词表 $\mathcal{M}_W$、密文前缀表 $\mathcal{M}_P$ 以及三类索引结构。算法将对象按窗口状态插入对应索引叶节点，并自底向上更新对象注册索引、关键字认证索引与范围认证索引的根摘要，得到时刻 $i$ 对应的 $root_O^i$、$root_A^i$ 与 $root_R^i$，并将其作为认证承诺写入区块头。
 
-    \item $\mathbf{Trapdoor}(Q,\mathcal{M}_W,\mathcal{M}_P,F(\cdot))\rightarrow \mathcal{T}_Q$：由 DU 执行。输入原始查询 $Q$、密文词表 $\mathcal{M}_W$ 与密文前缀表 $\mathcal{M}_P$，利用伪随机函数 $F(\cdot)$ 生成关键字标签与前缀标签，并将查询中的关键字条件与范围条件分别转换为编号化查询条件,最终得到陷门$T_Q$。
+    \item $\mathbf{Trapdoor}(Q,\mathcal{M}_W,\mathcal{M}_P,F(\cdot))\rightarrow \mathcal{T}_Q$：由 DO 执行。输入原始查询 $Q$、密文词表 $\mathcal{M}_W$ 与密文前缀表 $\mathcal{M}_P$，利用伪随机函数 $F(\cdot)$ 生成关键字标签与前缀标签，并将查询中的关键字条件与范围条件分别转换为编号化查询条件，最终得到陷门 $T_Q$。
 
-    \item $\mathbf{Query}(\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R,\mathcal{T}_Q)\rightarrow (R,VO)$：由 SP 执行。输入对象注册索引 $\mathcal{T}_O$、关键字认证索引 $\mathcal{T}_A$、范围认证索引 $\mathcal{T}_R$ 以及查询条件 $\Phi_W,\Phi_V$。算法首先在 $\mathcal{T}_A$ 与 $\mathcal{T}_R$ 中检索相关叶节点结果，生成叶节点结果集合及其中间集合运算结果；随后结合 $\mathcal{T}_O$ 得到对象结果 $R$。我们将其中所有步骤的证明构成验证对象$VO$。最终返回对象结果集合$R$和验证对象$VO$。
+    \item $\mathbf{Query}(\mathcal{T}_O,\mathcal{T}_A,\mathcal{T}_R,\mathcal{T}_Q)\rightarrow (R,VO)$：由 SP 执行。输入对象注册索引 $\mathcal{T}_O$、关键字认证索引 $\mathcal{T}_A$、范围认证索引 $\mathcal{T}_R$ 以及查询条件 $\Phi_W,\Phi_V$。算法首先在 $\mathcal{T}_A$ 与 $\mathcal{T}_R$ 中检索相关叶节点结果，生成叶节点结果集合及其中间集合运算结果；随后结合 $\mathcal{T}_O$ 得到对象结果 $R$。我们将其中所有步骤的证明构成验证对象 $VO$。最终返回对象结果集合 $R$ 和验证对象 $VO$。
 
-    \item $\mathbf{Verify}(R,VO)\rightarrow \{0,1\}$：由 DU 执行。输入查询结果 $R$、验证对象 $VO$ 。算法分别验证叶节点结果来源、中间集合运算过程、最终对象标识符结果以及对象结果与三类认证根摘要的一致性；若全部验证通过则输出 $1$，否则输出 $0$。
+    \item $\mathbf{Verify}(R,VO)\rightarrow \{0,1\}$：由 DU 执行。输入查询结果 $R$、验证对象 $VO$。算法分别验证叶节点结果来源、中间集合运算过程、最终对象标识符结果以及对象结果与三类认证根摘要的一致性；若全部验证通过则输出 $1$，否则输出 $0$。
 \end{enumerate}
 
 \input{tables/notations.tex}
@@ -114,4 +114,4 @@ SP 负责托管密文索引并执行检索计算。由于程序故障、恶意�
     \item \textbf{完备性}：对于任意查询请求，所有满足查询条件的对象都应被完整返回。若服务端故意遗漏部分合法结果，或通过伪造空结果、折叠子树等方式隐藏匹配对象，则用户应能够通过认证路径和集合证明发现该行为。
 \end{enumerate}
 \section{本章小结}
-本章围绕可验证区块链查询方案，系统阐述了系统模型、数据与查询建模、形式化定义和安全目标，为后续方案实现提供了理论基础和设计依据。
+本章介绍了所设计的密态区块链查询方案VSCC，系统阐述了系统模型以及数据与查询的建模方法，进而形式化了系统初始化、索引构建、陷门生成、查询执行与结果验证五个主要算法，并给出了方案的主要符号及其含义。最后，基于服务提供者SP非诚实的威胁模型，明确了隐私性、正确性与完备性三项安全目标。

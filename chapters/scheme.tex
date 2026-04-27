@@ -1,6 +1,6 @@
 
 \chapter{方案设计}
-
+本章在给出系统模型的基础上，进一步详细介绍了五个主要算法的具体实现。初始化阶段生成密钥、密文词表与密文前缀表，所得公共参数将用于后续索引构建。随后，根据用户查询模型生成陷门，并在此基础上介绍链上查询与结果认证的执行流程。
 \section{系统初始化}
 
 \subsection{密文词表}
@@ -13,7 +13,7 @@
 
 经过上述转换后，判断某个数值 $v$ 是否属于区间 $[\alpha,\beta]$，即可转化为检验：
 \begin{equation}
-    \mathbb{TR}(v)\cap \mathbb{TR}([\alpha,\beta])\neq \varnothing .
+    \mathbb{TR}(v)\cap \mathbb{TR}([\alpha,\beta])\neq \varnothing
 \end{equation}
 仍以上述区间为例，由于 $\{1*,10*,100\}\cap\{01*,10*,110\}=\{10*\}\neq\varnothing$，故 $4\in[2,6]$；而 $\{1*,11*,111\}\cap\{01*,10*,110\}=\varnothing$，故 $7\notin[2,6]$。
 
@@ -232,22 +232,24 @@ $R_{id_{w_0}}=S_{id_{w_0}}=\emptyset .$
 
 在获得叶节点结果后，服务端对这两个结果执行并集证明，生成中间结果及其证明：
 \begin{equation}
-    \langle R_{\mathrm{inner}},\pi_{\mathrm{inner}}\rangle
+    \langle R_{\mathrm{inner}},\Pi_{\mathrm{inner}}\rangle
     \leftarrow
-    \mathsf{ACC.Prove}(R_1,R_2,\cup,pk).
+    \mathsf{ACC.Prove}(R_1,R_2,\cup,pk)
 \end{equation}
 由此得到 $R_{\mathrm{inner}}=R_1\cup R_2=\{id_{o_0},id_{o_2},id_{o_3}\}$。由于该例仅包含一个范围谓词，且只需对两个前缀叶节点结果执行一次并集运算，因此该步得到的中间结果同时也是最终对象标识符结果，即
 $R_\gamma=R_{\mathrm{inner}}$。相应地，该次并集证明既可视为中间结果证明，也可直接作为最终结果证明，故有
-$\Pi_\gamma=\{\pi_{\mathrm{inner}}\}$。
+$\Pi_\gamma=\{\Pi_{\mathrm{inner}}\}$。
 接下来，服务端在对象注册索引 $\mathcal{T}_O^{i+1}$ 中对 $R_\gamma$ 内各对象标识符执行查询，恢复对应对象及其认证路径，即 $\langle o_0,\pi_{obj,0}\rangle$、$\langle o_2,\pi_{obj,2}\rangle$ 与 $\langle o_3,\pi_{obj,3}\rangle$。因此，最终返回的对象结果集为 $R=\{o_0,o_2,o_3\}$，相应的验证对象可写为
-$VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},\Pi_\gamma,\Pi_{\mathrm{obj}}\}$，
+\begin{equation}
+VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},R_\gamma,\Pi_\gamma,\Pi_{\mathrm{obj}}\}
+\end{equation}
 其中 $\Pi_{\mathrm{obj}}=\{\pi_{obj,0},\pi_{obj,2},\pi_{obj,3}\}$。
 
 用户收到结果后，首先利用 $\pi_1$ 与 $\pi_2$ 分别重构范围认证索引 $\mathcal{T}_R^{i+1}$ 的根摘要，并与区块头中的 $root_R^{i+1}$ 比较，以验证叶节点结果来源的正确性；随后执行
 \begin{equation}
-\mathsf{ACC.Verify}(R_1,R_2,\cup,\pi_{\mathrm{inner}},R_{\mathrm{inner}},pk)
+\mathsf{ACC.Verify}(R_1,R_2,\cup,\Pi_{\mathrm{inner}},R_{\mathrm{inner}},pk)
 \end{equation}
-验证并集运算的正确性。由于本例中仅包含一层并集运算，因此验证通过后即可确认 $R_\gamma=R_{\mathrm{inner}}$。最后，用户再利用 $\pi_{obj,0}$、$\pi_{obj,2}$ 与 $\pi_{obj,3}$ 在对象注册索引上重构根摘要，并与 $root_O^{i+1}$ 进行比较，同时检查对象证明恢复出的对象标识符集合是否恰为 $\{id_{o_0},id_{o_2},id_{o_3}\}$。若上述检查均通过，则说明返回对象均来自合法认证路径，且结果集合完整覆盖了区间 $[0,2]$ 下的全部命中对象，从而确认范围查询结果的正确性与完整性。
+验证并集运算的正确性。由于本例中仅包含前缀的并集运算，因此验证通过后即可确认 $R_\gamma=R_{\mathrm{inner}}$。最后，用户再利用 $\pi_{obj,0}$、$\pi_{obj,2}$ 与 $\pi_{obj,3}$ 在对象注册索引上重构根摘要，并与 $root_O^{i+1}$ 进行比较。若上述检查均通过，则说明返回对象均来自合法认证路径，且结果集合完整覆盖了区间 $[0,2]$ 下的全部命中对象，从而确认范围查询结果的正确性与完整性。
 
 \begin{algorithm}[H]
 \caption{范围查询与验证对象生成}
@@ -269,7 +271,7 @@ $VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},\Pi_\gamma,\Pi
     \FOR{每个 $id_o\in R_\gamma$}
         \STATE $\langle o,\pi_{obj}\rangle\gets\mathcal{T}_O^e.\mathsf{lookup}(id_o)$，并令 $R\gets R\cup\{o\}$
     \ENDFOR
-    \STATE 将 $\Pi_\gamma$ 及对象证明集合 $\Pi_{\mathrm{obj}}=\{\langle id_o,o,\pi_{obj}\rangle\}_{id_o\in R_\gamma}$ 加入 $VO$
+    \STATE 将 $\Pi_\gamma,R_\gamma$ 及对象证明集合 $\Pi_{\mathrm{obj}}=\{\langle id_o,o,\pi_{obj}\rangle\}_{id_o\in R_\gamma}$ 加入 $VO$
 \ENDFOR
 \STATE \RETURN $\langle R,VO\rangle$
 \end{algorithmic}
@@ -283,12 +285,11 @@ $VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},\Pi_\gamma,\Pi
 \OUTPUT 验证通过（true）或失败（false）
 \STATE 从 $VO$ 中提取叶节点证明集合 $\Pi_{\mathrm{leaf}}$、中间结果证明集合 $\Pi_{\mathrm{inner}}$、最终结果证明集合 $\Pi_\gamma$ 与对象证明集合 $\Pi_{\mathrm{obj}}$
 \STATE 对 $\Pi_{\mathrm{leaf}}$ 中每个 $\langle id_p,R_{id_p},\pi_{id_p}\rangle$ 重构根摘要，若任一结果 $\neq root_R^e$ 则返回 \textbf{false}
-\STATE 验证 $\Pi_{\mathrm{inner}}$ 中各步并集证明的正确性，恢复对应中间结果；若失败则返回 \textbf{false}
-\STATE 根据查询逻辑验证 $\Pi_\gamma$ 中各步集合运算证明的正确性并恢复 $R_\gamma$；若失败则返回 \textbf{false}
+\STATE 根据 $\Pi_{\mathrm{inner}}$ 以及对应的中间结果 $R_{\mathrm{inner}}$ 验证各步并集证明的正确性；若失败则返回 \textbf{false}
+\STATE 根据查询逻辑、$\Pi_\gamma$ 和 $R_\gamma$ 验证各步集合运算证明的正确性；若失败则返回 \textbf{false}
 \STATE 对 $\Pi_{\mathrm{obj}}$ 中每个 $\langle id_o,o,\pi_{obj}\rangle$ 重构根摘要，若任一结果 $\neq root_O^e$ 则返回 \textbf{false}
-\STATE 检查 $\Pi_{\mathrm{obj}}$ 恢复出的对象标识符集合是否恰为 $R_\gamma$；一致则返回 \textbf{true}，否则返回 \textbf{false}
 \end{algorithmic}
 \end{algorithm}
 
 \section{本章小结}
-本章给出了可验证密态查询系统的完整方案设计。首先，在系统初始化阶段构建密文词表、密文前缀表并生成公共参数，为后续认证索引提供统一的编号化输入；随后，在滑动窗口机制下构建对象注册索引 ObjReg、关键字认证索引 AttDigest 与范围认证索引 RngDigest，并将其根摘要写入区块头形成链上认证承诺；最后，给出了陷门生成以及单关键字、布尔与范围查询的执行与验证过程，从而为后续安全性分析与实验评估奠定实现基础。
+本章给出了密态区块链查询的完整方案设计。首先，在系统初始化阶段构建数据拥有者DO所需的密文词表与密文前缀表，作为后续认证索引的编号化输入；随后，基于滑动窗口机制逐区块更新对象注册索引ObjReg、关键字认证索引AttDigest与范围认证索引RngDigest，并将各时刻的根摘要写入区块头，形成链上认证承诺；最后，给出了陷门生成方法，以及关键字查询、布尔查询和范围查询的执行与验证过程。

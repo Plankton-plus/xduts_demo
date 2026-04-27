@@ -28,6 +28,19 @@
 % Algorithm environments (chapters use \REQUIRE/\ENSURE style)
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+\renewcommand{\algorithmicreturn}{\textbf{返回}}
+\renewcommand{\algorithmicfor}{\textbf{对每个}}
+\renewcommand{\algorithmicforall}{\textbf{对所有}}
+\renewcommand{\algorithmicdo}{\textbf{执行}}
+\renewcommand{\algorithmicend}{\textbf{结束}}
+\renewcommand{\algorithmicif}{\textbf{若}}
+\renewcommand{\algorithmicthen}{\textbf{则}}
+\renewcommand{\algorithmicelse}{\textbf{否则}}
+\renewcommand{\algorithmicwhile}{\textbf{当}}
+\renewcommand{\algorithmicfunction}{\textbf{函数}}
 % Map legacy all-caps commands to algpseudocode commands
 \let\INPUT\Require
 \let\OUTPUT\Ensure
@@ -38,7 +51,7 @@
 \let\FORALL\ForAll
 \let\ENDFOR\EndFor
 % algpseudocode doesn't define \TO (the older algorithmic package does)
-\providecommand{\TO}{\textbf{to}\ }
+\providecommand{\TO}{\textbf{至}\ }
 \let\WHILE\While
 \let\ENDWHILE\EndWhile
 \let\IF\If
@@ -56,9 +69,9 @@
   {\normalfont}% Body font
   {\parindent}% Indent amount
   {\bfseries}% Head font
-  {.}% Punctuation after head
+  {。}% Punctuation after head
   {1em}% Space after head
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}% Head spec
+  {\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}% Head spec
 \theoremstyle{xdu-songti}
 \newtheorem{definition}{定义}
 \newtheorem{theorem}{定理}
@@ -67,7 +80,7 @@
   \par\pushQED{\qed}%
   \normalfont\topsep6\p@\@plus6\p@\relax
   \trivlist
-  \item[\hskip\labelsep\bfseries #1\@addpunct{.}]%
+  \item[\hskip\labelsep\bfseries #1\@addpunct{。}]%
   \ignorespaces
 }{%
   \popQED\endtrivlist\@endpefalse
@@ -139,7 +152,7 @@
     abstract = {chapters/abstract_zh.tex},
     abstract* = {chapters/abstract_en.tex},
     keywords = {区块链,可验证查询,密文索引,滑动窗口,累加器},
-    keywords* = {Blockchain, Verifiable Query, Encrypted Index, Sliding Window, Accumulator},
+    keywords* = {Blockchain, Verifiable query, Encrypted index, Sliding window, Accumulator},
     acknowledgements = {chapters/acknowledge.tex},
     }
   }
@@ -152,7 +165,7 @@
 \fi
 
 % 临时：如果正文里还没写 \cite{}，用它强制打印 ref.bib 里的全部条目（否则会出现 Empty bibliography）
-\nocite{*}
+% \nocite{*}
 
 
 \input{chapters/intro}

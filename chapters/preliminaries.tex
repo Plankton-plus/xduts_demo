@@ -23,7 +23,7 @@ $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以�
 本文采用的累加器方案基于双线性群构造。令 $\mathbb{G}_1, \mathbb{G}_2, \mathbb{G}_T$ 为阶为大素数 $p$ 的循环群，其中 $\mathbb{G}_1, \mathbb{G}_2$ 通常表示为加法群，$\mathbb{G}_T$ 表示为乘法群。若映射 $e: \mathbb{G}_1 \times \mathbb{G}_2 \to \mathbb{G}_T$ 满足以下属性，则称 $e$ 为双线性映射：
 
 \begin{enumerate}[label=(\arabic*)]
-\item 双线性：对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2, a, b \in \mathbb{Z}_p$，有$e(a^P, b^Q) = e(P, Q)^{ab}$。
+\item 双线性：对任意 $P\in \mathbb{G}_1$、$Q\in \mathbb{G}_2$ 以及 $a$、$b\in \mathbb{Z}_p$，有 $e(aP,bQ) = e(P,Q)^{ab}$。
 \item 非退化性：存在 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，使得 $e(P, Q) \neq 1$。
 \item 可计算性：对任意 $P \in \mathbb{G}_1, Q \in \mathbb{G}_2$，$e(P, Q)$ 可在多项式时间内有效计算。
 \end{enumerate}
@@ -31,29 +31,29 @@ $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以�
 在本实验中，采用 BN254 椭圆曲线，在保证约 128 位安全强度的同时，提供高效的配对运算性能。
 \subsection{累加器算法}
 
-本文采用的是一种求和型多项式双线性累加器\cite{Zhang2017Accumulator}，支持多种可验证集合操作，包括交（$\cap$),并($\cap$),差（$\setminus$)。算法包括5个步骤：
+本文采用的是一种求和型多项式双线性累加器\cite{Zhang2017Accumulator}，支持多种可验证集合操作，包括交（$\cap$）、并（$\cup$）、差（$\setminus$）三类操作。算法包括 5 个步骤：
 \begin{enumerate}[label=(\arabic*)]
 \item $\mathbf{KeyGen}(1^\lambda,q)\rightarrow (pk)$：
-输入安全参数$\lambda$和累加器全集大小q,输出公钥$pk$。
+输入安全参数 $\lambda$ 和累加器全集大小 $q$，输出公钥 $pk$。
 
 \item $\mathbf{SetUp}(X,pk)\rightarrow acc(X)$：
-输入集合X和公钥pk，输出基于X的累计值$acc(X)$。
+输入集合 $X$ 和公钥 $pk$，输出基于 $X$ 的累加值 $acc(X)$。
 
 \item $\mathbf{Update}(acc(X),\Delta,pk)\rightarrow acc(X\pm\Delta)$：
-输入一个集合$X$的累加器$acc(X)$,和一个增量更新的集合$\Delta$的累加器$acc(\Delta)$，其中$\Delta$可以是插入或删除集合的元素，以及公钥$pk$。最后输出更新后的累加器$acc(X+\Delta)$,该累加器是基于新的集合$X+\Delta$计算的。
+输入集合 $X$ 的累加器 $acc(X)$、增量更新集合 $\Delta$ 的累加器 $acc(\Delta)$ 以及公钥 $pk$，其中 $\Delta$ 可以表示待插入或删除的元素集合。最后输出更新后的累加器 $acc(X+\Delta)$，该累加器基于新的集合 $X+\Delta$ 计算。
 
 \item $\mathbf{Prove}(X_1,X_2,opt,pk)\rightarrow(R,\pi_{opt})$：
-输入集合$X_{1}$和$X_{2}$.以及一个操作集合$opt,opt\in(\cap,\cup,\setminus)$和公钥$pk$，然后它返回结果$R = opt(X_{1},X_{2})$，和一个证明$\pi_{opt}$。
+输入集合 $X_{1}$、集合 $X_{2}$、操作符 $opt$ 以及公钥 $pk$，其中 $opt\in(\cap,\cup,\setminus)$。算法返回结果 $R = opt(X_{1},X_{2})$ 及其证明 $\pi_{opt}$。
 
-\item $\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow{0,1}$：
-如果$R = opt(X_{1},X_{2})$,就返回1。
+\item $\mathbf{Verify}(acc(X_1),acc(X_2),opt,\pi_{opt},acc(R),pk)\rightarrow \{0,1\}$：
+若 $R = opt(X_{1},X_{2})$，则返回 1。
 \end{enumerate}
 
 \subsection{安全性假设}
 
-本方案安全性基于 $q$-DHE 类假设。即使公开了大量幂次，仍然无法在多项式时间内计算出缺失的关键项 $g^{s^q}$。形式化地，对任意概率多项式时间敌手 $\mathcal{A}$，
+本方案安全性基于 $q$-DHE 类假设。即使公开了大量幂次，仍然无法在多项式时间内计算出缺失的关键项 $g^{s^q}$。形式化地，该假设可表示为
 \begin{equation}
-\Pr\left[s\leftarrow\mathbb{Z}p^*;\ \sigma={g^{s^i}}{i=1,i\neq q}^{2q-1};\ y\leftarrow\mathcal{A}(\sigma):y=g^{s^q}\right]\approx 0
+\Pr\left[s\leftarrow\mathbb{Z}_p^*;\ \sigma=\{g^{s^i}\}_{i=1,i\neq q}^{2q-1};\ y\leftarrow\mathcal{A}(\sigma):y=g^{s^q}\right]\approx 0
 \end{equation}
 该假设保证攻击者难以伪造累加器相关证明。
 
@@ -67,11 +67,11 @@ $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以�
 
 图~\ref{fig:merkle-tree} 展示了一个包含八个对象的默克尔树示例。对于一个区间查询 $[40,55]$，结果为 $\{48,54\}$，其对应的证明为 $\{36,60,h_5\}$（如图~\ref{fig:merkle-tree} 阴影节点所示）。验证者可以重构根哈希并将其与已知的根哈希进行比较来验证这些结果。如果匹配，则说明结果未被篡改。同时，证明中的边界数据 $36$ 和 $50$ 保证了结果的完整性。为了支持其它类型的查询，默克尔树已扩展为用于区间查询的默克尔B+树、用于空间查询的默克尔R树，以及用于字符串搜索的默克尔帕特里夏树。
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{figures/MerkleHashTree.png}
     \caption{默克尔树示例}
     \label{fig:merkle-tree}
 \end{figure}
 \section{本章小结}
-本章系统梳理了可验证查询方案所依赖的基础密码学技术，包括哈希函数、伪随机函数、密码学累加器与 Merkle 树等，为后续方案的安全性、完整性与高效性提供了理论与实现基础。
+本章系统梳理了可验证查询方案所依赖的基础密码学技术，包括哈希函数、伪随机函数、密码学累加器与 Merkle 树等，为后续方案的安全性、完整性与完备性提供了理论与实现基础。
