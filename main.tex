@@ -113,12 +113,12 @@
 
 % Keep floats from drifting across (sub)sections too aggressively.
 \makeatletter
-\AtBeginDocument{%
-  \let\origsubsection\subsection
-  \renewcommand{\subsection}{\FloatBarrier\origsubsection}%
-  \let\origsubsubsection\subsubsection
-  \renewcommand{\subsubsection}{\FloatBarrier\origsubsubsection}%
-}
+% \AtBeginDocument{%
+%   \let\origsubsection\subsection
+%   \renewcommand{\subsection}{\FloatBarrier\origsubsection}%
+%   \let\origsubsubsection\subsubsection
+%   \renewcommand{\subsubsection}{\FloatBarrier\origsubsubsection}%
+% }
 \makeatother
 
 % Allow LaTeX to place more floats per page to reduce "float piling".
@@ -129,6 +129,16 @@
 \renewcommand{\bottomfraction}{0.9}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.85}
+
+\usepackage{caption}
+\captionsetup[algorithm]{position=top}
+
+% 让数学模式中的数字、英文和半角标点使用 Times New Roman
+\AtBeginDocument{%
+  \setmathfont[Numbers={Lining,Monospaced}]{XITS Math}%
+  \setmathfont[range={up/{num,latin,Latin,greek}, it/{latin,Latin,greek}}]{Times New Roman}%
+  \setmathfont[range={"0028,"0029,"002C,"002E,"003A,"003B}]{Times New Roman}%
+}
 
 \usepackage{tabularx}
 \xdusetup{

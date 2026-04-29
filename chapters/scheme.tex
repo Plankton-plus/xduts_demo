@@ -36,7 +36,7 @@
     \label{fig:blockchain}
 \end{figure}
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{系统初始化}
 \label{alg:init}
 \begin{algorithmic}[1]
@@ -60,7 +60,7 @@
 
 其中，$\tau_i$ 表示区块 $B_i$ 对应的系统时刻。以图~\ref{fig:objreg} 为例，当窗口宽度取 $\omega=2$ 时，时刻 $\tau_i$ 对应的活动窗口为 $\{B_{i-1},B_i\}$；当新区块 $B_{i+1}$ 到达后，活动窗口转为 $\{B_i,B_{i+1}\}$。也就是说，所有属于 $B_{i-1}$ 的对象都需要从三类认证索引中删除，而 $B_{i+1}$ 中的新对象需要插入索引。整体更新流程如算法~\ref{alg:update} 所示。
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{索引更新（滑动窗口）}
 \label{alg:update}
 \begin{algorithmic}[1]
@@ -153,7 +153,7 @@ ObjReg 记为 $\mathcal{T}_O$，逻辑上构造为一棵扇出为 $f$ 的完全�
 
 上述 $\mathcal{T}_A$ 与 $\mathcal{T}_R$ 在插入或删除对象时，均调用统一的叶节点更新子过程。该过程如算法~\ref{alg:tree-update} 所示，用于完成对象标识符集合更新、累加器摘要更新以及自底向上的哈希回溯。
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{叶子节点更新}
 \label{alg:tree-update}
 \begin{algorithmic}[1]
@@ -189,7 +189,7 @@ ObjReg 记为 $\mathcal{T}_O$，逻辑上构造为一棵扇出为 $f$ 的完全�
 \end{equation}
 后续单关键字查询与范围查询小节均直接引用上述两个子陷门结果，而不再重复生成过程。
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{陷门生成}
 \label{alg:trapdoor}
 \begin{algorithmic}[1]
@@ -251,7 +251,7 @@ VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},R_\gamma,\Pi_\g
 \end{equation}
 验证并集运算的正确性。由于本例中仅包含前缀的并集运算，因此验证通过后即可确认 $R_\gamma=R_{\mathrm{inner}}$。最后，用户再利用 $\pi_{obj,0}$、$\pi_{obj,2}$ 与 $\pi_{obj,3}$ 在对象注册索引上重构根摘要，并与 $root_O^{i+1}$ 进行比较。若上述检查均通过，则说明返回对象均来自合法认证路径，且结果集合完整覆盖了区间 $[0,2]$ 下的全部命中对象，从而确认范围查询结果的正确性与完整性。
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{范围查询与验证对象生成}
 \label{alg:range-query}
 \begin{algorithmic}[1]
@@ -277,7 +277,7 @@ VO=\{\Pi_{\mathrm{leaf}},R_{\mathrm{inner}},\Pi_{\mathrm{inner}},R_\gamma,\Pi_\g
 \end{algorithmic}
 \end{algorithm}
 
-\begin{algorithm}[H]
+\begin{algorithm}[!htbp]
 \caption{范围验证}
 \label{alg:range-verify}
 \begin{algorithmic}[1]
