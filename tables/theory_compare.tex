@@ -20,20 +20,24 @@
 
 \begin{table}[htbp]
 \centering
-\caption{VSCC 与 vChain+ 的主要复杂度对比}
+\caption{计算复杂度对比}
 \label{tab:complexity_compare}
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1}
 \setlength{\tabcolsep}{6pt}
-\begin{tabular}{p{0.18\linewidth} p{0.34\linewidth} p{0.34\linewidth}}
+\begin{tabular}{>{\centering\arraybackslash}m{0.18\linewidth}
+                >{\centering\arraybackslash}m{0.34\linewidth}
+                >{\centering\arraybackslash}m{0.34\linewidth}}
 \toprule
-阶段 & VSCC & vChain+ \\
+\multirow{2}{*}{阶段} & \multicolumn{2}{c}{方案} \\
+\cmidrule(lr){2-3}
+& VSCC & vChain+ \\
 \midrule
 
 系统初始化
 & $\Theta(q^2E)$
 & $\Theta(q^2E)$ \\
 
-索引构建（单对象）
+索引构建
 & $\Theta\big((m+r)E\big)$
 & $\Theta\big((m+\log q)E\big)$ \\
 
@@ -47,4 +51,7 @@
 
 \bottomrule
 \end{tabular}
+
+\vspace{0.4em}
+\parbox{0.90\linewidth}{\zihao{5}注：索引构建复杂度按单对象更新统计。}
 \end{table}

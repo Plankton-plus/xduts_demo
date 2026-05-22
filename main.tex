@@ -32,7 +32,7 @@
 \renewcommand{\algorithmicrequire}{\textbf{输入：}}
 \renewcommand{\algorithmicensure}{\textbf{输出：}}
 \renewcommand{\algorithmicreturn}{\textbf{返回}}
-\renewcommand{\algorithmicfor}{\textbf{对每个}}
+\renewcommand{\algorithmicfor}{\textbf{对}}
 \renewcommand{\algorithmicforall}{\textbf{对所有}}
 \renewcommand{\algorithmicdo}{\textbf{执行}}
 \renewcommand{\algorithmicend}{\textbf{结束}}
@@ -61,6 +61,10 @@
 \let\ENDFUNCTION\EndFunction
 \let\RETURN\Return
 \let\COMMENT\Comment
+\algrenewtext{EndFor}{\algorithmicend}
+\algrenewtext{EndWhile}{\algorithmicend}
+\algrenewtext{EndIf}{\algorithmicend}
+\algrenewtext{EndFunction}{\algorithmicend}
 
 % 定义/定理/证明：保持与正文一致的宋体字形（避免 \itshape 映射为仿宋导致不统一）
 \newtheoremstyle{xdu-songti}%
@@ -69,9 +73,9 @@
   {\normalfont}% Body font
   {\parindent}% Indent amount
   {\bfseries}% Head font
-  {。}% Punctuation after head
-  {1em}% Space after head
-  {\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}% Head spec
+  {}% Punctuation after head
+  {0.5em}% Space after head
+  {\thmname{#1}#2\thmnote{（#3）}}% Head spec
 \theoremstyle{xdu-songti}
 \newtheorem{definition}{定义}
 \newtheorem{theorem}{定理}
@@ -80,7 +84,7 @@
   \par\pushQED{\qed}%
   \normalfont\topsep6\p@\@plus6\p@\relax
   \trivlist
-  \item[\hskip\labelsep\bfseries #1\@addpunct{。}]%
+  \item[\hskip\labelsep\bfseries #1\space]%
   \ignorespaces
 }{%
   \popQED\endtrivlist\@endpefalse
@@ -89,7 +93,15 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{longtable}
+\usepackage{pifont}
 \usepackage{graphicx}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\cmidrulesep}{0pt}
+\setlength{\extrarowheight}{0pt}
+\renewcommand{\arraystretch}{1}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
 \makeatletter
 \let\origincludegraphics\includegraphics
 \renewcommand{\includegraphics}[2][]{%
@@ -111,6 +123,32 @@
 \makeatother
 \let\safeincludegraphics\includegraphics
 
+\newcounter{algorithmline}
+\newcommand{\BeginAlgorithmTable}[3]{%
+  \setcounter{algorithmline}{0}%
+  \begingroup
+  \zihao{5}%
+  \begin{longtable}{@{}>{\raggedleft\arraybackslash}p{0.055\textwidth}@{\quad}>{\raggedright\arraybackslash}p{0.885\textwidth}@{}}%
+  \multicolumn{2}{c}{表\thetable\quad #1\label{#2}}\\
+  \toprule
+  \multicolumn{1}{@{}l@{\quad}}{算法} & #3\\
+  \midrule
+  \endfirsthead
+  \multicolumn{2}{c}{续表\thetable\quad #1}\\
+  \toprule
+  \multicolumn{1}{@{}l@{\quad}}{算法} & #3\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+}
+\newcommand{\EndAlgorithmTable}{\end{longtable}\endgroup}
+\newcommand{\AlgInput}[1]{\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.96\textwidth}@{}}{\textbf{输入：}#1}\\}
+\newcommand{\AlgOutput}[1]{\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.96\textwidth}@{}}{\textbf{输出：}#1}\\}
+\newcommand{\AlgStep}[1]{\stepcounter{algorithmline}\thealgorithmline & #1\\}
+\newcommand{\AlgSubStep}[1]{\stepcounter{algorithmline}\thealgorithmline & \hspace*{2em}#1\\}
+\newcommand{\AlgEndStep}[1]{& \hspace*{2em}#1\\}
+
 % Keep floats from drifting across (sub)sections too aggressively.
 \makeatletter
 % \AtBeginDocument{%
@@ -130,17 +168,10 @@
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.85}
 
-\usepackage{caption}
-\captionsetup[algorithm]{position=top}
-
-% 让数学模式中的数字、英文和半角标点使用 Times New Roman
-\AtBeginDocument{%
-  \setmathfont[Numbers={Lining,Monospaced}]{XITS Math}%
-  \setmathfont[range={up/{num,latin,Latin,greek}, it/{latin,Latin,greek}}]{Times New Roman}%
-  \setmathfont[range={"0028,"0029,"002C,"002E,"003A,"003B}]{Times New Roman}%
-}
-
 \usepackage{tabularx}
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\captionsetup[figure]{font=wuhao,labelfont=wuhao,textfont=wuhao}
+
 \xdusetup{
     style = {
     cjk-font = fandol,
@@ -148,12 +179,18 @@
     latin-font = tcc,
     unicode-math = {},
     font-type = font,
-    font-path = fonts
+    font-path = fonts,
+    alg-small-caption = true,
+    alg-small-font = true,
+    alg-caption-format = plain,
+    alg-caption-align = centering-left,
+    add-alg-rule-vspace = false,
+    biblatex-option = { gbnamefmt = lowercase }
   },
   info = {
     title = {轻量化密态区块链数据库\\可验证查询方法设计与实现},
     author = {杨芸茜},
-    department = {计算机科学与技术学院},
+    department = {计算机科学与技术},
     major = {计算机科学与技术},
     class-id = {2203013},
     student-id = {22009201086},
@@ -161,11 +198,47 @@
     bib-resource = {ref.bib},
     abstract = {chapters/abstract_zh.tex},
     abstract* = {chapters/abstract_en.tex},
-    keywords = {区块链,可验证查询,密文索引,滑动窗口,累加器},
-    keywords* = {Blockchain, Verifiable query, Encrypted index, Sliding window, Accumulator},
+    keywords = {区块链,可验证查询,密文索引,数据与查询隐私,累加器},
+    keywords* = {Blockchain, Verifiable query, Encrypted index, Data and query privacy, Accumulator},
     acknowledgements = {chapters/acknowledge.tex},
     }
   }
+\ExplSyntaxOn
+\cs_gset:Npn \__xdu_typeout_keywords:nNn #1#2#3
+  {
+    \tl_clear_new:N \l__xdu_keywords_label_str
+    \tl_set:Nn \l__xdu_keywords_label_tl { #1 }
+    \tl_clear_new:N \l__xdu_keywords_sep_tl
+    \tl_set:Nn \l__xdu_keywords_sep_tl { #3 }
+    \tl_if_in:NnT \l__xdu_keywords_label_tl { Keywords }
+      {
+        \tl_set:Nn \l__xdu_keywords_label_tl { Keywords:~ }
+      }
+    \dim_zero_new:N \l__xdu_keywords_label_dim
+    \__xdu_get_text_width:NV \l__xdu_keywords_label_dim \l__xdu_keywords_label_tl
+    \begin { list } { \l__xdu_keywords_label_tl }
+      {
+        \labelwidth  \l__xdu_keywords_label_dim
+        \labelsep    \c_zero_dim
+        \rightmargin \c_zero_dim
+        \leftmargin  \l__xdu_keywords_label_dim
+      }
+      \item \clist_use:Nnnn #2
+        { \l__xdu_keywords_sep_tl }
+        { \l__xdu_keywords_sep_tl }
+        { \l__xdu_keywords_sep_tl }
+    \end { list }
+  }
+\ctex_at_end_preamble:n
+  {
+    \cs_set:Npn \__xdu_cover_iii:nnnn #1#2#3#4
+      {
+        \bool_if:NTF \l__xdu_is_wide_bool
+          { \__xdu_cover_iii:nnnnn { 6em } { #1 } { #2 } { #3 } { #4 } }
+          { \__xdu_cover_iii:nnnnn { 4em } { #1 } { #2 } { #3 } { #4 } }
+      }
+  }
+\ExplSyntaxOff
 \begin{document}
 
 % 临时解决\cite{}没有自动补全提示的问题
@@ -185,6 +258,4 @@
 \input{chapters/theory_analyse}
 \input{chapters/experiments}
 \input{chapters/conclusion}
-
-
 \end{document}

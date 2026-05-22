@@ -1,15 +1,21 @@
-\begin{table}[htbp]
-\centering
-\caption{方案主要符号及其含义}
-\label{tab:notations}
-\renewcommand{\arraystretch}{1.15}
+\begingroup
+\renewcommand{\arraystretch}{1}
 \setlength{\tabcolsep}{6pt}
-\begin{tabular}{p{0.30\linewidth} p{0.64\linewidth}}
+\begin{longtable}{>{\centering\arraybackslash}m{0.30\linewidth} >{\arraybackslash}m{0.64\linewidth}}
+\multicolumn{2}{c}{表\thetable\quad 主要符号说明\label{tab:notations}}\\
 \toprule
-符号 & 含义 \\
+\multicolumn{1}{c}{符号} & \multicolumn{1}{c}{含义} \\
 \midrule
+\endfirsthead
+\multicolumn{2}{c}{续表\thetable\quad 主要符号说明}\\
+\toprule
+\multicolumn{1}{c}{符号} & \multicolumn{1}{c}{含义} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 
-$o_i=\langle t_i,\mathcal{K}_i,v_i\rangle$
+$o_i=\langle t_i,\,\mathcal{K}_i,\,v_i\rangle$
 & 第 $i$ 个数据对象，其中 $t_i$、$\mathcal{K}_i$、$v_i$ 分别表示时间戳、关键字集合与数值属性 \\
 
 $id_{o_i},\,id_{w_j},\,id_{p_k}$
@@ -19,25 +25,25 @@ $\mathcal{M}_W,\ \mathcal{M}_P$
 & 分别表示密文词表与密文前缀表，用于维护标签到编号的映射关系 \\
 
 $\mathcal{T}_O,\ \mathcal{T}_A,\ \mathcal{T}_R$
-& 分别表示对象注册索引、关键字认证索引与范围认证索引 \\
+& 分别表示 ObjReg、AttDigest 与 RngDigest \\
 
 $\mathbb{TR}(\cdot),\ H(\cdot),\ F(\cdot)$
 & 分别表示前缀转换函数、哈希函数与伪随机函数 \\
+
+$mk,\ pk,\ sk$
+& 分别表示对称密钥，累加器私钥与累加器公钥\\
 
 $\tau(w),\ \tau(p)$
 & 分别表示关键字 $w$ 与前缀 $p$ 经伪随机映射后得到的标签 \\
 
 $\Phi_W,\ \Phi_V$
-& 分别表示编号化后的关键字查询条件与范围查询条件 \\
+& 分别表示编号化后的关键字查询条件与数值查询条件 \\
 
-$S_n$
-& 叶节点或子树节点 $n$ 关联的对象标识符集合 \\
-
-$acc_n,\ cnt_n$
-& 分别表示集合 $S_n$ 的累加器值与元素个数 \\
+$S_n,\,acc_n$
+& 叶节点或子树节点 $n$ 关联的对象标识符集合，集合 $S_n$ 的累加器值 \\
 
 $root_O^i,\ root_A^i,\ root_R^i$
-& 分别表示时刻 $i$ 下对象注册索引、关键字认证索引与范围认证索引的根摘要 \\
+& 分别表示时刻 $i$ 下 ObjReg、AttDigest 与 RngDigest 的根摘要 \\
 
 $R_{id_w},\ R_{id_p}$
 & 分别表示关键字编号 $id_w$ 与前缀编号 $id_p$ 对应叶节点返回的对象标识符结果集合 \\
@@ -45,12 +51,11 @@ $R_{id_w},\ R_{id_p}$
 $R_{\mathrm{inner}},\ R_{\gamma},\ R$
 & 分别表示中间集合运算结果、最终对象标识符结果与最终对象结果 \\
 
-$VO$
-& 服务端返回的验证对象 \\
+$Q,\ VO$
+& 分别表示原始查询和服务端返回的验证对象\\
 
 $\Pi_{\mathrm{leaf}},\ \Pi_{\mathrm{inner}},\ \Pi_{\gamma},\ \Pi_{\mathrm{obj}}$
 & 分别表示叶节点证明、中间结果证明、最终结果证明与对象证明 \\
 
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup

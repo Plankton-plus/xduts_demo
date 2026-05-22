@@ -1,17 +1,17 @@
 \chapter{理论分析}
 \section{安全性分析}
 
-本节基于第3章定义的安全模型，对本文方案的安全性进行形式化分析，并结合第4章的方案设计，分析方案的计算复杂度。
+本节基于第3章定义的安全模型，对本文方案的安全性进行形式化分析，并结合第4章的方案设计说明其如何满足既定安全目标。
 
-\subsection{累加器安全性}
+\subsection{累加器不可伪造性}
 
 \begin{definition}[累加器不可伪造性] 
 \label{def:acc-security} 
-若对于任意概率多项式时间对手 $\mathcal{A}$，其输出 $\langle X_1,\allowbreak X_2,\allowbreak opt,\allowbreak R,\allowbreak \pi \rangle$ 使得 
-\begin{equation} \mathsf{ACC.Verify}\bigl(acc(X_1), acc(X_2), opt, \pi, acc(R), pk\bigr)=1 
+若对于任意概率多项式时间对手 $\mathcal{A}$，输出 $\langle X_1,\allowbreak X_2,\allowbreak opt,\allowbreak R,\allowbreak \pi \rangle$ 使得 
+\begin{equation} \operatorname{ACC.Verify}\bigl(acc(X_1),\,acc(X_2),\,opt,\,\pi,\,acc(R),\,pk\bigr)=1.
 \label{eq:acc-security} 
 \end{equation} 
-且$R \neq X_1 \; opt \; X_2$的概率是可忽略的，则称该累加器是不可伪造的。 
+且 $R \neq X_1 \mathbin{opt} X_2$ 的概率是可忽略的，则称该累加器是不可伪造的。 
 
 该性质表明服务端无法为错误的集合运算结果伪造一个可通过验证的证明，这是 VSCC 方案安全性的基础。现在证明，该累加器的结构确实满足所需的安全要求。 
 \end{definition} 
@@ -21,17 +21,16 @@
 \end{theorem} 
 
 \begin{proof} 
-证明可以参考文献\citep{Zhang2017Accumulator}。 
+可参考文献\citep{Zhang2017Accumulator}。 
 \end{proof}
-
-\subsection{验证查询安全性分析}
+\subsection{查询结果不可伪造性}
 
 本文要求 SP 返回的查询结果同时满足正确性与完备性。
 
 
 \begin{definition}[验证查询不可伪造性] 
 \label{def:query-unforgeability}
-对于任意概率多项式时间对手，若其在给定查询 $Q$ 的情况下，构造结果 $R$ 与验证对象 $VO$，并使用户基于 $root_O^i$、$root_A^i$、$root_R^i$ 对其验证通过的成功概率是可忽略的，则称本文方案满足验证查询不可伪造性。进一步地，若在验证通过的前提下，以下任意一种情况成立，则称对手攻击成功：
+对于任意概率多项式时间对手，若其在给定查询 $Q$ 的情况下，构造结果 $R$ 与 VO，并使用户基于 $root_O^i$、$root_A^i$、$root_R^i$ 对其验证通过的成功概率是可忽略的，则称本文方案满足验证查询不可伪造性。进一步地，若在验证通过的前提下，以下任意一种情况成立，则称对手攻击成功：
 \begin{enumerate}[label=(\arabic*)]
     \item 存在对象 $o_i \in R$，但 $o_i$ 不满足查询条件 $Q$；
     \item 结果 $R$ 对应的对象标识符集合并非由$R_{id_w}$或$R_{id_p}$返回的集合按照布尔表达式正确计算得到；
@@ -48,16 +47,51 @@
 
 \textbf{情况(1)} 若存在对象 $o_i \in R$，但 $o_i$ 不满足查询条件 $Q$，则用户可依据查询条件 $Q$ 对返回对象逐一检查其时间戳、关键字集合与数值属性是否满足约束。由于对象内容本身可被直接判定，因此该类伪造结果无法通过最终验证。
 
-\textbf{情况(2)} 若结果 $R$ 对应的对象标识符集合并非由 $R_{id_w}$ 或 $R_{id_p}$ 返回的集合按照布尔表达式正确计算得到，则说明服务端篡改了中间集合运算结果。例如在范围查询时篡改了并集运算的 $R_{\mathrm{inner}}$，或者是在某一步中篡改布尔运算结果 $R_{\gamma}$。为了仍使验证通过，服务端必须同时伪造相应的中间结果证明 $\Pi_{\mathrm{inner}}$ 或最终结果证明 $\Pi_\gamma$，从而使得 $\mathsf{ACC.Verify}=1$，这与累加器不可伪造性矛盾。
+\textbf{情况(2)} 若结果 $R$ 对应的对象标识符集合并非由 $R_{id_w}$ 或 $R_{id_p}$ 返回的集合按照布尔表达式正确计算得到，则说明服务端篡改了中间集合运算结果。例如在范围查询时篡改了并集运算的 $R_{{inner}}$，或者是在某一步中篡改布尔运算结果 $R_{\gamma}$。为了仍使验证通过，服务端必须同时伪造相应的中间结果证明 $\Pi_{{inner}}$ 或最终结果证明 $\Pi_\gamma$，从而使得 $\operatorname{ACC.Verify}=1$，这与累加器不可伪造性矛盾。
 
-\textbf{情况(3)} 若存在对象 $o_i \notin R$，但 $o_i$ 实际满足查询条件 $Q$，则说明服务端遗漏了合法匹配对象。为了仍使验证通过，服务端只能伪造叶节点证明 $\Pi_{\mathrm{leaf}}$、对象证明 $\Pi_{\mathrm{obj}}$，或者在集合运算阶段删除对应对象标识符并伪造新的证明。前者将破坏返回结果与根摘要 $root_A^i$、$root_R^i$ 或 $root_O^i$ 之间的一致性，后者又与底层累加器的不可伪造性相矛盾，因此该类遗漏同样会被检测出来。
+\textbf{情况(3)} 若存在对象 $o_i \notin R$，但 $o_i$ 实际满足查询条件 $Q$，则说明服务端遗漏了合法匹配对象。
+以关键字查询为例，首先 DO 是诚实的，这保证了如果一个对象包含关键字 $w$，那么它的标识符 $id_o$ 就一定会被添加到
+关键字标签 $\tau(w)$ 所对应的、唯一确定的叶子节点 $id_w$ 中，即不可能存在“应属于某叶节点却未被加入”或
+“被恶意加至其他叶节点”的情形。因此，可能的遗漏仅有两类。
+
+\begin{itemize}
+    \item \textbf{正确叶子节点内恶意删减结果集}：
+    SP 按陷门定位到叶子节点 $id_w$，拿到合法完整集合 $S_{id_w}$，但在返回时恶意删除其中某个标识符 $id_k$，
+    使得 $R_{id_w}=S_{id_w}\setminus\{id_k\}$。DU 收到后，通过 $h=H(id_w\parallel acc(R_{id_w}))$ 另计算叶子哈希，
+    并沿路径逐层计算，所得根摘要必然与区块头中记录的不一致。若要使验证通过，SP 只能伪造叶节点证明 $\Pi_{{leaf}}$，
+    故此类攻击可归约到默克尔树的安全性。
+
+    \item \textbf{集合运算过程中进行遗漏}：
+    以布尔查询为例，首先得到单个关键字的结果 $R_1$ 和 $R_2$，然后根据布尔表达式逻辑结构调用
+    $\operatorname{ACC.Prove}(R_1,\,R_2,\,\gamma,\,pk)\rightarrow(R_{\gamma},\,\Pi_{\gamma})$。
+    若 SP 在返回时故意遗漏 $R_{\gamma}$ 中的某个对象 $id_m$，则必须为错误的运算结果 $R_{\gamma}'$ 提供伪造的集合运算证明
+    $\Pi_{\gamma}'$，这又与累加器集合运算的不可伪造性相矛盾。
+\end{itemize}
 
 综上，服务端既无法伪造额外结果，也无法遗漏合法结果，本文方案满足查询结果的正确性与完备性。
 \end{proof}
 
-\subsection{隐私性分析}
+% \begin{proof}[形式化证明]
+% 定义实验 $Exp^{{qry}}_{\mathcal{A}}$ 如文中所述，其输出 $1$ 当且仅当验证通过且错误事件 $E_1\cup E_2\cup E_3$（定义~\ref{def:query-unforgeability}）之一发生。由并集界，
+% \begin{equation}
+%     \Pr[Exp^{{qry}}_{\mathcal{A}}=1] \le \Pr[E_1]+\Pr[E_2]+\Pr[E_3].
+% \end{equation}
+% $E_1$（引入不满足条件对象）归约至哈希碰撞；$E_2$（集合运算结果错误）归约至累加器伪造（定义~\ref{def:acc-security}）；$E_3$（遗漏合法对象）归约至哈希碰撞或累加器伪造。设查询至多涉及 $l$ 条认证路径、$c$ 次集合运算，则
+% \begin{equation}
+%     \Pr[E_1] \le {Adv}^{{cr}}_{H}(\lambda),\quad
+%     \Pr[E_2] \le c\cdot{Adv}^{{acc}}(\lambda),\quad
+%     \Pr[E_3] \le l\cdot{Adv}^{{cr}}_{H}(\lambda)+c\cdot{Adv}^{{acc}}(\lambda).
+% \end{equation}
+% 代入得
+% \begin{equation}
+%     \Pr[Exp^{{qry}}_{\mathcal{A}}=1] \le (l+1){Adv}^{{cr}}_{H}(\lambda)+2c{Adv}^{{acc}}(\lambda)\le\operatorname{negl}(\lambda),
+% \end{equation}
+% 故任意 PPT 对手成功伪造的概率可忽略，定理成立。
+% \end{proof}
 
-本文方案的隐私性包括查询隐私性和数据隐私性。攻击者即使观察陷门 $T_Q$、对象注册索引 $\mathcal{T}_O$、关键字认证索引 $\mathcal{T}_A$、范围认证索引 $\mathcal{T}_R$ 以及链上根摘要，也无法以不可忽略的优势恢复真实查询内容或原始数据内容。
+\subsection{查询与数据隐私性}
+
+本文方案的隐私性包括查询隐私性和数据隐私性。攻击者即使观察陷门 $T_Q$、$\mathcal{T}_O$、$\mathcal{T}_A$、$\mathcal{T}_R$ 以及链上根摘要，也无法以不可忽略的优势恢复真实查询内容或原始数据内容。
 
 \begin{definition}[查询隐私性]
 \label{def:query-privacy}
@@ -68,24 +102,44 @@
 在本文构建陷门算法中，关键字条件首先通过伪随机函数 $F(\cdot)$ 映射为标签 $\tau(w)$，再经由密文词表 $\mathcal{M}_W$ 完成编号化；范围条件则先经过前缀转换函数 $\mathbb{TR}(\cdot)$ 分解为前缀集合，再对各前缀执行相同的伪随机映射并由密文前缀表 $\mathcal{M}_P$ 完成编号化。因此，服务端在查询阶段能够从 $T_Q$ 观察到的仅是编号及认证结构中的摘要信息，而非真实关键字或原始范围边界。
 
 另一方面，$\mathcal{T}_A$ 与 $\mathcal{T}_R$ 中公开的仅为节点哈希值、对象标识符集合的认证摘要及必要证明信息，这些内容并不直接泄露查询的明文语义。若攻击者能够由 $T_Q$ 或索引公开信息恢复原始查询 $Q$，则意味着其能够进一步破坏伪随机函数 $F(\cdot)$ 的安全性或哈希函数 $H(\cdot)$ 的单向性，这与底层安全假设矛盾。因此，本文方案满足查询隐私性。
+% 设区分实验$Exp^{priv}_{\mathcal{A}}$：随机$b\gets\{0,1\}$，生成$T_{Q_b}$与公开索引交予$\mathcal{A}$，输出猜测$b'$。
+% 若$\Pr[b'=b]-\frac12$不可忽略，则可构造$\mathcal{B}$攻击$F$的伪随机性或攻击$H$的单向性，得
+% \begin{equation}
+% \Pr[Exp^{{priv}}_{\mathcal{A}}=1]-\frac12 \le {Adv}^{{prf}}_{F}(\mathcal{B}) + {Adv}^{{ow}}_{H}(\mathcal{A}') \le \operatorname{negl}(\lambda),
+% \end{equation}
+故方案满足查询隐私性。
 \end{proof}
+
+
 
 \begin{definition}[数据隐私性]
 \label{def:data-privacy}
 对于任意概率多项式时间对手，若其在观察认证索引结构 $\mathcal{T}_O$、$\mathcal{T}_A$ 与 $\mathcal{T}_R$ 及相关摘要信息后，恢复原始数据对象 $o_i$ 的成功概率是可忽略的，则称本文方案满足数据隐私性。
 \end{definition}
-
 \begin{proof}
-在索引构建过程中，对象 $o_i$ 的关键字集合 $\mathcal{K}(o_i)$ 与数值属性 $\mathsf{val}(o_i)$ 并不以明文形式直接写入认证索引。系统公开的主要是经伪随机映射、前缀转换和哈希处理后的编号、摘要及认证信息。因此，攻击者即使能够观察 $\mathcal{T}_O$、$\mathcal{T}_A$ 与 $\mathcal{T}_R$ 的结构，也无法由这些编码值与摘要值直接恢复对象 $o_i$ 的原始内容。
+在索引构建过程中，对象 $o_i$ 的关键字集合 $\mathcal{K}(o_i)$ 与数值属性 $V(o_i)$ 并不以明文形式直接写入认证索引。系统公开的主要是经伪随机映射、前缀转换和哈希处理后的编号、摘要及认证信息。因此，攻击者即使能够观察 $\mathcal{T}_O$、$\mathcal{T}_A$ 与 $\mathcal{T}_R$ 的结构，也无法由这些编码值与摘要值直接恢复对象 $o_i$ 的原始内容。
 
-若攻击者能够由上述公开信息恢复 $\mathcal{K}(o_i)$ 或 $\mathsf{val}(o_i)$，则意味着其能够逆推出伪随机映射、前缀转换后的隐藏关系，或破坏哈希函数的安全性，这与底层安全假设相矛盾。因此，本文方案满足数据隐私性。
+若攻击者能够由上述公开信息恢复 $\mathcal{K}(o_i)$ 或 $V(o_i)$，则意味着其能够逆推出伪随机映射、前缀转换后的隐藏关系，或破坏哈希函数的安全性，这与底层安全假设相矛盾。因此，本文方案满足数据隐私性。
+% 设$\mathcal{A}$观察公开索引并企图恢复明文关键字$w$或前缀$p$。
+% 构造$\mathcal{B}$攻击$F$的伪随机性；若$\mathcal{A}$由对象承诺反推内容，则攻击$H$的单向性或抗碰撞性；链下密文数据还受对称加密的语义安全保护。
+% 综上，
+% \begin{equation}
+% \Pr[\mathcal{A}\text{ 成功}] \le {Adv}^{{prf}}_{F}(\mathcal{B}) + {Adv}^{{ow}}_{H}(\mathcal{A}_1) + {Adv}^{{cr}}_{H}(\mathcal{A}_2) + {Adv}^{{IND-CPA}}_{{SE}}(\mathcal{A}_3) \le \operatorname{negl}(\lambda),
+% \end{equation}
+% 故方案满足数据隐私性。
 \end{proof}
 
-\section{复杂度分析}
-为从理论上比较本文实验中各方案的计算开销，下面对 VSCC 与 Wang 等人的 vChain+ \cite{Wang2022vchain+} 两种方案进行统一分析。本文仅统计主导计算时间的密码学运算与主要索引遍历开销，对常数级异或、字符串比较及普通哈希操作不单独展开。
+\section{功能对比}
+表~\ref{tab:feature-comp} 展示了 VSCC 与 Wang 等人的 vChain+ \cite{Wang2022vchain+} 在功能方面的对比。可以看到，二者皆具备区块链上布尔查询、范围查询与结果可验证能力。核心差异在于 VSCC 支持隐私保护，而 vChain+ 只能在明文环境下工作。
+\input{tables/feature.tex}
 
-其中，$E$ 表示一次指数运算时间，$P$ 表示一次配对运算时间，$q$ 表示滑动窗口内允许注册的最大对象编号范围，$m$ 表示单个对象平均关键字数，$r$ 表示单个对象平均前缀数，$c$ 表示参与外层布尔组合的原子条件数，$S_j$ 表示第 $j$ 个范围原子条件对应的最小覆盖前缀集合，$|R|$ 表示最终结果集大小。
+% \section{复杂度分析}
+% 为从理论上比较本文实验中各方案的计算开销，下面对 VSCC 与 vChain+ 两种方案进行统一分析。本文仅统计主导计算时间的密码学运算与主要索引遍历开销，对常数级异或、字符串比较及普通哈希操作不单独展开。
 
-\input{tables/theory_compare.tex}
+% 其中，$E$ 表示一次指数运算时间，$P$ 表示一次配对运算时间，$q$ 表示滑动窗口内允许注册的最大对象编号范围，$m$ 表示单个对象平均关键字数，$r$ 表示单个对象平均前缀数，$c$ 表示参与外层布尔组合的原子条件数，$S_j$ 表示第 $j$ 个范围原子条件对应的最小覆盖前缀集合，$|R|$ 表示最终结果集大小。
+
+% \input{tables/theory_compare.tex}
 \section{本章小结}
-本章对VSCC框架的安全性与计算复杂度进行了分析。安全性方面，证明了累加器的不可伪造性、验证查询的不可伪造性，以及查询隐私性与数据隐私性。复杂度方面，主要对比了VSCC框架与vChain+方案在核心算法上的时间复杂度。对比结果表明，受前缀分解机制的影响，VSCC在范围查询与验证处理上的开销将显著高于vChain+，而布尔查询的开销则基本处于同一数量级。
+本章对 VSCC 的安全性、功能和计算复杂度进行了分析。安全性方面，证明了累加器不可伪造性、查询结果不可伪造性，以及查询隐私性与数据隐私性。功能方面对比了 VSCC 与 vChain+ 的查询能力和隐私保护能力。
+% 复杂度方面，主要对比了 VSCC 与 vChain+ 在核心算法上的时间复杂度。对比结果表明，受前缀分解机制的影响，VSCC 在范围查询与验证处理上的开销将显著高于 vChain+，而布尔查询的开销则基本处于同一数量级。
+

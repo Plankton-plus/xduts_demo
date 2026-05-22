@@ -1,212 +1,665 @@
-\chapter{实验分析}
-本章承接第五章的复杂度分析，设计了实验测试部分。首先说明了实验的测试环境与配置、开发环境、数据集及测试指标，随后给出区块生成效率以及查询与验证效率的实验结果与分析。
-\section{测试环境}
-实验平台配置如下：
-\begin{itemize}
-    \item CPU：英特尔 第十一代酷睿i5-11300H @3.10GHz
-    \item 内存：16GB
-    \item 操作系统：Win11 Home China 25H2 64位
-    \item 开发语言与工具：RustRover
-    \item 数据处理相关库：secrets、hashlib、math
-    \item 核心实现与性能测试使用 Rust。
-\end{itemize}
-
-% \section{数据集与测试方案}
-
+﻿% ==== Previous experiments.tex content commented out by Codex ====
+% \chapter{实验评估}
+% 本章承接第五章的复杂度分析，对 VSCC 与 vChain+ 的实际性能进行实验评估。首先说明实验测试环境、数据集与测试指标，随后从 ADS 构建开销、查询与验证开销以及 VO 大小三个方面给出实验结果与分析。
+% \section{测试环境}
+% 实验平台配置为英特尔第十一代酷睿 i5-11300H @ 3.10GHz 处理器、16GB 内存，操作系统为 Win11 Home China 25H2 64 位；开发环境采用 RustRover，核心实现与性能测试使用 Rust 完成，数据处理过程中使用 secrets、hashlib、math 等相关库。
+%
+% % \section{数据集与测试方案}
+%
+% % \subsection{数据集}
+% % 实验采用系统自构造测试数据集，共包含 2000 个区块，每个区块最多包含 4 个数据对象。实验中，关键字词表大小设置为 6，前缀词表大小设置为 31，数值属性前缀编码位长设置为 4 bit，树结构扇出设置为 4，累加器参数设置为 $q=256$。
+%
+% % 为考察滑动窗口大小对索引构建开销的影响，本文分别取时间窗口大小为 2、4、8、16 和 32 个区块。为考察不同查询任务下的系统性能，进一步设置了五类典型查询，即单关键字查询（single）、布尔合取查询（and）、布尔析取查询（or）、一维范围查询（range）以及二维范围查询（range\_2d）。上述查询类型统一用于比较 VSCC 与 vChain+ 在不同任务场景下的性能差异。
+%
+% % \subsection{测试指标}
+% % 为了全面评估所提方案的构建效率、查询效率以及验证代价，本文选取以下测试指标：
+% % \begin{enumerate}[label=(\arabic*)]
+% %     \item \textbf{ADS生成时间}：表示系统在给定时间窗口下，为每个新区块构建认证数据结构（Authenticated Data Structure, ADS）所需的平均时间，用于衡量索引构建阶段的时间开销。
+% %     \item \textbf{ADS块均大小}：表示每个区块对应 ADS 的平均存储开销，用于衡量索引结构的空间代价。
+% %     \item \textbf{查询时间}：表示服务端在接收到查询请求后，完成索引检索、结果组织以及验证对象生成所需的时间，用于衡量查询执行效率。
+% %     \item \textbf{验证时间}：表示用户对返回结果及其验证对象进行完整性验证所需的时间，用于衡量查询结果验证代价。
+% %     \item \textbf{VO大小}：表示不同查询类型下验证对象（Verification Object, VO）的大小，用于衡量查询返回证明的通信开销。
+% % \end{enumerate}
+% % 需要说明的是，由于不同方案和不同查询类型下的性能差异跨度较大，图中纵坐标均采用对数坐标进行展示，以便更清晰地反映各方案之间的数量级差异。
+%
+% % \subsection{测试结果}
+%
+% % \subsubsection{ADS构建开销分析}
+% % 综合图\ref*{fig:ads_generation}可以看出，在当前实验参数下，VSCC 与 vChain+ 的 ADS 构建时间整体处于同一数量级，且随时间窗口增大变化均较为平缓；其中 VSCC 略高于 vChain+，但差距并不显著。原因在于两种方案的对象注册索引均采用相同的 ObjReg 更新方式，因此该部分开销基本一致。关键字索引部分，VSCC 的 AttDigest 与 vChain+ 的 SWA-Trie 均主要受对象平均关键字数 $m$ 驱动，单对象更新代价接近。范围索引部分，VSCC 需要将数值属性展开为前缀集合并更新 RngDigest，而 vChain+ 需要沿范围树路径执行更新；在本文参数设置下，前缀编码位长为 4 bit、树扇出为 4、累加器参数 $q=256$，此时 VSCC 中单对象范围更新对应的前缀展开规模约为 $r\approx 4$，而 vChain+ 中范围树更新深度约为 $\log_f q=\log_4 256=4$，因此两者在范围索引构建上的理论主导代价也较为接近。
+%
+% % 在空间开销方面，VSCC 的 ADS 块均大小整体高于 vChain+，其主要差异来自范围索引结构。VSCC 的 RngDigest 面向固定前缀词表构造，整体形状较为稳定，其大小更多受前缀词表规模影响，而与窗口内实际出现的数值分布关联较弱；相较之下，vChain+ 的范围索引由窗口内实际覆盖的值域决定。在本文测试集中，数值属性值域较小，因此 vChain+ 的范围索引结构天然更为紧凑，从而表现出更低的块均存储开销。
+%
+% % \begin{figure}[ht]
+% %     \centering
+%
+% %     \begin{minipage}[b]{0.45\textwidth}
+% %         \centering
+% %         \includegraphics[width=\textwidth]{figures/fig1a_ads_generation_time.png}
+% %         \vspace{2pt}
+% %         {\small (a)ADS构建时间}
+% %     \end{minipage}
+% %     \hfill
+% %     \begin{minipage}[b]{0.45\textwidth}
+% %         \centering
+% %         \includegraphics[width=\textwidth]{figures/fig1b_ads_size.png}
+% %         \vspace{2pt}
+% %         {\small (b)ADS大小}
+% %     \end{minipage}
+% %     \caption{不同时间窗口下 ADS 构建开销对比}
+% %     \label{fig:ads_generation}
+% % \end{figure}
+% % \subsubsection{查询与验证开销分析}
+%
+% % 对于单关键字与布尔关键字查询，尽管 VSCC 与 vChain+ 底层均使用累加器支持集合证明，但两者在中间结果组织方式、集合运算次序和候选集规模上并不相同，因此实际查询时间可能出现较大差异。特别是累加器证明生成开销与输入集合规模密切相关；当中间集合较大或并、交运算顺序不利时，证明生成时间会显著上升。vChain+ 原方案还进一步引入了查询计划优化、最终并操作本地化以及空集剪枝等优化手段，这些机制会继续放大实现层面的性能差异。
+%
+% % 对于范围查询，VSCC 需要先将区间条件分解为最小覆盖前缀集合，再执行前缀对应结果集的并运算，并在外层与其他条件继续组合，因此其查询代价不仅取决于原子条件个数，还与前缀覆盖集合规模 $\sum_j(|S_j|-1)$ 直接相关；这与表 5.1 中 VSCC 查询与验证复杂度包含额外前缀合并项的分析是一致的。相较之下，vChain+ 直接基于范围树进行定位，当前实验数据下表现出更低的一维范围查询开销。
+%
+% % 此外，二维范围查询虽然可以视为两次一维范围处理的组合，但其实际开销并不必然是一维范围查询的简单两倍。原因在于，增加一个维度约束后，中间候选集合往往显著收缩，而累加器证明生成代价与输入集合大小密切相关，因此第二维带来的候选集压缩可能抵消部分额外操作开销。这也解释了为何实验中 range\_2d 相比 range 并未继续按比例拉大两方案间差距。
+%
+% % \begin{figure}[ht]
+% %     \centering
+% %     \begin{minipage}[b]{0.45\textwidth}
+% %         \centering
+% %         \includegraphics[width=\textwidth]{figures/fig2b_query_time.png}
+% %         \vspace{2pt}
+% %         {\small (a)不同类型下查询时间对比}
+% %     \end{minipage}
+% %     \hfill
+% %     \begin{minipage}[b]{0.45\textwidth}
+% %         \centering
+% %         \includegraphics[width=\textwidth]{figures/fig2c_verification_time.png}
+% %         \vspace{2pt}
+% %         {\small (b)不同类型下验证时间对比}
+% %     \end{minipage}
+%
+% %     \caption{不同查询类型下查询处理开销对比}
+% %     \label{fig:query_breakdown}
+% % \end{figure}
+%
+% % \subsubsection{VO大小分析}
+% % 如图~\ref{fig:vo_size}所示，随着查询类型由 single 逐步扩展到 and、or、range 以及 range\_2d，
+% % 两种方案的 VO 大小总体上均呈增长趋势。
+% % 这说明随着查询语义复杂度提升，系统需要返回更多中间证明信息与认证路径，从而导致验证对象规模增加。
+%
+% % 进一步比较可以发现，在 single、and、or 以及 range 查询中，VSCC 的 VO 普遍小于 vChain+。
+% % 其原因在于，VSCC 采用完全平衡的多叉认证树结构，在实验参数下树高较低，认证路径较短，且部分集合关系可以通过累加器证明进行压缩表达，
+% % 因此返回的证明对象更加紧凑；相比之下，vChain+ 在查询过程中通常需要返回更多路径节点信息与中间认证结果，从而带来更高的通信开销。
+% % 在二维范围查询下，两种方案的 VO 大小均进一步增加，但 VSCC 整体仍保持较好的紧凑性。
+% % 这表明，VSCC 在证明对象压缩方面具有较明显优势，而 vChain+ 则更多体现为查询执行结构上的稳定性。
+%
+% % \begin{figure}[ht]
+% % \centering
+% % \includegraphics[width=0.65\textwidth]{figures/fig3_vo_size.png}
+% % \caption{不同查询类型下验证对象 VO 大小对比}
+% % \label{fig:vo_size}
+% % \end{figure}
+%
+% % 综合图~\ref{fig:query_breakdown}与图~\ref{fig:vo_size}可以看出，VSCC 与 vChain+ 在“查询时间—验证时间—证明大小”之间体现出不同的权衡关系：VSCC 在布尔类查询和 VO 压缩方面表现更为突出，而 vChain+ 在部分范围类查询中具有更低的执行或验证开销。总体而言，VSCC 更强调证明紧凑性与布尔查询效率，vChain+ 则在构建代价和部分范围查询性能方面具有一定优势。
+%
+% % \section{本章小结}
+% % 本章基于自构造区块链数据集，对 VSCC 和 vChain+ 两种方案在索引构建、查询处理和结果验证三个阶段的性能进行了实验分析。实验结果表明：在 ADS 构建阶段，vChain+ 具有更低的时间与空间开销，而 VSCC 的构建代价相对更高；在查询阶段，VSCC 在单关键字查询和部分布尔查询中表现较好，vChain+ 在部分范围查询中更具优势；在验证阶段，VSCC 在布尔类查询上的验证效率较高，同时其 VO 规模整体小于 vChain+，说明其在通信开销控制方面具有一定优势。总体而言，VSCC 在支持多类型查询的同时，在布尔查询效率和证明紧凑性方面表现出较好的综合性能，而 vChain+ 则在索引构建成本和部分范围查询场景中展现出更高效率。
+%
+% \section{数据集与测试指标}
+%
 % \subsection{数据集}
-% 实验采用系统自构造测试数据集，共包含 2000 个区块，每个区块最多包含 4 个数据对象。实验中，关键字词表大小设置为 6，前缀词表大小设置为 31，数值属性前缀编码位长设置为 4 bit，树结构扇出设置为 4，累加器参数设置为 $q=256$。
-
-% 为考察滑动窗口大小对索引构建开销的影响，本文分别取时间窗口大小为 2、4、8、16 和 32 个区块。为考察不同查询任务下的系统性能，进一步设置了五类典型查询，即单关键字查询（single）、布尔合取查询（and）、布尔析取查询（or）、一维范围查询（range）以及二维范围查询（range\_2d）。上述查询类型统一用于比较 VSCC 与 vChain+ 在不同任务场景下的性能差异。
-
+% 本节在两个真实数据集上评估 VSCC 与 vChain+，并保证两者使用相同的数据集、相同的查询工作负载以及相同的测试设置。
+% \begin{itemize}
+%     \item \textbf{4SQ}\footnote{4SQ 原始签到数据来源于 Dingqi Yang 发布的 Foursquare Global-scale Check-in Dataset，数据集主页：\url{https://sites.google.com/site/yangdingqi/home/foursquare-dataset}。}：经处理后的 4SQ 数据集包含 $79\,999$ 条签到记录，共组织为 $2\,000$ 个块。每条记录表示为<时间戳，[经度，纬度]，地点关键字>。
+%     \item \textbf{ETH}\footnote{ETH 原始交易数据抽取自以 2018 年 12
+% 月17 日至2018 年 12 月 26 日的以太坊主网链上数据。以太坊历史区块和交易可通过Google Cloud 提供的 Ethereum BigQuery public dataset：\url{https://cloud.google.com/blog/products/data-analytics/ethereum-bigquery-public-dataset-smart-contract-analytics}。}：经处理后的 ETH 数据集包含 $68\,000$ 条交易记录，共组织为 $2\,000$ 个块。每条记录表示为<时间戳，[转账金额]，{发送方地址，接收方地址}>。
+% \end{itemize}
+% 考虑复杂度分析和预实验环节中，窗口大小对实验对比无显著影响，故固定滑动窗口大小为 2，累加器参数为 $q=256$，认证结构扇出为 4，4SQ 前缀深度为 15 bit，ETH 前缀深度为 12 bit，每组查询重复 5 次。
+%
+%
 % \subsection{测试指标}
-% 为了全面评估所提方案的构建效率、查询效率以及验证代价，本文选取以下测试指标：
+% 为了从构建、查询与验证三个阶段全面评估 VSCC 与 vChain+ 的性能，本文选取如下指标：
 % \begin{enumerate}[label=(\arabic*)]
-%     \item \textbf{ADS生成时间}：表示系统在给定时间窗口下，为每个新区块构建认证数据结构（Authenticated Data Structure, ADS）所需的平均时间，用于衡量索引构建阶段的时间开销。
-%     \item \textbf{ADS块均大小}：表示每个区块对应 ADS 的平均存储开销，用于衡量索引结构的空间代价。
-%     \item \textbf{查询时间}：表示服务端在接收到查询请求后，完成索引检索、结果组织以及验证对象生成所需的时间，用于衡量查询执行效率。
-%     \item \textbf{验证时间}：表示用户对返回结果及其验证对象进行完整性验证所需的时间，用于衡量查询结果验证代价。
-%     \item \textbf{VO大小}：表示不同查询类型下验证对象（Verification Object, VO）的大小，用于衡量查询返回证明的通信开销。
+%     \item \textbf{ADS 生成时间}：表示系统在给定时间窗口下，为每个新区块构建认证数据结构（Authenticated Data Structure，ADS）所需的平均时间。
+%     \item \textbf{ADS 块均大小}：表示每个区块对应 ADS 的平均存储开销。
+%     \item \textbf{查询时间}：表示服务端在接收到查询请求后，完成索引定位和验证对象生成所需的平均时间。
+%     \item \textbf{验证时间}：表示用户对查询结果及其验证对象进行完整性验证所需的平均时间。
+%     \item \textbf{VO 大小}：表示 VO 的编码大小，仅统计认证路径、累加器证明及中间证明等证明性开销。
 % \end{enumerate}
-% 需要说明的是，由于不同方案和不同查询类型下的性能差异跨度较大，图中纵坐标均采用对数坐标进行展示，以便更清晰地反映各方案之间的数量级差异。
-
-% \subsection{测试结果}
-
-% \subsubsection{ADS构建开销分析}
-% 综合图\ref*{fig:ads_generation}可以看出，在当前实验参数下，VSCC 与 vChain+ 的 ADS 构建时间整体处于同一数量级，且随时间窗口增大变化均较为平缓；其中 VSCC 略高于 vChain+，但差距并不显著。原因在于两种方案的对象注册索引均采用相同的 ObjReg 更新方式，因此该部分开销基本一致。关键字索引部分，VSCC 的 AttDigest 与 vChain+ 的 SWA-Trie 均主要受对象平均关键字数 $m$ 驱动，单对象更新代价接近。范围索引部分，VSCC 需要将数值属性展开为前缀集合并更新 RngDigest，而 vChain+ 需要沿范围树路径执行更新；在本文参数设置下，前缀编码位长为 4 bit、树扇出为 4、累加器参数 $q=256$，此时 VSCC 中单对象范围更新对应的前缀展开规模约为 $r\approx 4$，而 vChain+ 中范围树更新深度约为 $\log_f q=\log_4 256=4$，因此两者在范围索引构建上的理论主导代价也较为接近。
-
-% 在空间开销方面，VSCC 的 ADS 块均大小整体高于 vChain+，其主要差异来自范围索引结构。VSCC 的 RngDigest 面向固定前缀词表构造，整体形状较为稳定，其大小更多受前缀词表规模影响，而与窗口内实际出现的数值分布关联较弱；相较之下，vChain+ 的范围索引由窗口内实际覆盖的值域决定。在本文测试集中，数值属性值域较小，因此 vChain+ 的范围索引结构天然更为紧凑，从而表现出更低的块均存储开销。
-
-% \begin{figure}[ht]
-%     \centering
-
-%     \begin{minipage}[b]{0.45\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figures/fig1a_ads_generation_time.png}
-%         \vspace{2pt}
-%         {\small (a)ADS构建时间}
-%     \end{minipage}
-%     \hfill
-%     \begin{minipage}[b]{0.45\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figures/fig1b_ads_size.png}
-%         \vspace{2pt}
-%         {\small (b)ADS大小}
-%     \end{minipage}
-%     \caption{不同时间窗口下 ADS 构建开销对比}
-%     \label{fig:ads_generation}
-% \end{figure}
-% \subsubsection{查询与验证开销分析}
-
-% 对于单关键字与布尔关键字查询，尽管 VSCC 与 vChain+ 底层均使用累加器支持集合证明，但两者在中间结果组织方式、集合运算次序和候选集规模上并不相同，因此实际查询时间可能出现较大差异。特别是累加器证明生成开销与输入集合规模密切相关；当中间集合较大或并、交运算顺序不利时，证明生成时间会显著上升。vChain+ 原方案还进一步引入了查询计划优化、最终并操作本地化以及空集剪枝等优化手段，这些机制会继续放大实现层面的性能差异。
-
-% 对于范围查询，VSCC 需要先将区间条件分解为最小覆盖前缀集合，再执行前缀对应结果集的并运算，并在外层与其他条件继续组合，因此其查询代价不仅取决于原子条件个数，还与前缀覆盖集合规模 $\sum_j(|S_j|-1)$ 直接相关；这与表 5.1 中 VSCC 查询与验证复杂度包含额外前缀合并项的分析是一致的。相较之下，vChain+ 直接基于范围树进行定位，当前实验数据下表现出更低的一维范围查询开销。
-
-% 此外，二维范围查询虽然可以视为两次一维范围处理的组合，但其实际开销并不必然是一维范围查询的简单两倍。原因在于，增加一个维度约束后，中间候选集合往往显著收缩，而累加器证明生成代价与输入集合大小密切相关，因此第二维带来的候选集压缩可能抵消部分额外操作开销。这也解释了为何实验中 range\_2d 相比 range 并未继续按比例拉大两方案间差距。
-
-% \begin{figure}[ht]
-%     \centering
-%     \begin{minipage}[b]{0.45\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figures/fig2b_query_time.png}
-%         \vspace{2pt}
-%         {\small (a)不同类型下查询时间对比}
-%     \end{minipage}
-%     \hfill
-%     \begin{minipage}[b]{0.45\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figures/fig2c_verification_time.png}
-%         \vspace{2pt}
-%         {\small (b)不同类型下验证时间对比}
-%     \end{minipage}
-
-%     \caption{不同查询类型下查询处理开销对比}
-%     \label{fig:query_breakdown}
-% \end{figure}
-
-% \subsubsection{VO大小分析}
-% 如图~\ref{fig:vo_size}所示，随着查询类型由 single 逐步扩展到 and、or、range 以及 range\_2d，
-% 两种方案的 VO 大小总体上均呈增长趋势。
-% 这说明随着查询语义复杂度提升，系统需要返回更多中间证明信息与认证路径，从而导致验证对象规模增加。
-
-% 进一步比较可以发现，在 single、and、or 以及 range 查询中，VSCC 的 VO 普遍小于 vChain+。
-% 其原因在于，VSCC 采用完全平衡的多叉认证树结构，在实验参数下树高较低，认证路径较短，且部分集合关系可以通过累加器证明进行压缩表达，
-% 因此返回的证明对象更加紧凑；相比之下，vChain+ 在查询过程中通常需要返回更多路径节点信息与中间认证结果，从而带来更高的通信开销。
-% 在二维范围查询下，两种方案的 VO 大小均进一步增加，但 VSCC 整体仍保持较好的紧凑性。
-% 这表明，VSCC 在证明对象压缩方面具有较明显优势，而 vChain+ 则更多体现为查询执行结构上的稳定性。
-
+%
+% 需要说明的是，由于不同方案和不同查询类型下的性能差异跨度较大，图中纵坐标均采用对数坐标展示，以便更清晰地反映两种方案在不同指标上的数量级差异。
+%
+% \section{实验结果与分析}
+%
+% \subsection{ADS 构建开销}
+% 表~\ref{tab:ads_build} 比较了 VSCC 与 vChain+ 在 ETH 和 4SQ 数据集上的 ADS 构建时间与存储开销。可以看到，两种方案的构建时间大致处在同一数量级，但存储开销差异较大。VSCC 的索引规模明显高于 vChain+，在两个数据集上均高出两个数量级以上。
+%
+% 这一差异主要来自两类索引结构的设计方式。VSCC 在构建阶段需要面向整个前缀空间 $\mathcal{P}$ 和全局词表 $\mathcal{W}$ 建立认证索引，其空间复杂度为 $O(|\mathcal{P}| + |\mathcal{W}|)$。以 4SQ 数据集为例，数值属性对应的前缀空间大小达到 $65\,535$，因此 RngDigest 的存储开销增加到约 $59\,765$ KB。vChain+ 的 SWA-B+ 树则只维护滑动窗口中实际出现的数据节点，不需要为空前缀或未出现词项额外保留完整认证结构，所以在存储方面更紧凑。
+%
+% \input{tables/ADS_build.tex}
+%
+% \subsection{查询与验证开销}
+% ETH 与 4SQ 数据集上不同查询类型的处理开销分别如图~\ref{fig:eth_breakdown} 和图~\ref{fig:fsq_breakdown} 所示，其中左图表示查询时间，右图表示验证时间。对于单关键字（single）、合取（AND）和析取（OR）三类关键字查询，VSCC 与 vChain+ 的查询时间和验证时间差别不大，基本处在同一数量级。这说明，在普通关键字查询场景下，VSCC 并没有引入明显额外代价。
+%
+% 范围查询的结果则更能体现两种结构的差异。在一维范围查询中，vChain+ 的优势非常明显。ETH 数据集上，vChain+ 的查询时间为 0.0014 s，而 VSCC 为 0.153 s；4SQ 数据集上，二者分别为 0.0011 s 和 0.172 s，相差接近两个数量级。原因在于，VSCC 需要先将范围 $\mathcal{R}=[\alpha,\beta]$ 分解为若干覆盖前缀，再分别访问这些前缀对应的倒排索引，并通过密码学累加器合并多个结果集合。该过程包含较多指数运算，因而查询代价较高。vChain+ 使用的 B+ 树本身更适合处理一维范围查询，查询时可以根据节点区间与目标区间的包含或相交关系进行剪枝，跳过大量无关子树，也不需要额外生成复杂的并集证明，因此查询时间更短。
+%
+% 在二维范围查询中，vChain+ 仍然快于 VSCC，但优势收窄到约 10 倍。这里的主要原因是，vChain+ 需要在两个维度上分别执行 B+ 树查询，然后对两个候选结果集求交。累加器交集运算的复杂度为 $O(N_1 \cdot N_2)$，对中间结果集规模较为敏感。随着查询维度增加，命中对象数量下降，交集运算逐渐成为主要开销。此时，vChain+ 在单维 B+ 树扫描上的优势会被后续集合运算部分抵消，而 VSCC 的多前缀并集计算也受到类似瓶颈影响，因此二者差距有所缩小。
+%
+% 验证时间与查询时间呈现出相近趋势。由图~\ref{fig:eth_breakdown} 和图~\ref{fig:fsq_breakdown} 右图可见，两种方案在关键字查询上的验证代价比较接近；在范围查询中，VSCC 的验证时间相对更高。这表明 VSCC 的主要开销并不来自关键字认证过程，而是集中在范围查询所需的前缀分解、集合合并以及相应证明生成与验证过程。
+%
+% 值得注意的是，虽然 vChain+ 在查询效率上优于 VSCC，但是 vChain+ 中所有操作均在明文上进行，没有对链上数据存储和查询进行隐私保护。而 VSCC 采用基于伪随机函数的词表映射方法，在完整保留 vChain+ 所有功能的同时，还实现了对数据存储和查询的隐私保护。并且在万条数据集中，VSCC 在多数查询场景下仍保持 0.1 s 量级的查询开销，具有一定的实用性。因此，VSCC 在安全和效率之间取得了较好的平衡。
+%
 % \begin{figure}[ht]
 % \centering
-% \includegraphics[width=0.65\textwidth]{figures/fig3_vo_size.png}
-% \caption{不同查询类型下验证对象 VO 大小对比}
-% \label{fig:vo_size}
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_eth_query.png}
+% \caption*{\zihao{5} (a) ETH数据集查询时间对比}
+% \label{fig:eth_query}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_eth_verify.png}
+% \caption*{\zihao{5} (b) ETH数据集验证时间对比}
+% \label{fig:eth_verify}
+% \end{minipage}
+% \caption{ETH数据集上不同查询类型的处理开销对比}
+% \label{fig:eth_breakdown}
 % \end{figure}
-
-% 综合图~\ref{fig:query_breakdown}与图~\ref{fig:vo_size}可以看出，VSCC 与 vChain+ 在“查询时间—验证时间—证明大小”之间体现出不同的权衡关系：VSCC 在布尔类查询和 VO 压缩方面表现更为突出，而 vChain+ 在部分范围类查询中具有更低的执行或验证开销。总体而言，VSCC 更强调证明紧凑性与布尔查询效率，vChain+ 则在构建代价和部分范围查询性能方面具有一定优势。
-
+%
+% \begin{figure}[ht]
+% \centering
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_fsq_query.png}
+% \caption*{\zihao{5} (a) 4SQ数据集查询时间对比}
+% \label{fig:fsq_query}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_fsq_verify.png}
+% \caption*{\zihao{5} (b) 4SQ数据集验证时间对比}
+% \label{fig:fsq_verify}
+% \end{minipage}
+% \caption{4SQ数据集上不同查询类型的处理开销对比}
+% \label{fig:fsq_breakdown}
+% \end{figure}
+%
+%
+% \subsection{验证对象大小}
+%
+% 不同查询类型下两种方案的 VO 大小如图~\ref{fig:vo_breakdown} 所示。对于关键字查询，VSCC 的 VO 大小与 vChain+ 基本相当，在个别场景下还略小。例如，在 4SQ 数据集的 OR 查询中，VSCC 的 VO 大小为 2.945 KB，vChain+ 为 3.109 KB。也就是说，在关键字查询中，VSCC 的认证信息并没有明显膨胀。
+%
+% 但在范围查询下，VSCC 的 VO 明显大于 vChain+。ETH 数据集上，VSCC 与 vChain+ 的 VO 大小分别为 24.5 KB 和 7.0 KB；4SQ 数据集上，二者分别为 16.0 KB 和 7.5 KB。造成这一结果的原因是，VSCC 为了证明范围查询结果完整性，不仅需要给出最终并集运算的累加器证明，还要为每个覆盖前缀提供来自 RngDigest 的默克尔认证路径。一个范围条件通常会被拆分为多个前缀查询，因此最终 VO 实际上由多组证明共同组成。相比之下，vChain+ 的 SWA-B+ 树只需围绕查询区间给出相应子树证明，证明结构更集中，体积也更小。
+%
+% \begin{figure}[ht]
+% \centering
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_eth_vo.png}
+% \caption*{\zihao{5} (a) ETH数据集VO大小对比}
+% \label{fig:eth_vo}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[b]{0.48\textwidth}
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_fsq_vo.png}
+% \caption*{\zihao{5} (b) 4SQ数据集VO大小对比}
+% \label{fig:fsq_vo}
+% \end{minipage}
+% \caption{VO 大小对比}
+% \label{fig:vo_breakdown}
+% \end{figure}
+%
 % \section{本章小结}
-% 本章基于自构造区块链数据集，对 VSCC 和 vChain+ 两种方案在索引构建、查询处理和结果验证三个阶段的性能进行了实验分析。实验结果表明：在 ADS 构建阶段，vChain+ 具有更低的时间与空间开销，而 VSCC 的构建代价相对更高；在查询阶段，VSCC 在单关键字查询和部分布尔查询中表现较好，vChain+ 在部分范围查询中更具优势；在验证阶段，VSCC 在布尔类查询上的验证效率较高，同时其 VO 规模整体小于 vChain+，说明其在通信开销控制方面具有一定优势。总体而言，VSCC 在支持多类型查询的同时，在布尔查询效率和证明紧凑性方面表现出较好的综合性能，而 vChain+ 则在索引构建成本和部分范围查询场景中展现出更高效率。
+% 本章基于真实数据集 ETH 和 4SQ，对 VSCC 方案与 vChain+ 在索引构建、查询处理和结果验证三个阶段的性能进行了系统评估。实验结果表明，VSCC 在关键字查询场景下能够保持与 vChain+ 相近的查询和验证效率，但在 ADS 存储开销和范围查询效率方面明显弱于 vChain+。其主要原因在于，VSCC 采用完整前缀空间构建 RngDigest，并在范围查询过程中需要对多个前缀结果执行累加器并集证明，从而显著增加了服务端认证索引存储、查询时间和 VO 大小。总体而言，本文方案并非在所有性能指标上优于对比方案，而是在密文环境下统一支持关键字查询、布尔查询与范围查询，并通过实验揭示了该功能扩展带来的存储与计算代价。实验结果与理论复杂度分析结论一致，也说明 RngDigest 是后续优化的主要瓶颈。
+% ==== End of previous experiments.tex content ====
 
-\section{数据集与测试方案}
+% ==== Codex generated experiments chapter: latest VSCC/vChain+ results ====
+\chapter{实验评估}
+本章结合第五章的复杂度分析，对 VSCC 与 vChain+ 进行实验评估。所有结果均按同名结果表和相同参数组合配对比较。在全部 121 组可比实验中，两种方案返回的结果规模完全一致，因此性能差异主要来自索引结构、查询执行方式和证明生成方式。
+
+\section{实验设置}
+\subsection{测试环境}
+实验平台配置为英特尔第十一代酷睿 i5-11300H @ 3.10GHz 处理器、16GB 内存，操作系统为 Win11 Home China 25H2 64 位；开发环境采用 RustRover，核心实现与性能测试使用 Rust 完成，数据处理过程中使用 secrets、hashlib、math 等相关库。
 
 \subsection{数据集}
-本节在两个真实数据集上评估 VSCC 与 vChain+，并保证两者使用相同的数据集、相同的查询工作负载以及相同的测试设置。
+本节采用两个真实数据集进行测试，并保证 VSCC 与 vChain+ 使用相同的查询工作负载和参数设置。
 \begin{itemize}
-    \item \textbf{4SQ}：我们处理后的 4SQ 数据集包含 800,000 条签到记录，共组织为 20,001 个块。每条记录表示为<时间戳，[经度，维度]，地点关键字>。由于它是二维数据集，因此除了关键字查询和一维范围查询外，我们还额外测试二维范围查询。
-    \item \textbf{ETH}：我们处理后的 ETH 数据集包含 679,999 条交易记录，共组织为 20,000 个块。每条记录表示为<时间戳，[转账金额]，{发送方地址，接收方地址}>。该数据集是一维数据集，用于测试关键字查询和一维范围查询。
+    \item \textbf{4SQ}\footnote{4SQ 原始签到数据来源于 Dingqi Yang 发布的 Foursquare Global-scale Check-in Dataset，数据集主页：\url{https://sites.google.com/site/yangdingqi/home/foursquare-dataset}。}：经处理后的 4SQ 数据集包含 $79\,999$ 条签到记录，共组织为 $2\,000$ 个区块。每条记录表示为<时间戳，[经度，纬度]，地点关键字>。
+    \item \textbf{ETH}\footnote{ETH 原始交易数据抽取自 2018 年 12 月 7 日至 2018 年 12 月 26 日的以太坊主网链上数据。以太坊历史区块和交易可通过 Google Cloud 提供的 Ethereum BigQuery public dataset 获取：\url{https://cloud.google.com/blog/products/data-analytics/ethereum-bigquery-public-dataset-smart-contract-analytics}。}：经处理后的 ETH 数据集包含 $68\,000$ 条交易记录，共组织为 $2\,000$ 个区块。每条记录表示为<时间戳，[转账金额]，发送方地址，接收方地址>。
 \end{itemize}
-所有实验均仅使用前 2,000 个块，因此实际测试子集分别包含 79,999 条 4SQ 记录和 68,000 条 ETH 记录。实验中固定滑动窗口大小为 2，累加器参数为 $q=256$，认证结构扇出为 4，4SQ 前缀深度为 15 bit，ETH 深度为 12 bit，每组查询重复 5 次。
 
-\subsection{测试指标}
-为了从构建、查询与验证三个阶段全面评估 VSCC 与 vChain+ 的性能，本文选取如下指标：
+\subsection{查询任务}
+实验围绕三类影响因素展开。除特别说明外，累加器参数固定为 $q=256$，认证结构扇出为 4，ETH 前缀深度为 12 bit，4SQ 前缀深度为 15 bit。
+
 \begin{enumerate}[label=(\arabic*)]
-    \item \textbf{ADS 生成时间}：表示系统在给定时间窗口下，为每个新区块构建认证数据结构（Authenticated Data Structure, ADS）所需的平均时间。
-    \item \textbf{ADS 块均大小}：表示每个区块对应 ADS 的平均存储开销。
-    \item \textbf{查询时间}：表示服务端在接收到查询请求后，完成索引定位和验证对象生成所需的平均时间。
-    \item \textbf{验证时间}：表示用户对查询结果及其验证对象进行完整性验证所需的平均时间。
-    \item \textbf{VO 大小}：表示验证对象 VO 的编码大小，仅统计认证路径、累加器证明及中间证明等证明性开销。
+    \item \textbf{关键词数量实验}：固定数据比例为 $1.000$、窗口大小 $\omega=16$，关键词数量分别取 1、2、4 和 8，关键词频率带分别取 high、medium 和 low，并分别测试 AND 与 OR 查询。绘图分析中主要展示 high 频率带结果。
+    \item \textbf{范围选择率实验}：固定数据比例为 $1.000$、窗口大小 $\omega=16$，范围选择率分别取 $0.001$、$0.01$、$0.05$、$0.10$、$0.25$ 和 $0.50$。ETH 数据集测试一维范围查询；4SQ 数据集同时测试一维范围查询和二维范围查询。
+    \item \textbf{窗口大小实验}：固定数据比例为 $1.000$，窗口大小 $\omega$ 分别取 2、4、8、16 和 32。关键词查询固定为 high 频率带二关键字查询，范围查询固定选择率为 $0.100$。该组实验同时用于评估不同 $\omega$ 下的 ADS 构建开销。
 \end{enumerate}
 
-需要说明的是，由于不同方案和不同查询类型下的性能差异跨度较大，图中纵坐标均采用对数坐标展示，以便更清晰地反映两种方案在不同指标上的数量级差异。
+\subsection{测试指标}
+实验记录以下五类指标，分别衡量索引构建、服务端查询、客户端验证和通信开销：
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{认证数据结构（Authenticated Data Structure，ADS）构建时间}：表示系统完成认证数据结构构建或更新所需的总时间，单位为秒。
+    \item \textbf{ADS 大小}：表示认证索引结构的存储开销，单位为 KB。
+    \item \textbf{查询时间}：表示服务端执行查询、组织结果并生成验证对象所需时间，单位为秒。
+    \item \textbf{验证时间}：表示客户端验证查询结果完整性与正确性所需时间，单位为秒。
+    \item \textbf{VO 大小}：表示验证对象的编码大小，单位为 KB，用于衡量通信开销。
+\end{enumerate}
+由于部分指标跨越多个数量级，图中纵坐标采用对数坐标。
 
-\subsection{ADS构建开销分析}
-表~\ref{tab:ads_build} 比较了 VSCC 与 vChain+ 在 ETH 和 4SQ 数据集上的 ADS 构建时间与存储开销。可以看到，两种方案的构建时间大致处在同一数量级，但存储开销差异较大。VSCC 的索引规模明显高于 vChain+，在两个数据集上均高出两个数量级以上。
-
-这一差异主要来自两类索引结构的设计方式。VSCC 在构建阶段需要面向整个前缀空间 $\mathcal{P}$ 和全局词表 $\mathcal{W}$ 建立认证索引，其空间复杂度为 $O(|\mathcal{P}| + |\mathcal{W}|)$。以 4SQ 数据集为例，数值属性对应的前缀空间大小达到 65535，因此范围认证索引 RngDigest 的存储开销增加到约 59765 KB。vChain+ 的 SWA-B+ 树则只维护滑动窗口中实际出现的数据节点，不需要为空前缀或未出现词项额外保留完整认证结构，所以在存储方面更紧凑。
-
-\input{tables/ADS_build.tex}
-
-\subsection{查询与验证开销分析}
-图~\ref{fig:eth_breakdown} 和图~\ref{fig:fsq_breakdown} 分别给出了 ETH 与 4SQ 数据集上不同查询类型的处理开销，其中左图表示查询时间，右图表示验证时间。对于单关键字（single）、合取（AND）和析取（OR）三类关键字查询，VSCC 与 vChain+ 的查询时间和验证时间差别不大，基本处在同一数量级。这说明，在普通关键字查询场景下，VSCC 并没有引入明显额外代价。
-
-范围查询的结果则更能体现两种结构的差异。在一维范围查询中，vChain+ 的优势非常明显。ETH 数据集上，vChain+ 的查询时间为 0.0014 s，而 VSCC 为 0.153 s；4SQ 数据集上，二者分别为 0.0011 s 和 0.172 s，相差接近两个数量级。原因在于，VSCC 需要先将范围 $\mathcal{R}=[\alpha,\beta]$ 分解为若干覆盖前缀，再分别访问这些前缀对应的倒排索引，并通过密码学累加器合并多个结果集合。该过程包含较多指数运算，因而查询代价较高。vChain+ 使用的 B+ 树本身更适合处理一维范围查询，查询时可以根据节点区间与目标区间的包含或相交关系进行剪枝，跳过大量无关子树，也不需要额外生成复杂的并集证明，因此查询时间更短。
-
-在二维范围查询中，vChain+ 仍然快于 VSCC，但优势收窄到约 10 倍。这里的主要原因是，vChain+ 需要在两个维度上分别执行 B+ 树查询，然后对两个候选结果集求交。累加器交集运算的复杂度为 $O(N_1 \cdot N_2)$，对中间结果集规模较为敏感。随着查询维度增加，命中对象数量下降，交集运算逐渐成为主要开销。此时，vChain+ 在单维 B+ 树扫描上的优势会被后续集合运算部分抵消，而 VSCC 的多前缀并集计算也受到类似瓶颈影响，因此二者差距有所缩小。
-
-验证时间与查询时间呈现出相近趋势。由图~\ref{fig:eth_breakdown} 和图~\ref{fig:fsq_breakdown} 右图可见，两种方案在关键字查询上的验证代价比较接近；在范围查询中，VSCC 的验证时间相对更高。这表明 VSCC 的主要开销并不来自关键字认证过程，而是集中在范围查询所需的前缀分解、集合合并以及相应证明生成与验证过程。
-
-\begin{figure}[ht]
+\section{实验结果与分析}
+\subsection{ADS 构建开销}
+图~\ref{fig:exp-ads-eth} 和图~\ref{fig:exp-ads-4sq} 展示了不同窗口大小 $\omega$ 下的 ADS 构建时间与 ADS 存储大小。其中，构建时间指从初始化区块链到完成所有区块追加的累计耗时，单位为秒；ADS 大小指三类认证结构序列化后的总字节数，单位为 KB。随着 $\omega$ 增大，窗口内保留的有效对象数量增加，两类开销均呈上升趋势。
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[b]{0.48\textwidth}
+\captionsetup{skip=2pt}
+\makebox[\textwidth][c]{%
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_eth_query.png}
-\caption*{\small (a) ETH数据集查询时间对比}
-\label{fig:eth_query}
+\includegraphics[width=\textwidth]{figures/fig_exp_ads_eth_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) ADS 构建时间}
 \end{minipage}
-\hfill
-\begin{minipage}[b]{0.48\textwidth}
+\hspace{0.06\textwidth}
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_eth_verify.png}
-\caption*{\small (b) ETH数据集验证时间对比}
-\label{fig:eth_verify}
+\includegraphics[width=\textwidth]{figures/fig_exp_ads_eth_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) ADS 大小}
 \end{minipage}
-\caption{ETH数据集上不同查询类型的处理开销对比}
-\label{fig:eth_breakdown}
+}
+\par\vspace{0.35em}
+\caption{ETH 数据集不同窗口大小 $\omega$ 下的 ADS 构建开销}
+\label{fig:exp-ads-eth}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[b]{0.48\textwidth}
+\captionsetup{skip=2pt}
+\makebox[\textwidth][c]{%
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_fsq_query.png}
-\caption*{\small (a) 4SQ数据集查询时间对比}
-\label{fig:fsq_query}
+\includegraphics[width=\textwidth]{figures/fig_exp_ads_4sq_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) ADS 构建时间}
 \end{minipage}
-\hfill
-\begin{minipage}[b]{0.48\textwidth}
+\hspace{0.06\textwidth}
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_fsq_verify.png}
-\caption*{\small (b) 4SQ数据集验证时间对比}
-\label{fig:fsq_verify}
+\includegraphics[width=\textwidth]{figures/fig_exp_ads_4sq_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) ADS 大小}
 \end{minipage}
-\caption{4SQ数据集上不同查询类型的处理开销对比}
-\label{fig:fsq_breakdown}
+}
+\par\vspace{0.35em}
+\caption{4SQ 数据集不同窗口大小 $\omega$ 下的 ADS 构建开销}
+\label{fig:exp-ads-4sq}
 \end{figure}
 
 
-\subsection{验证对象大小分析}
+在 ETH 数据集上，VSCC 的增长速度明显快于 vChain+。当 $\omega=2$ 时，VSCC 与 vChain+ 的构建时间分别为 159.30 s 和 180.81 s；当 $\omega=16$ 时，两者分别增至 863.46 s 和 338.22 s，VSCC 约为 vChain+ 的 2.55 倍。分项统计显示，RangeDigest 是主要性能瓶颈。在 $\omega=2$ 时，RangeDigest 耗时占总构建时间的 87.4\%；在 $\omega=16$ 时，该占比进一步升至 94.8\%，而 ObjReg 和 AttDigest 合计仅占约 5\%。
 
-图~\ref{fig:vo_breakdown} 展示了不同查询类型下两种方案的验证对象（VO）大小。对于关键字查询，VSCC 的 VO 大小与 vChain+ 基本相当，在个别场景下还略小。例如，在 4SQ 数据集的 OR 查询中，VSCC 的 VO 大小为 2.945 KB，vChain+ 为 3.109 KB。也就是说，在关键字查询中，VSCC 的认证信息并没有明显膨胀。
+在 4SQ 数据集上，两者构建时间差距显著缩小，但存储开销差异依然明显。当 $\omega=16$ 时，VSCC 与 vChain+ 的构建时间分别为 1558.29 s 和 1422.00 s，VSCC 仅慢 1.10 倍；但 ADS 大小分别为 7483.65 KB 和 1572.05 KB，VSCC 约为 vChain+ 的 4.76 倍。其中，VSCC 的 RangeDigest 占用 7165.72 KB，而 vChain+ 的范围索引仅占 1263.40 KB，说明存储差异主要由范围索引造成。
 
-但在范围查询下，VSCC 的 VO 明显大于 vChain+。ETH 数据集上，VSCC 与 vChain+ 的 VO 大小分别为 24.5 KB 和 7.0 KB；4SQ 数据集上，二者分别为 16.0 KB 和 7.5 KB。造成这一结果的原因是，VSCC 为了证明范围查询结果完整性，不仅需要给出最终并集运算的累加器证明，还要为每个覆盖前缀提供来自 RngDigest 的 Merkle 认证路径。一个范围条件通常会被拆分为多个前缀查询，因此最终 VO 实际上由多组证明共同组成。相比之下，vChain+ 的 SWA-B+ 树只需围绕查询区间给出相应子树证明，证明结构更集中，体积也更小。
+上述差异源于两种方案对数值前缀的不同组织方式。根据代码实现，$b$ bit 数值维度对应 $2^{b+1}-1$ 个逻辑前缀标识。ETH 的 12-bit 一维属性拥有 8191 个可寻址前缀，而 4SQ 的两个 15-bit 维度合计约 131070 个可寻址前缀。VSCC 采用稀疏存储策略，不会将所有前缀作为非空叶节点保存，但每次叶子节点更新仍需重新计算累加器值以维护认证路径；vChain+ 则基于 B+ 树按实际出现的值进行相邻范围聚合。
 
-\begin{figure}[ht]
+在 ETH 数据集下，数据分布较为密集，实际使用的不同前缀数量较多，约6000个，导致 VSCC 需要执行大量累加器操作，耗时 818.31 s。相比之下，vChain+ 的 B+ 树在密集数据下能充分发挥相邻值聚合优势，将固定开销有效分摊，仅需 226.30 s，因此 VSCC 比 vChain+ 慢 3.6 倍。
+
+在 4SQ 数据集下，数据极度稀疏，虽然理论前缀空间高达 131070，但实际活跃的不同前缀数量占比极小，约8000个，这种稀疏性使得 VSCC 的实际累加器操作次数远低于理论上限，构建时间从 ETH 的 818 s 平缓增长至 1437.32 s，增幅仅 1.76 倍。相反，vChain+ 的 B+ 树难以在稀疏数据中有效聚合相邻值，固定开销占比大幅上升，构建时间从 226 s 激增至 1263.51 s，增幅达 5.59 倍。因此，4SQ 上两者构建时间差距显著缩小，VSCC 仅比 vChain+ 慢 1.14 倍。这说明 VSCC 的前缀树结构在处理高维稀疏数据时更具适应性，而 vChain+ 的 B+ 树性能更容易受到数据分布稀疏程度的影响。
+
+
+% \subsection{主查询性能对比}
+% 图~\ref{fig:exp-overview-eth} 和图~\ref{fig:exp-overview-4sq} 给出了 $\omega=16$、数据比例为 $1.000$ 时的主查询性能。该组实验用于观察两种方案在不同查询类型下的基本差异。
+%
+% 查询时间子图显示，VSCC 在 AND 和 OR 两类关键字查询中优势明显，其中 OR 查询差距更大。以 ETH 数据集为例，OR 查询中 VSCC 为 $0.056\,3$ s，vChain+ 为 $1.489\,9$ s；4SQ 数据集上也呈现相同趋势。由此可见，VSCC 的主要优势体现在关键字集合关系查询中。
+%
+% 验证时间与查询时间的相对关系基本一致：关键字查询下 VSCC 通常更低，而范围查询下 vChain+ 更低。后续实验将进一步分析关键词数量、范围选择率、数据比例和窗口大小对这些指标的影响。
+%
+% 在一维范围查询中，vChain+ 的查询和验证时间均明显低于 VSCC。原因在于 B+ 树可以直接按连续范围定位，而 VSCC 需要将范围转换为覆盖前缀，并为多个前缀节点和集合关系生成证明。
+%
+% 在 4SQ 二维范围查询中，VSCC 的查询时间为 $0.210\,9$ s，略低于 vChain+ 的 $0.232\,8$ s，但验证时间和 VO 大小仍更高。二维条件增加了 vChain+ 的候选集合求交成本，使服务端查询时间差距缩小；但 VSCC 仍需验证较多前缀认证路径和集合证明，因此客户端验证与通信开销仍偏高。
+%
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_exp_overview_eth.png}
+% \caption{ETH 数据集主查询性能对比}
+% \label{fig:exp-overview-eth}
+% \end{figure}
+%
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=\textwidth]{figures/fig_exp_overview_4sq.png}
+% \caption{4SQ 数据集主查询性能对比}
+% \label{fig:exp-overview-4sq}
+% \end{figure}
+
+\subsection{关键词数量影响}
+图~\ref{fig:exp-keyword-eth} 和图~\ref{fig:exp-keyword-4sq} 展示了 high 频率带下关键词数量对布尔查询性能的影响。观察发现，AND 查询与 OR 查询呈现出显著不同的变化规律。
+
+AND 查询方面，当关键词数量为 2、4、8 时，查询时间基本稳定在 0.003 s 左右，未随关键词数量增加而显著上升。这是因为高频关键词对应的对象集合交集往往为空或极小，首次交集运算后结果集即大幅缩减，后续步骤可快速完成。验证时间则随关键词数量线性增长，从 0.0006 s增至 0.027 s，原因在于验证过程需逐步检查每个集合运算步骤的累加器证明，步骤数量与关键词数呈 $k-1$ 的关系。
+
+VO 大小呈现特殊现象：单关键词查询的 VO 为 10.5 KB，而多关键词 AND 查询的 VO 反而更小。2 关键词时为 4.2 KB，8 关键词时为 17.7 KB。这是因为 VO 大小的计算方式会从总证明大小中扣除结果集的序列化字节数。单关键词查询虽无集合运算步骤，但需返回 71 个对象 ID；多关键词 AND 查询虽包含更多 Merkle 路径和运算证明，但由于结果集为空，省去了对象列表的开销，整体 VO 反而减小。
+
+OR 查询方面，查询时间、验证时间和 VO 大小均随关键词数量单调递增。当关键词数从 1 增至 8 时，结果集从 71 个对象扩大至 198 个对象，查询时间从 0.00002 s 增至 0.395 s，验证时间从 0.0005 s 增至 0.065 s，VO 从 10.5 KB 增至 28.4 KB。这符合集合运算复杂度预期：OR 运算的结果集大小为各操作数集合的并集，参与运算的 $N_1$ 和 $N_2$ 持续增大，导致 Prove 函数的 $O(N_1 \cdot N_2)$ 复杂度效应显现；同时，更大的结果集也直接增加了验证时的对象 ID 校验开销和 VO 的序列化大小。
+
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[b]{0.48\textwidth}
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_eth_vo.png}
-\caption*{\small (a) ETH数据集VO大小对比}
-\label{fig:eth_vo}
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) AND 查询时间}
 \end{minipage}
 \hfill
-\begin{minipage}[b]{0.48\textwidth}
+\begin{minipage}[b]{0.31\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/fig_fsq_vo.png}
-\caption*{\small (b) 4SQ数据集VO大小对比}
-\label{fig:fsq_vo}
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) AND 验证时间}
 \end{minipage}
-\caption{不同查询类型下验证对象（VO）大小对比}
-\label{fig:vo_breakdown}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) AND 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_d.png}
+\vspace{-0.35em}\caption*{\zihao{5} (d) OR 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_e.png}
+\vspace{-0.35em}\caption*{\zihao{5} (e) OR 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_eth_f.png}
+\vspace{-0.35em}\caption*{\zihao{5} (f) OR 的 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{ETH 数据集关键词数量影响}
+\label{fig:exp-keyword-eth}
 \end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) AND 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) AND 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) AND 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_d.png}
+\vspace{-0.35em}\caption*{\zihao{5} (d) OR 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_e.png}
+\vspace{-0.35em}\caption*{\zihao{5} (e) OR 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_keyword_4sq_f.png}
+\vspace{-0.35em}\caption*{\zihao{5} (f) OR 的 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{4SQ 数据集关键词数量影响}
+\label{fig:exp-keyword-4sq}
+\end{figure}
+
+\subsection{范围选择率影响}
+图~\ref{fig:exp-range-eth} 和图~\ref{fig:exp-range-4sq} 展示了范围选择率从 0.001 增加到 0.50 时的性能变化。从前缀树结构观察，选择率提高意味着覆盖前缀数量增加和命中对象增多，因此查询、验证和 VO 整体呈上升趋势。
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_eth_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) 一维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_eth_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) 一维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_eth_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) 一维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{ETH 数据集范围选择率影响}
+\label{fig:exp-range-eth}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) 一维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) 一维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) 一维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_d.png}
+\vspace{-0.35em}\caption*{\zihao{5} (d) 二维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_e.png}
+\vspace{-0.35em}\caption*{\zihao{5} (e) 二维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_range_4sq_f.png}
+\vspace{-0.35em}\caption*{\zihao{5} (f) 二维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{4SQ 数据集范围选择率影响}
+\label{fig:exp-range-4sq}
+\end{figure}
+
+一维范围查询延续了这一结论，但当选择率达到 0.50 时，查询和验证时间出现回落。这是因为区间接近半个取值域时，系统可以使用更粗粒度的高层前缀覆盖范围，所需前缀数量反而减少，取并集的次数大幅降低。在一维场景中，vChain+ 在查询时间和验证时间上始终低于 VSCC，优势来源于其 B+ 树能够对连续范围直接定位，无需进行昂贵的累加器运算；而 VSCC 需要先生成前缀覆盖集合并执行并集证明，延续了关键字 OR 查询的复杂度特征。
+
+二维范围查询呈现出不同的性能特征。在选择率较低时，vChain+ 凭借 B+ 树的快速定位能力保持优势；但当选择率超过 0.05 后，VSCC 的查询时间开始优于 vChain+，且差距随选择率提高而扩大。当选择率为 0.50 时，VSCC 的查询时间为 0.384 s，而 vChain+ 为 2.420 s，VSCC 快 6.31 倍。这一反转差异在于VSCC 采用并行化策略，对两个维度的 RangeDigest 同时执行单维范围查询，查询时间取决于较慢的维度而非累加；随后通过平衡交集算法合并两维结果，并按集合大小排序优先生成小规模交集的证明步骤，实现短路优化。相反，vChain+ 需要串行处理两个维度：先在第一个维度扫描 B+ 树获取候选集，再在第二个维度逐一过滤。当选择率较低时，每维返回的对象数量少，串行开销可忽略；但随着选择率提高，候选集规模增大，vChain+ 的串行扫描和过滤成本线性增长，而 VSCC 的并行执行和交集收缩使其性能优势逐渐显现。
+
+就绝对量级而言，VSCC 的范围查询在测试参数下仍处于亚秒级服务端时间和百 KB 级 VO，能够满足实验规模下的验证需求。
+
+\subsection{窗口大小影响}
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) AND 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) AND 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) AND 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_d.png}
+\vspace{-0.35em}\caption*{\zihao{5} (d) OR 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_e.png}
+\vspace{-0.35em}\caption*{\zihao{5} (e) OR 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_f.png}
+\vspace{-0.35em}\caption*{\zihao{5} (f) OR 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_g.png}
+\vspace{-0.35em}\caption*{\zihao{5} (g) 一维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_h.png}
+\vspace{-0.35em}\caption*{\zihao{5} (h) 一维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_eth_i.png}
+\vspace{-0.35em}\caption*{\zihao{5} (i) 一维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{ETH 数据集窗口大小 $\omega$ 影响}
+\label{fig:exp-window-eth}
+\end{figure}
+\FloatBarrier
+
+图~\ref{fig:exp-window-eth} 和图~\ref{fig:exp-window-4sq} 展示了固定查询条件下窗口大小 $\omega$ 对性能的影响。整体来看，随着 $\omega$ 从 2 增至 32，活动窗口覆盖的历史区块增多，OR 查询和范围查询的命中对象数量同步扩大，两类方案的查询时间、验证时间和 VO 大小均呈上升趋势；AND 查询在本组参数下结果集为空，变化主要反映认证路径处理开销的轻微增长。
+
+关键字查询方面，VSCC 的查询与验证时间在两个数据集上始终低于 vChain+，且 VO 大小在较大窗口下甚至略低于 vChain+，表明窗口扩大主要增加返回对象证明，未引入额外的关键字证明膨胀。范围查询对窗口大小更为敏感：一维场景下 vChain+ 在查询时间、验证时间和 VO 大小上均保持优势；二维场景下，当 $\omega \geq 4$ 时 VSCC 的查询时间接近或略低于 vChain+，但验证时间与 VO 大小仍明显偏高。总体而言，VSCC 的关键字查询性能随窗口扩张保持稳定，范围证明仍是影响其大窗口下整体性能的主要部分。
+
+
+
+
+
+\begin{figure}[!htbp]
+\centering
+\captionsetup{skip=2pt}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_a.png}
+\vspace{-0.35em}\caption*{\zihao{5} (a) AND 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_b.png}
+\vspace{-0.35em}\caption*{\zihao{5} (b) AND 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_c.png}
+\vspace{-0.35em}\caption*{\zihao{5} (c) AND 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_d.png}
+\vspace{-0.35em}\caption*{\zihao{5} (d) OR 查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_e.png}
+\vspace{-0.35em}\caption*{\zihao{5} (e) OR 验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_f.png}
+\vspace{-0.35em}\caption*{\zihao{5} (f) OR 的 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_g.png}
+\vspace{-0.35em}\caption*{\zihao{5} (g) 一维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_h.png}
+\vspace{-0.35em}\caption*{\zihao{5} (h) 一维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_i.png}
+\vspace{-0.35em}\caption*{\zihao{5} (i) 一维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.62em}
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_j.png}
+\vspace{-0.35em}\caption*{\zihao{5} (j) 二维范围查询时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_k.png}
+\vspace{-0.35em}\caption*{\zihao{5} (k) 二维范围验证时间}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.31\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp_window_4sq_l.png}
+\vspace{-0.35em}\caption*{\zihao{5} (l) 二维范围 VO 大小}
+\end{minipage}
+\par\vspace{0.35em}
+\caption{4SQ 数据集窗口大小 $\omega$ 影响}
+\label{fig:exp-window-4sq}
+\end{figure}
+\FloatBarrier
+
+
+
+\FloatBarrier
 
 \section{本章小结}
-本章基于真实数据集 ETH 和 4SQ，对 VSCC 方案与 vChain+ 在索引构建、查询处理和结果验证三个阶段的性能进行了系统评估。实验结果表明，VSCC 在关键字查询场景下能够保持与 vChain+ 相近的查询和验证效率，但在 ADS 存储开销和范围查询效率方面明显弱于 vChain+。其主要原因在于，VSCC 采用完整前缀空间构建 RngDigest，并在范围查询过程中需要对多个前缀结果执行累加器并集证明，从而显著增加了服务端认证索引存储、查询时间和验证对象大小。总体而言，本文方案并非在所有性能指标上优于对比方案，而是在密文环境下统一支持关键字查询、布尔查询与范围查询，并通过实验揭示了该功能扩展带来的存储与计算代价。实验结果与理论复杂度分析结论一致，也说明 RngDigest 是后续优化的主要瓶颈。
+
+本章基于 ETH 和 4SQ 数据集，对 VSCC 与 vChain+ 在 ADS 构建、关键字查询、范围查询和结果验证等方面进行了实验评估。两种方案在全部可比实验中返回相同规模的查询结果，性能差异来自索引结构和证明生成方式。
+
+实验结果表明，在关键字布尔查询中，VSCC 与 vChain+ 的验证时间和 VO 大小整体处于相近量级，说明两者在集合关系验证上的主导开销基本一致。VSCC 在服务端查询时间上整体低于 vChain+，OR 查询下差异更明显，这主要出现在并集结果扩大后结果组织和验证对象生成开销被放大的场景。但在 ADS 存储和一维范围查询上，VSCC 弱于 vChain+，根本原因在于 RngDigest 的前缀分解和覆盖证明增加了构建与查询开销。4SQ 二维范围查询中，VSCC 的服务端时间可接近 vChain+，但验证和通信开销仍较高。
+
+

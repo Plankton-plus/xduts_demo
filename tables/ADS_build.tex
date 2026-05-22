@@ -1,25 +1,20 @@
 \begin{table}[htbp]
 \centering
-\caption{区块构建开销}
+\caption{ADS 构建开销}
 \label{tab:ads_build}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1}
 \setlength{\tabcolsep}{7pt}
-\begin{tabular}{@{}c cccc@{}}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}>{\centering\arraybackslash}m{0.18\linewidth} cccc@{}}
 \toprule
-\multirow{2}{*}{Dataset} & \multicolumn{2}{c}{ETH} & \multicolumn{2}{c}{4SQ} \\
+\multirow{2}{*}{方案} & \multicolumn{2}{c}{ETH} & \multicolumn{2}{c}{4SQ} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
-& T & S & T & S \\
+& 构建时间/s & ADS 大小/KB & 构建时间/s & ADS 大小/KB \\
 \midrule
-vChain+ & 0.010657 & 93.935    & 0.016132 & 208.738   \\
-VSCC    & 0.009921 & 22052.830 & 0.025098 & 60002.491 \\
+vChain+ & 338.218 & 655.006  & 1421.997 & 1572.047 \\
+VSCC    & 863.462 & 1185.369 & 1558.286 & 7483.646 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 
 \vspace{0.4em}
-\raggedright
-\small
-\parbox{\linewidth}{%
-T: ADS construction time (s/block)\\
-S: ADS size (KB/block)%
-}
+\parbox{0.92\linewidth}{\zihao{5}注：表中结果取自 $window\_size=16$ 的全量数据实验；构建时间为完整 ADS 构建总时间，ADS 大小为认证索引结构大小。}
 \end{table}

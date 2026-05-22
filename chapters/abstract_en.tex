@@ -1,6 +1,10 @@
-This article addresses the issue of the difficulty in verifying ciphertext query results in a blockchain environment, and designs and implements a verifiable query framework VSCC that supports both Boolean queries and range queries. 
-The scheme introduces a sliding window mechanism and an object registration index ObjReg, controlling the accumulator's universal set size by cyclically numbering data objects within the window. 
-On this basis, it constructs a keyword authentication index AttDigest and a range authentication index RngDigest, unifying keyword conditions and numerical range conditions into a numbered authentication query framework, achieving unified support for Boolean and range queries. 
-Under this framework, data users only need to maintain essential key materials and public verification information, without requiring the full dataset and complex indices, enabling independent query verification and reflecting the lightweight nature of user-side verification. 
-Experimental results show that VSCC is on the same order of magnitude as the comparison scheme vChain+ in keyword queries, but to support both keyword and range queries in a ciphertext environment, the scheme incurs significant overhead in authentication index storage and range query efficiency. 
-Theoretical analysis indicates that under the given security assumptions, the scheme satisfies the requirements of privacy, correctness, and completeness.
+This thesis addresses issues faced by blockchain, such as data privacy leakage, low query efficiency, and unreliable query results, by designing and implementing Verifiable Search over Ciphertext Chain (VSCC), a lightweight verifiable query scheme for ciphertext blockchain databases. 
+VSCC first introduces an object registration index and combines it with a sliding window mechanism. By cyclically numbering data objects within the window, the size of the accumulator's universal set is controlled. 
+On this basis, a keyword authentication index and a numeric authentication index are constructed, unifying keyword and numeric indexes into a numbered authenticated query framework to support both Boolean and range queries. 
+Under this framework, data users only need to retain the necessary key materials and public verification information, without maintaining complete data or complex indexes, thereby achieving lightweight verifiable queries on the ciphertext blockchain database. 
+Security analysis and experimental results indi
+cate that, compared with the current advanced scheme vChain+ that supports verifiable
+blockchain data queries, VSCC fully inherits vChain+’s rich verifiable query functional
+ity for on-chain data, while ensuring the confidentiality of data storage and queries on the
+blockchain without significantly compromising query efficiency, effectively balancing
+the security and efficiency of data sharing.
