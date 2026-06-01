@@ -22,6 +22,7 @@
 \usepackage{amsmath}
 \providecommand{\blacksquare}{\mathord{\rule{1.2ex}{1.2ex}}} % fallback qed symbol
 \usepackage{enumitem}
+\setlist{topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt}
 \hbadness=10000
 \vbadness=10000
 
@@ -71,7 +72,7 @@
   {0.5\baselineskip}% Space above
   {0.5\baselineskip}% Space below
   {\normalfont}% Body font
-  {\parindent}% Indent amount
+  {0pt}% Indent amount
   {\bfseries}% Head font
   {}% Punctuation after head
   {0.5em}% Space after head
@@ -79,12 +80,13 @@
 \theoremstyle{xdu-songti}
 \newtheorem{definition}{定义}
 \newtheorem{theorem}{定理}
+\renewcommand{\qedsymbol}{}
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{%
   \par\pushQED{\qed}%
   \normalfont\topsep6\p@\@plus6\p@\relax
   \trivlist
-  \item[\hskip\labelsep\bfseries #1\space]%
+  \item[\hskip\labelsep\hspace*{\parindent}\bfseries #1\space]%
   \ignorespaces
 }{%
   \popQED\endtrivlist\@endpefalse
@@ -188,9 +190,9 @@
     biblatex-option = { gbnamefmt = lowercase }
   },
   info = {
-    title = {轻量化密态区块链数据库\\可验证查询方法设计与实现},
+    title = {面向隐私保护的轻量化区块链\\数据库可验证密文查询方法\\设计与实现},
     author = {杨芸茜},
-    department = {计算机科学与技术},
+    department = {计算机科学与技术学院},
     major = {计算机科学与技术},
     class-id = {2203013},
     student-id = {22009201086},

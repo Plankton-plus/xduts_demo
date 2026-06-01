@@ -6,11 +6,11 @@
 因而也是本文构建可验证数据结构的基础。它能将任意长度的输入转换为具有固定长度的压缩数值，令
 $H:\{0,1\}^* \rightarrow \{0,1\}^\lambda$ 为一个哈希函数，它具备以下特性：
 \begin{enumerate}[label=(\arabic*)]
-    \item 单向性：对于任何概率多项式时间的对手 $\mathcal{A}$，给定哈希值 $z$，找到输入 $x$ 使得 $H(x)=z$ 的概率是可忽略的。该性质防止了攻击者从哈希值逆向恢复原始消息。
-    \item 抗碰撞性：对于任何概率多项式时间的对手 $\mathcal{A}$，找到两个不同的输入 $x$ 和 $y$，使得 $H(x)=H(y)$ 的概率是可忽略的。
+    \item 单向性：对于任何概率多项式时间（Probabilistic Polynomial Time，PPT）的对手 $\mathcal{A}$，给定哈希值 $z$，找到输入 $x$ 使得 $H(x)=z$ 的概率是可忽略的。该性质防止了攻击者从哈希值逆向恢复原始消息。
+    \item 抗碰撞性：对于任何PPT的对手 $\mathcal{A}$，找到两个不同的输入 $x$ 和 $y$，使得 $H(x)=H(y)$ 的概率是可忽略的。
 \end{enumerate}
 \subsection{伪随机函数}
-伪随机函数用于在不泄露原始信息的情况下生成确定性的标识符。令 $F: \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ 为一个伪随机函数族，其满足伪随机性：对于任何概率多项式时间的对手 $\mathcal{A}$，在不知道密钥 $k$ 的情况下，$F(k,\,\cdot)$ 的输出与从 $\mathcal{X}$ 到 $\mathcal{Y}$ 的真随机函数的输出在计算上不可区分。
+伪随机函数用于在不泄露原始信息的情况下生成确定性的标识符。令 $F: \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ 为一个伪随机函数族，其满足伪随机性：对于任何PPT的对手 $\mathcal{A}$，在不知道密钥 $k$ 的情况下，$F(k,\,\cdot)$ 的输出与从 $\mathcal{X}$ 到 $\mathcal{Y}$ 的真随机函数的输出在计算上不可区分。
 \section{密码学累加器}
 \subsection{双线性配对基础}
 
@@ -26,7 +26,7 @@ e(P^a,\,Q^b)=e(P,\,Q)^{ab}.
 \begin{equation}
 pub=(p,\,G,\,G_T,\,e,\,g) \leftarrow \operatorname{BilGen}(1^k)
 \end{equation}
-为运行概率多项式时间（Probabilistic Polynomial Time，PPT）算法 $\operatorname{BilGen}$ 生成双线性配对参数。
+为运行PPT算法 $\operatorname{BilGen}$ 生成双线性配对参数。
 \subsection{累加器算法}
 
 本文采用的是一种富表达集合累加器方案\cite{Zhang2017Accumulator}。给定集合 $A$，定义多项式
